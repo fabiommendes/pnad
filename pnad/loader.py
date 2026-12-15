@@ -18,6 +18,7 @@ from typing import Literal
 import pandas as pd
 import pyarrow.parquet as pq
 
+from .prices import deflator
 from .years import YEARS
 
 type Kind = Literal["person", "household"]
@@ -29,30 +30,37 @@ class DataNotFound(LookupError):
     """The survey does not have the requested year or column, or the file cannot be obtained."""
 
 
-def load(year: int, fields: Iterable[str] | None = None) -> pd.DataFrame:
+def load(
+    year: int, fields: Iterable[str] | None = None, *, prices: str | None = None
+) -> pd.DataFrame:
     """Load the people interviewed in a year, one per row.
 
     Args:
         year: Year of the survey. `pnad.YEARS` lists them.
         fields: Names of the columns, or None to load all of them. `pnad.fields()` describes
             the columns. The name "year" is also valid, and adds a column with the year.
+        prices: Convert the incomes to reais of this month, such as "2025-12". Without it,
+            they are in the currency of the year. `pnad.deflator` explains the conversion.
 
     Raises:
         DataNotFound: If there was no survey in the year, or if it does not have some column.
+        ValueError: If there is no price index for the month.
     """
-    return _load("person", year, fields)
+    return _load("person", year, fields, prices)
 
 
 #: Old name of `load`.
 load_person = load
 
 
-def load_household(year: int, fields: Iterable[str] | None = None) -> pd.DataFrame:
+def load_household(
+    year: int, fields: Iterable[str] | None = None, *, prices: str | None = None
+) -> pd.DataFrame:
     """Load the households interviewed in a year, one per row.
 
     The arguments are the same of `load`. There is no household data for 1977.
     """
-    return _load("household", year, fields)
+    return _load("household", year, fields, prices)
 
 
 def load_raw(year: int, kind: Kind = "person", fields: Iterable[str] | None = None) -> pd.DataFrame:
@@ -89,13 +97,18 @@ def fields(kind: Kind = "person", *, raw: int | None = None) -> pd.DataFrame:
     ).set_index("name")
 
 
-def _load(kind: Kind, year: int, names: Iterable[str] | None) -> pd.DataFrame:
-    if names is None:
-        return _read(f"{kind}-{year}", None)
+def _load(kind: Kind, year: int, names: Iterable[str] | None, prices: str | None) -> pd.DataFrame:
     if isinstance(names, str):
         raise TypeError(f"fields must be a list of names, not the string {names!r}")
-    names = list(names)
-    frame = _read(f"{kind}-{year}", [name for name in names if name != "year"])
+    if names is not None:
+        names = list(names)
+    frame = _read(f"{kind}-{year}", names and [name for name in names if name != "year"])
+    if prices is not None:
+        factor = deflator(year, prices)
+        for name in frame.columns[frame.columns.str.startswith("income")]:
+            frame[name] *= factor
+    if names is None:
+        return frame
     if "year" in names:
         frame["year"] = year
     return frame[names]

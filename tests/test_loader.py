@@ -105,3 +105,9 @@ def test_fields_tells_the_years_of_each_column(server):
 
 def test_fields_of_a_raw_file(server):
     assert "V8005" in pnad.fields(raw=2015).index
+
+
+def test_prices_convert_only_the_incomes(server):
+    nominal, real = pnad.load(2015), pnad.load(2015, prices="2025-12")
+    assert real["income"][0] == pytest.approx(pnad.deflator(2015, "2025-12"))
+    assert real["age"].tolist() == nominal["age"].tolist()

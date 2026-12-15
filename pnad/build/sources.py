@@ -11,11 +11,16 @@ import gzip
 import zipfile
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 
 from .layout import Kind, Layout, parse_dictionary, parse_sas
 
 PREFIX = {"person": "pes", "household": "dom"}
+
+#: Positions that are wrong in the documentation of IBGE, counted from zero. The documented
+#: position of V410 in 1986 leaves out its first digit and includes V411.
+CORRECT_STARTS = {(1986, "household"): {"V410": 62}}
 
 
 class SourceNotFound(FileNotFoundError):
@@ -44,7 +49,14 @@ def open_records(root: Path, year: int, kind: Kind) -> Iterator[Iterable[bytes]]
 
 
 def read_layout(root: Path, year: int, kind: Kind) -> Layout:
-    """Parse the layout in the documentation of the survey."""
+    """Parse the layout in the documentation of the survey, and correct its mistakes."""
+    layout = _documented_layout(root, year, kind)
+    for name, start in CORRECT_STARTS.get((year, kind), {}).items():
+        layout[name] = replace(layout[name], start=start)
+    return layout
+
+
+def _documented_layout(root: Path, year: int, kind: Kind) -> Layout:
     name = PREFIX[kind]
     for folder in _folders(root, year):
         if (path := folder / f"{name}{year}.sas").exists():

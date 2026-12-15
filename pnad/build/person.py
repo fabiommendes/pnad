@@ -391,6 +391,7 @@ class Person(Sample, Demography, Work, IncomeFromWork, IncomeFromOtherSources):
             (1992, ...): "V4722",
         },
         "Total monthly income of the family, as computed by IBGE",
+        undeclared={(1977, 1979): 999_999},
     )
     income_household = Income(
         {(1992, ...): "V4721"}, "Total monthly income of the household, as computed by IBGE"

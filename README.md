@@ -31,7 +31,10 @@ There was no survey in 1980, 1991, 1994, 2000 and 2010.
 ## Before you compare years
 
 **Money.** Income is in the currency of the year, and Brazil had six of them in the period.
-Nothing here corrects inflation.
+`pnad.load(1985, prices="2025-12")` converts the incomes to reais of December 2025. The
+conversion uses the INPC with the corrections that [Corseuil and Foguel (2002)][deflators]
+proposed for the surveys of IBGE. `pnad.deflator(1985, "2025-12")` is the factor, for incomes
+that come from `load_raw`.
 
 **Missing income.** `income` is missing both for people without income and for people who did
 not declare some part of it.
@@ -76,3 +79,4 @@ again from the documentation of IBGE.
 data are skipped if `PNAD_DATA` is not set.
 
 [ibge]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_anual/microdados/
+[deflators]: https://www.ipea.gov.br/portal/images/stories/PDFs/TDs/td_0897.pdf

@@ -121,3 +121,15 @@ def test_households_and_people_describe_the_same_population(year):
 
     residents = (household["weight"] * household["residents"]).sum()
     assert residents == pytest.approx(weight.sum(), rel=0.02)
+
+
+@pytest.mark.parametrize("year", [year for year in pnad.YEARS if year not in (1976, 1977)])
+def test_income_of_households_is_the_income_of_their_people(year):
+    household = pd.read_parquet(path_of(f"household-{year}"))
+    person = pd.read_parquet(path_of(f"person-{year}"), columns=["income", "weight"])
+    household = household[household["income"].notna()]
+
+    total = (household["income"] * household["weight"]).sum()
+    per_capita = total / (household["residents"] * household["weight"]).sum()
+    expected = (person["income"] * person["weight"]).sum() / person["weight"].sum()
+    assert per_capita == pytest.approx(expected, rel=0.1)

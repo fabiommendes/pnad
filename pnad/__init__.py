@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from .enums import Gender, Race, State
 from .loader import DataNotFound, fields, load, load_household, load_person, load_raw
+from .prices import deflator
 from .years import YEARS, years
 
 __version__ = "1.0.0a1"
@@ -13,6 +14,7 @@ __all__ = [
     "Gender",
     "Race",
     "State",
+    "deflator",
     "fields",
     "load",
     "load_household",

@@ -88,9 +88,18 @@ class Income(column):
 
     IBGE fills the field with nines when the person has that income but did not
     declare its value. An undeclared part makes the sum undeclared too.
+
+    `undeclared` is for the years when the code does not fill the field. Values above it are
+    sums where IBGE added the code to the income of somebody else.
     """
 
-    def __init__(self, names: Mapping[YearRange, str | tuple[str, ...]], description: str):
+    def __init__(
+        self,
+        names: Mapping[YearRange, str | tuple[str, ...]],
+        description: str,
+        *,
+        undeclared: Mapping[YearRange, int] | None = None,
+    ):
         self.description = description
 
         def compute(table: Columns) -> Values | None:
@@ -98,8 +107,9 @@ class Income(column):
             if selected is None:
                 return None
             parts = (selected,) if isinstance(selected, str) else selected
-            values, undeclared = zip(*(table.raw_income(name) for name in parts), strict=True)
-            return table.add(self.name, values, undeclared)
+            code = select_by_year(table.year, undeclared or {})
+            values, masks = zip(*(table.raw_income(name, code) for name in parts), strict=True)
+            return table.add(self.name, values, masks)
 
         self.compute = compute
 
@@ -131,10 +141,10 @@ class Columns:
         """A raw variable as floats, with NaN where it is blank."""
         return self._frame[name].to_numpy(dtype=float, na_value=np.nan)
 
-    def raw_income(self, name: str) -> tuple[np.ndarray, np.ndarray]:
+    def raw_income(self, name: str, code: int | None = None) -> tuple[np.ndarray, np.ndarray]:
         """The values of a raw income, and the mask of the undeclared ones."""
         values = self.raw(name)
-        undeclared = values == 10 ** self._layout[name].size - 1
+        undeclared = values >= (code or 10 ** self._layout[name].size - 1)
         return np.where(undeclared, np.nan, values), undeclared
 
     def total(self, name: str, *parts: str) -> np.ndarray | None:

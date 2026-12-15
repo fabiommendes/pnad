@@ -41,4 +41,5 @@ class Household(Columns):
     income = Income(
         {1978: "V1751", 1979: "V1542", (1981, 1990): "V410", (1992, ...): "V4614"},
         "Total monthly income of the residents, in the currency of the year, as computed by IBGE",
+        undeclared={(1978, 1979): 999_999},
     )

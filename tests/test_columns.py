@@ -162,3 +162,9 @@ def test_retirement_of_1979_is_not_the_income_in_products():
     table = person(1979, V2350=10, V2360=300)
     assert value(table, "income_retirement") == 300
     assert value(table, "income_work_extra_products") == 10
+
+
+@pytest.mark.parametrize("raw", [999_999, 1_099_998])
+def test_undeclared_family_income_of_the_seventies_does_not_fill_the_field(raw):
+    assert value(person(1978, V2547=raw), "income_family") is None
+    assert value(person(1978, V2547=60_000), "income_family") == 60_000
