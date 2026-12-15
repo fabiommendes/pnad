@@ -42,7 +42,7 @@ class ImportReport:
 def record_type(year: int, kind: Kind) -> tuple[str, bytes] | None:
     """Variable and code that tell the `kind` of record, if the file mixes them.
 
-    Files from 1992 on are split by kind, and 1977 has person records only.
+    Files from 1992 on are split by kind, and 1977 and PNAD Contínua have people only.
     """
     if year >= 1992 or year == 1977:
         return None

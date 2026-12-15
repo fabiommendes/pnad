@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 
 from ..years import YEARS
-from .pipeline import build_files, build_layouts, build_manifest
+from .pipeline import build_files, build_layouts, build_manifest, original_files
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -20,6 +20,7 @@ def main(argv: list[str] | None = None) -> None:
     files.add_argument("source", type=Path, help="directory with one folder per year")
     files.add_argument("output", type=Path)
     files.add_argument("--years", type=int, nargs="*", default=YEARS, choices=YEARS, metavar="YEAR")
+    files.add_argument("--survey", choices=("annual", "continuous"), help="default: both")
     files.add_argument("--jobs", type=int, default=4, help="each one takes about 3 GB of memory")
     files.add_argument(
         "--reuse-raw", action="store_true", help="only compute the processed columns again"
@@ -33,7 +34,8 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "layouts":
         build_layouts(args.source)
     elif args.command == "files":
-        build_files(args.source, args.output, args.years, args.jobs, args.reuse_raw)
+        tasks = [task for task in original_files(args.years) if args.survey in (None, task[0])]
+        build_files(args.source, args.output, tasks, args.jobs, args.reuse_raw)
     else:
         build_manifest(args.output, args.version)
 

@@ -1,0 +1,175 @@
+"""Columns of PNAD Contínua, the survey that replaced the annual PNAD.
+
+The columns have the names and codes of the annual survey. IBGE publishes one file per year
+with the first visit to each household, when it asks about all the sources of income.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from ..enums import Gender, Race, State
+from .columns import Columns, Income, Total, Values, Variable, column, recode
+from .state import CURRENT
+
+#: The questions about income from other sources changed in October 2015, so the file of that
+#: year has both sets of variables. Each person has only one of them.
+OLD_QUESTIONS = (2012, 2014)
+BOTH_QUESTIONS = 2015
+NEW_QUESTIONS = (2016, ...)
+
+
+class _Common(Columns):
+    """Columns of people and of households."""
+
+    weight = Variable({(..., ...): "V1032"}, "Number of people or households it represents")
+    quarter = Variable(
+        {(..., ...): "TRIMESTRE"},
+        "Quarter of the interview, from 1 to 4. Only in the continuous survey",
+        dtype=np.int8,
+    )
+
+    @column
+    def state(self) -> Values:
+        """State"""
+        return State.categorical(recode(self.raw("UF"), CURRENT, np.nan))
+
+
+class ContinuousPerson(_Common):
+    """Columns of the people."""
+
+    @column
+    def gender(self) -> Values:
+        """MALE or FEMALE"""
+        codes = {1: Gender.MALE, 2: Gender.FEMALE}
+        return Gender.categorical(recode(self.raw("V2007"), codes, Gender.UNKNOWN))
+
+    age = Variable({(..., ...): "V2009"}, "Age in years", maximum=130, dtype=np.float32)
+
+    @column
+    def race(self) -> Values:
+        """Skin colour or race, as declared"""
+        codes = {1: Race.WHITE, 2: Race.BLACK, 3: Race.ASIAN, 4: Race.BROWN, 5: Race.INDIGENOUS}
+        return Race.categorical(recode(self.raw("V2010"), codes, Race.UNKNOWN))
+
+    @column
+    def education_years(self) -> Values:
+        """Completed years of schooling, with eight years of primary school"""
+        # VD3005 counts nine years of primary school, and the first one is the old literacy class.
+        # Without the shift, the peaks of 4, 8, 11 and 15 years are one year after the annual ones.
+        return np.maximum(self.raw("VD3005") - 1, 0).astype(np.float32)
+
+    occupation_week = Variable(
+        {(..., ...): "V4010"},
+        "Code of the main occupation in the reference week",
+        dtype=pd.Int32Dtype(),
+    )
+    occupation_secondary = Variable(
+        {(..., ...): "V4041"}, "Code of the occupation in the second job", dtype=pd.Int32Dtype()
+    )
+
+    @column
+    def is_active(self) -> Values:
+        """Whether the person was working or looking for work in the reference week"""
+        return pd.array(recode(self.raw("VD4001"), {1: 1, 2: 0}, np.nan), dtype="boolean")
+
+    @column
+    def is_occupied(self) -> Values:
+        """Whether the person was working in the reference week, if active"""
+        return pd.array(recode(self.raw("VD4002"), {1: 1, 2: 0}, np.nan), dtype="boolean")
+
+    work_hours_class = Variable(
+        {(..., ...): "VD4013"}, "Weekly hours in all jobs", dtype=pd.Int8Dtype()
+    )
+
+    income_work_main_money_fixed = Income({(..., ...): "V403312"}, "Main job: money")
+    income_work_main_products = Income(
+        {(..., ...): "V403322"}, "Main job: value of the products received"
+    )
+    income_work_secondary_money = Income({(..., ...): "V405012"}, "Second job: money")
+    income_work_secondary_products = Income(
+        {(..., ...): "V405022"}, "Second job: value of the products received"
+    )
+    income_work_extra_money = Income({(..., ...): "V405812"}, "Other jobs: money")
+    income_work_extra_products = Income(
+        {(..., ...): "V405822"}, "Other jobs: value of the products received"
+    )
+    income_work_main = Total(
+        "Total of the main job", "income_work_main_money_fixed", "income_work_main_products"
+    )
+    income_work_other = Total(
+        "Total of all the jobs except the main one",
+        "income_work_secondary_money",
+        "income_work_secondary_products",
+        "income_work_extra_money",
+        "income_work_extra_products",
+    )
+    income_work = Total("Total of all the jobs", "income_work_main", "income_work_other")
+
+    income_retirement = Income(
+        {
+            OLD_QUESTIONS: ("V500111", "V500211", "V500311", "V500411"),
+            BOTH_QUESTIONS: ("V500111", "V500211", "V500311", "V500411", "V5004A2"),
+            NEW_QUESTIONS: "V5004A2",
+        },
+        "Retirement and survivor pensions",
+    )
+    income_rent = Income(
+        {
+            OLD_QUESTIONS: "V500611",
+            BOTH_QUESTIONS: ("V500611", "V5007A2"),
+            NEW_QUESTIONS: "V5007A2",
+        },
+        "Rents",
+    )
+    income_investments = Income(
+        {
+            OLD_QUESTIONS: ("V501211", "V501311"),
+            BOTH_QUESTIONS: ("V501211", "V501311", "V5008A2"),
+            NEW_QUESTIONS: "V5008A2",
+        },
+        "Interest, other yields and scholarships",
+    )
+    income_donation = Income(
+        {
+            OLD_QUESTIONS: ("V500511", "V500711"),
+            BOTH_QUESTIONS: ("V500511", "V500711", "V5006A2"),
+            NEW_QUESTIONS: "V5006A2",
+        },
+        "Alimony and donations",
+    )
+    income_programs = Income(
+        {
+            OLD_QUESTIONS: ("V500811", "V500911", "V501011", "V501111"),
+            BOTH_QUESTIONS: (
+                *("V500811", "V500911", "V501011", "V501111"),
+                *("V5001A2", "V5002A2", "V5003A2", "V5005A2"),
+            ),
+            NEW_QUESTIONS: ("V5001A2", "V5002A2", "V5003A2", "V5005A2"),
+        },
+        "Social programs (BPC, Bolsa Familia and others) and unemployment insurance. "
+        "Only in the continuous survey",
+    )
+    income_social = Total("Total of pensions", "income_retirement")
+    income_capital = Total("Total of rents and investments", "income_rent", "income_investments")
+    income_misc = Total(
+        "Total of donations and social programs", "income_donation", "income_programs"
+    )
+    income = Total(
+        "Total monthly income", "income_work", "income_social", "income_capital", "income_misc"
+    )
+    income_household = Income({(..., ...): "VD5007"}, "Total monthly income of the household")
+    income_household_per_capita = Income({(..., ...): "VD5008"}, "Household income per resident")
+
+
+class ContinuousHousehold(_Common):
+    """Columns of the households, computed from the record of the person in charge."""
+
+    residents = Variable({(..., ...): "V2001"}, "Number of residents", dtype=np.float32)
+    income = Income({(..., ...): "VD5007"}, "Total monthly income of the residents")
+
+
+def households(people: pd.DataFrame) -> pd.DataFrame:
+    """Select the record of the person in charge of each household."""
+    return people[people["V2005"] == 1].reset_index(drop=True)

@@ -7,7 +7,7 @@ import pandas as pd
 
 from ..enums import Gender, Race
 from ..years import select_by_year
-from .columns import Columns, Income, Values, Variable, column
+from .columns import Columns, Income, Total, Values, Variable, column, recode
 from .state import state_codes
 
 
@@ -265,31 +265,22 @@ class IncomeFromWork(Columns):
         "Other jobs: value of the products received",
     )
 
-    @column
-    def income_work_main(self) -> Values | None:
-        """Total of the main job"""
-        return self.total(
-            "income_work_main",
-            "income_work_main_money_fixed",
-            "income_work_main_money_variable",
-            "income_work_main_products",
-        )
+    income_work_main = Total(
+        "Total of the main job",
+        "income_work_main_money_fixed",
+        "income_work_main_money_variable",
+        "income_work_main_products",
+    )
 
-    @column
-    def income_work_other(self) -> Values | None:
-        """Total of all the jobs except the main one"""
-        return self.total(
-            "income_work_other",
-            "income_work_secondary_money",
-            "income_work_secondary_products",
-            "income_work_extra_money",
-            "income_work_extra_products",
-        )
+    income_work_other = Total(
+        "Total of all the jobs except the main one",
+        "income_work_secondary_money",
+        "income_work_secondary_products",
+        "income_work_extra_money",
+        "income_work_extra_products",
+    )
 
-    @column
-    def income_work(self) -> Values | None:
-        """Total of all the jobs"""
-        return self.total("income_work", "income_work_main", "income_work_other")
+    income_work = Total("Total of all the jobs", "income_work_main", "income_work_other")
 
 
 class IncomeFromOtherSources(Columns):
@@ -304,7 +295,7 @@ class IncomeFromOtherSources(Columns):
             (1981, 1990): "V578",
             (1992, ...): ("V1252", "V1258"),
         },
-        "Retirement pensions. Includes survivor pensions in 1976",
+        "Retirement pensions. Includes survivor pensions in 1976 and in the continuous survey",
     )
     income_pension = Income(
         {
@@ -332,7 +323,8 @@ class IncomeFromOtherSources(Columns):
     )
     income_investments = Income(
         {1977: "V95", 1979: "V2361", (1992, ...): "V1273"},
-        "Interest and other yields. From 1992 on it includes social programs such as Bolsa Familia",
+        "Interest and other yields. In the annual survey, from 1992 on, it includes social "
+        "programs such as Bolsa Familia",
     )
     income_property_sales = Income(
         {1977: "V94", 1978: "V2483"}, "Sale of real estate, which IBGE counted as income"
@@ -352,35 +344,34 @@ class IncomeFromOtherSources(Columns):
         "Income that does not fit the other columns",
     )
 
-    @column
-    def income_social(self) -> Values | None:
-        """Total of pensions and of the permanence bonus"""
-        return self.total(
-            "income_social", "income_retirement", "income_pension", "income_permanence_bonus"
-        )
+    income_social = Total(
+        "Total of pensions and of the permanence bonus",
+        "income_retirement",
+        "income_pension",
+        "income_permanence_bonus",
+    )
 
-    @column
-    def income_capital(self) -> Values | None:
-        """Total of rents, investments and property sales"""
-        return self.total(
-            "income_capital", "income_rent", "income_investments", "income_property_sales"
-        )
+    income_capital = Total(
+        "Total of rents, investments and property sales",
+        "income_rent",
+        "income_investments",
+        "income_property_sales",
+    )
 
-    @column
-    def income_misc(self) -> Values | None:
-        """Total of donations and other income"""
-        return self.total("income_misc", "income_donation", "income_other")
+    income_misc = Total("Total of donations and other income", "income_donation", "income_other")
 
 
 class Person(Sample, Demography, Work, IncomeFromWork, IncomeFromOtherSources):
     """Columns of the person files."""
 
-    @column
-    def income(self) -> Values | None:
-        """Total monthly income, in the currency of the year. Missing for people without
-        income, and for people who did not declare some part of it
-        """
-        return self.total("income", "income_work", "income_social", "income_capital", "income_misc")
+    income = Total(
+        "Total monthly income, in the currency of the year. Missing for people "
+        "without income, and for people who did not declare some part of it",
+        "income_work",
+        "income_social",
+        "income_capital",
+        "income_misc",
+    )
 
     income_family = Income(
         {
@@ -402,11 +393,3 @@ class Person(Sample, Demography, Work, IncomeFromWork, IncomeFromOtherSources):
     income_family_per_capita = Income(
         {(2007, ...): "V4750"}, "Family income per member, as computed by IBGE"
     )
-
-
-def recode(values: np.ndarray, codes: dict, default: float) -> np.ndarray:
-    """Replace the codes. Anything that is not a known code becomes the default."""
-    result = np.full(len(values), default, dtype=float)
-    for code, replacement in codes.items():
-        result[values == code] = replacement
-    return result

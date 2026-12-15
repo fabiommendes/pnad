@@ -5,10 +5,11 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from pnad.build.household import Household
+from pnad.build.columns import Columns
+from pnad.build.continuous import ContinuousPerson
 from pnad.build.layout import load_layout
 from pnad.build.person import Person
-from pnad.build.pipeline import surveys
+from pnad.build.pipeline import COLUMNS, original_files
 
 STATE_VARIABLES = {1976: "V3", 1977: "V2", 1978: "V6", 1979: "V17"}
 
@@ -21,20 +22,20 @@ def person(year: int, **values: int) -> Person:
     return Person(year, frame, layout)
 
 
-def value(table: Person, column: str):
+def value(table: Columns, column: str):
     """The value of a column, with None for missing values."""
     [item] = pd.Series(getattr(table, column))
     return None if pd.isna(item) else item
 
 
-@pytest.mark.parametrize(("year", "kind"), surveys())
-def test_declared_variables_exist_in_the_layouts(year, kind):
-    layout = load_layout(year, kind)
+@pytest.mark.parametrize(("survey", "year", "kind"), original_files())
+def test_declared_variables_exist_in_the_layouts(survey, year, kind):
+    layout = load_layout(year, kind, survey)
     frame = pd.DataFrame(1, index=[0], columns=list(layout)).astype("Int64")
     state = "UF" if year >= 1992 else STATE_VARIABLES.get(year, "V10")
     frame[state] = 11
 
-    columns = {"person": Person, "household": Household}[kind](year, frame, layout).to_frame()
+    columns = COLUMNS[survey][kind](year, frame, layout).to_frame()
 
     assert {"weight", "state"} <= set(columns)
 
@@ -168,3 +169,42 @@ def test_retirement_of_1979_is_not_the_income_in_products():
 def test_undeclared_family_income_of_the_seventies_does_not_fill_the_field(raw):
     assert value(person(1978, V2547=raw), "income_family") is None
     assert value(person(1978, V2547=60_000), "income_family") == 60_000
+
+
+#
+# PNAD Contínua
+#
+def resident(year: int, **values: int) -> ContinuousPerson:
+    """A person of the continuous survey with the given raw variables."""
+    layout = load_layout(year, "person", "continuous")
+    assert values.keys() <= layout.keys()
+    frame = pd.DataFrame({name: [values.get(name, pd.NA)] for name in layout}, dtype="Int64")
+    return ContinuousPerson(year, frame, layout)
+
+
+@pytest.mark.parametrize(
+    ("code", "race"), [(1, "WHITE"), (2, "BLACK"), (3, "ASIAN"), (4, "BROWN"), (9, "UNKNOWN")]
+)
+def test_race_codes_of_the_continuous_survey(code, race):
+    assert value(resident(2023, V2010=code), "race") == race
+
+
+@pytest.mark.parametrize(("code", "years"), [(0, 0), (1, 0), (5, 4), (12, 11), (16, 15)])
+def test_education_of_the_continuous_survey_counts_eight_years_of_primary_school(code, years):
+    assert value(resident(2023, VD3005=code), "education_years") == years
+
+
+@pytest.mark.parametrize(
+    "pension",
+    [{"V500111": 900}, {"V500211": 900}, {"V5004A2": 900}],
+    ids=lambda raw: next(iter(raw)),
+)
+def test_continuous_survey_of_2015_has_the_old_and_the_new_questions(pension):
+    person = resident(2015, V403312=1000, **pension)
+    assert value(person, "income_retirement") == 900
+    assert value(person, "income") == 1900
+
+
+def test_social_programs_are_part_of_the_income():
+    person = resident(2023, V5002A2=600, V5005A2=100)
+    assert value(person, "income_programs") == value(person, "income") == 700

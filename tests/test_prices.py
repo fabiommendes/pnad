@@ -62,5 +62,15 @@ def test_invalid_month_of_prices(prices):
 
 
 def test_year_without_survey():
-    with pytest.raises(ValueError, match="no PNAD in 2010"):
+    with pytest.raises(ValueError, match="no annual PNAD in 2010"):
         pnad.deflator(2010, "2015-12")
+
+
+#: Official deflator of PNAD Contínua (CO2) in the first quarter, mean of the states.
+IBGE_FACTORS = {2012: 2.117211, 2016: 1.580700, 2020: 1.362821, 2025: 1.014787}
+
+
+@pytest.mark.parametrize("year", IBGE_FACTORS)
+def test_quarterly_inflation_is_close_to_the_official_one(year):
+    found = pnad.deflator(year, "2025-07", quarter=1) / pnad.deflator(2025, "2025-07", quarter=1)
+    assert found == pytest.approx(IBGE_FACTORS[year] / IBGE_FACTORS[2025], rel=0.01)

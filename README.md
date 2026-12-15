@@ -1,7 +1,8 @@
 # pnad
 
-Microdata of PNAD, the yearly household survey that IBGE ran in Brazil from 1976 to 2015,
-as pandas data frames. The columns have the same names and codes in every year.
+Microdata of the household surveys of IBGE in Brazil, from 1976 to 2025, as pandas data
+frames. The columns have the same names and codes in every year. Until 2015 the data comes
+from the annual PNAD, and after that from PNAD Contínua, which replaced it.
 
 ```python
 import numpy as np
@@ -19,13 +20,16 @@ adults.groupby("race", observed=True).apply(lambda g: np.average(g.income, weigh
 | Function | Result |
 |---|---|
 | `pnad.load(year, fields)` | One row per person |
+| `pnad.load(year, fields, prices="2025-12")` | The same, with the incomes in reais of that month |
+| `pnad.load(year, fields, survey="continuous")` | PNAD Contínua, also from 2012 to 2015 |
 | `pnad.load_household(year, fields)` | One row per household. Not available for 1977 |
 | `pnad.load_raw(year, kind)` | The original variables, such as `V4729`, with the codes of IBGE |
 | `pnad.fields()` | Description of each column, and the years that have it |
 | `pnad.fields(raw=2012)` | Description of the original variables of a year |
 | `pnad.YEARS`, `pnad.years(start, stop)` | The years of the survey |
 
-There was no survey in 1980, 1991, 1994, 2000 and 2010.
+There was no survey in 1980, 1991, 1994, 2000 and 2010. From 2012 to 2015 both surveys
+exist, and `load` uses the annual one unless you ask for the other.
 
 
 ## Before you compare years
@@ -34,7 +38,19 @@ There was no survey in 1980, 1991, 1994, 2000 and 2010.
 `pnad.load(1985, prices="2025-12")` converts the incomes to reais of December 2025. The
 conversion uses the INPC with the corrections that [Corseuil and Foguel (2002)][deflators]
 proposed for the surveys of IBGE. `pnad.deflator(1985, "2025-12")` is the factor, for incomes
-that come from `load_raw`.
+that come from `load_raw`. In PNAD Contínua the prices are the ones of the quarter of the
+interview. IBGE uses another index, the IPCA of each state, so its tables have slightly
+different values.
+
+**The change of survey.** PNAD Contínua interviews people during the whole year, and the annual
+PNAD did it in September. From 2012 to 2015 you can compare the two, and their mean incomes
+differ by a few percent. For a series that begins in 2012 or later, use
+`survey="continuous"` in all the years. The files have the first visit to each household. The
+pandemic disrupted the first visits of 2020 and 2021, so these years have the fifth.
+
+In PNAD Contínua, `income_retirement` includes survivor pensions, `income_programs` has the
+social programs, which the annual survey counted as `income_investments`, and people under 14
+have no data about work. The sample covers the whole country.
 
 **Missing income.** `income` is missing both for people without income and for people who did
 not declare some part of it.
@@ -61,10 +77,11 @@ only part of the sample has it, and the others are `UNKNOWN`.
 
 The files come from the [IBGE site][ibge]. The build needs one folder per year, with the zip
 files of IBGE or with the older text files (`pnad1985.txt`, `pes2001.txt`, `dom2001.txt`),
-which can be compressed with gzip.
+which can be compressed with gzip. [PNAD Contínua][continuous] needs one folder per year
+inside `continuous`, with the zip file of the visit and the `input_PNADC_*.txt` of that year.
 
 ```sh
-python -m pnad.build files data build         # convert everything to Parquet, about 10 minutes
+python -m pnad.build files data build         # convert everything to Parquet
 PNAD_DATA=build pytest                        # compare the result with the IBGE totals
 python -m pnad.build manifest build 2026.12   # write the checksums in pnad/manifest.json
 ```
@@ -79,4 +96,5 @@ again from the documentation of IBGE.
 data are skipped if `PNAD_DATA` is not set.
 
 [ibge]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_anual/microdados/
+[continuous]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/
 [deflators]: https://www.ipea.gov.br/portal/images/stories/PDFs/TDs/td_0897.pdf

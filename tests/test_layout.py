@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from pnad.build.layout import Variable, load_layout, parse_dictionary, parse_sas, save_layout
-from pnad.build.pipeline import surveys
+from pnad.build.pipeline import original_files
 
 SAS = """
 DATA PES; INFILE 'PES.TXT' LRECL=40;
@@ -72,9 +72,9 @@ def test_saved_layout_can_be_loaded(tmp_path):
     assert original.splitlines()[0] == "name,start,size,label"
 
 
-@pytest.mark.parametrize(("year", "kind"), surveys())
-def test_layouts_in_the_package_are_plausible(year, kind):
-    layout = load_layout(year, kind)
+@pytest.mark.parametrize(("survey", "year", "kind"), original_files())
+def test_layouts_in_the_package_are_plausible(survey, year, kind):
+    layout = load_layout(year, kind, survey)
 
     assert len(layout) > 20
     assert all(

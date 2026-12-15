@@ -19,7 +19,7 @@ import functools
 import math
 from importlib import resources
 
-from .years import YEARS, YearRange, select_by_year
+from .years import ANNUAL_YEARS, YearRange, select_by_year
 
 type Month = tuple[int, int]
 
@@ -62,8 +62,8 @@ def deflator(year: int, prices: str, quarter: int | None = None) -> float:
     if quarter is not None:
         months = [(year, 3 * quarter - i) for i in range(3)]
         return _index(month) / math.prod(_index(each) for each in months) ** (1 / 3)
-    if year not in YEARS:
-        raise ValueError(f"there was no PNAD in {year}")
+    if year not in ANNUAL_YEARS:
+        raise ValueError(f"there was no annual PNAD in {year}. PNAD Contínua needs the quarter")
     currency = select_by_year(year, CURRENCY)
     assert currency is not None
     return _index(month) / _survey_index(year) / currency

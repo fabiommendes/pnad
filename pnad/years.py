@@ -4,9 +4,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from types import EllipsisType
+from typing import Literal
+
+#: The yearly survey that ended in 2015, and PNAD Contínua, which replaced it.
+type Survey = Literal["annual", "continuous"]
 
 #: There was no survey in the census years (1980, 1991, 2000 and 2010) nor in 1994.
-YEARS: tuple[int, ...] = (
+ANNUAL_YEARS: tuple[int, ...] = (
     *range(1976, 1980),
     *range(1981, 1991),
     *(1992, 1993),
@@ -14,6 +18,8 @@ YEARS: tuple[int, ...] = (
     *range(2001, 2010),
     *range(2011, 2016),
 )
+CONTINUOUS_YEARS: tuple[int, ...] = tuple(range(2012, 2026))
+YEARS: tuple[int, ...] = tuple(sorted({*ANNUAL_YEARS, *CONTINUOUS_YEARS}))
 
 type Bound = int | EllipsisType
 type YearRange = int | tuple[Bound, Bound]
@@ -28,6 +34,16 @@ def years(start: Bound = ..., stop: Bound = ...) -> list[int]:
     [1990, 1992, 1993, 1995, 1996, 1997, 1998, 1999]
     """
     return [year for year in YEARS if contains((start, stop), year)]
+
+
+def default_survey(year: int) -> Survey:
+    """The annual survey while it existed, and then the continuous one."""
+    return "annual" if year <= ANNUAL_YEARS[-1] else "continuous"
+
+
+def file_stem(kind: str, year: int, survey: Survey) -> str:
+    """Name of the files of a survey, without prefix and extension."""
+    return f"{kind}-{year}" if survey == "annual" else f"{survey}-{kind}-{year}"
 
 
 def contains(span: YearRange, year: int) -> bool:

@@ -19,7 +19,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from .prices import deflator
-from .years import YEARS
+from .years import ANNUAL_YEARS, CONTINUOUS_YEARS, YEARS, Survey, default_survey, file_stem
 
 type Kind = Literal["person", "household"]
 
@@ -31,7 +31,11 @@ class DataNotFound(LookupError):
 
 
 def load(
-    year: int, fields: Iterable[str] | None = None, *, prices: str | None = None
+    year: int,
+    fields: Iterable[str] | None = None,
+    *,
+    prices: str | None = None,
+    survey: Survey | None = None,
 ) -> pd.DataFrame:
     """Load the people interviewed in a year, one per row.
 
@@ -41,12 +45,14 @@ def load(
             the columns. The name "year" is also valid, and adds a column with the year.
         prices: Convert the incomes to reais of this month, such as "2025-12". Without it,
             they are in the currency of the year. `pnad.deflator` explains the conversion.
+        survey: "annual" for the PNAD that ended in 2015, or "continuous" for PNAD Contínua,
+            which began in 2012. By default, the annual one until 2015.
 
     Raises:
         DataNotFound: If there was no survey in the year, or if it does not have some column.
         ValueError: If there is no price index for the month.
     """
-    return _load("person", year, fields, prices)
+    return _load("person", year, fields, prices, survey)
 
 
 #: Old name of `load`.
@@ -54,40 +60,56 @@ load_person = load
 
 
 def load_household(
-    year: int, fields: Iterable[str] | None = None, *, prices: str | None = None
+    year: int,
+    fields: Iterable[str] | None = None,
+    *,
+    prices: str | None = None,
+    survey: Survey | None = None,
 ) -> pd.DataFrame:
     """Load the households interviewed in a year, one per row.
 
     The arguments are the same of `load`. There is no household data for 1977.
     """
-    return _load("household", year, fields, prices)
+    return _load("household", year, fields, prices, survey)
 
 
-def load_raw(year: int, kind: Kind = "person", fields: Iterable[str] | None = None) -> pd.DataFrame:
+def load_raw(
+    year: int,
+    kind: Kind = "person",
+    fields: Iterable[str] | None = None,
+    *,
+    survey: Survey | None = None,
+) -> pd.DataFrame:
     """Load the original variables, with the names and codes that IBGE used in that year.
 
     The household files also have the households that did not answer the interview.
+    PNAD Contínua does not have household files, and its replicate weights are left out.
     Use `fields(kind, raw=year)` to see the names of the variables.
     """
-    return _read(f"raw-{kind}-{year}", None if fields is None else list(fields))
+    stem = file_stem(kind, year, survey or default_survey(year))
+    return _read(f"raw-{stem}", None if fields is None else list(fields))
 
 
-def fields(kind: Kind = "person", *, raw: int | None = None) -> pd.DataFrame:
+def fields(
+    kind: Kind = "person", *, raw: int | None = None, survey: Survey | None = None
+) -> pd.DataFrame:
     """Describe the columns, with the years that have each one.
 
     If `raw` is a year, describe the original variables of that year instead.
     """
     if raw is not None:
-        _entry(f"raw-{kind}-{raw}")
-        path = resources.files(__package__) / "layouts" / f"{kind}-{raw}.csv"
+        stem = file_stem(kind, raw, survey or default_survey(raw))
+        _entry(f"raw-{stem}")
+        path = resources.files(__package__) / "layouts" / f"{stem}.csv"
         with path.open(encoding="utf-8") as fd:
             table = pd.read_csv(fd, index_col="name", keep_default_na=False)
         return table[["label"]]
 
     manifest = _manifest()
-    columns_of = {
-        year: set(manifest["files"].get(f"{kind}-{year}", {}).get("columns", ())) for year in YEARS
-    }
+    columns_of = {}
+    for year in YEARS:
+        stem = file_stem(kind, year, survey or default_survey(year))
+        columns_of[year] = set(manifest["files"].get(stem, {}).get("columns", ()))
     return pd.DataFrame(
         [
             (name, description, [year for year in YEARS if name in columns_of[year]])
@@ -97,21 +119,38 @@ def fields(kind: Kind = "person", *, raw: int | None = None) -> pd.DataFrame:
     ).set_index("name")
 
 
-def _load(kind: Kind, year: int, names: Iterable[str] | None, prices: str | None) -> pd.DataFrame:
+def _load(
+    kind: Kind,
+    year: int,
+    names: Iterable[str] | None,
+    prices: str | None,
+    survey: Survey | None,
+) -> pd.DataFrame:
     if isinstance(names, str):
         raise TypeError(f"fields must be a list of names, not the string {names!r}")
-    if names is not None:
-        names = list(names)
-    frame = _read(f"{kind}-{year}", names and [name for name in names if name != "year"])
-    if prices is not None:
-        factor = deflator(year, prices)
-        for name in frame.columns[frame.columns.str.startswith("income")]:
-            frame[name] *= factor
-    if names is None:
+    survey = survey or default_survey(year)
+    stem = file_stem(kind, year, survey)
+    wanted = None if names is None else list(names)
+    stored = wanted and [name for name in wanted if name != "year"]
+    if prices is None:
+        frame = _read(stem, stored)
+    elif survey == "annual":
+        frame = _convert_incomes(_read(stem, stored), deflator(year, prices))
+    else:
+        factors = {q: deflator(year, prices, quarter=q) for q in range(1, 5)}
+        quarter = _read(stem, ["quarter"])["quarter"]
+        frame = _convert_incomes(_read(stem, stored), quarter.map(factors).astype(float))
+    if wanted is None:
         return frame
-    if "year" in names:
+    if "year" in wanted:
         frame["year"] = year
-    return frame[names]
+    return frame[wanted]
+
+
+def _convert_incomes(frame: pd.DataFrame, factor: float | pd.Series) -> pd.DataFrame:
+    for name in frame.columns[frame.columns.str.startswith("income")]:
+        frame[name] *= factor
+    return frame
 
 
 def _read(name: str, columns: list[str] | None) -> pd.DataFrame:
@@ -137,7 +176,10 @@ def _entry(name: str) -> dict:
     try:
         return _manifest()["files"][name]
     except KeyError:
-        raise DataNotFound(f"there is no file {name}. The surveys are in {list(YEARS)}") from None
+        raise DataNotFound(
+            f"there is no file {name}. The annual survey has the years {list(ANNUAL_YEARS)}, "
+            f"and the continuous one, {list(CONTINUOUS_YEARS)}"
+        ) from None
 
 
 def _local_path(name: str, entry: dict) -> Path:

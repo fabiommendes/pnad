@@ -18,12 +18,16 @@ def server(tmp_path, monkeypatch):
     tables = {
         "person-2015": pd.DataFrame({"age": [30, 40], "income": [1.0, None]}),
         "raw-person-2015": pd.DataFrame({"V8005": [30, 40]}),
+        "continuous-person-2015": pd.DataFrame({"quarter": [1, 4], "income": [1.0, 1.0]}),
+        "continuous-person-2016": pd.DataFrame({"quarter": [1, 4], "income": [1.0, 1.0]}),
     }
     for name, table in tables.items():
         path = site / f"{name}.parquet"
         table.to_parquet(path)
         files[name] = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     files["person-2015"]["columns"] = ["age", "income"]
+    for year in (2015, 2016):
+        files[f"continuous-person-{year}"]["columns"] = ["quarter", "income"]
     manifest = {
         "version": "test",
         "files": files,
@@ -111,3 +115,21 @@ def test_prices_convert_only_the_incomes(server):
     nominal, real = pnad.load(2015), pnad.load(2015, prices="2025-12")
     assert real["income"][0] == pytest.approx(pnad.deflator(2015, "2025-12"))
     assert real["age"].tolist() == nominal["age"].tolist()
+
+
+def test_survey_can_be_chosen_while_both_exist(server):
+    assert "age" in pnad.load(2015)
+    assert "quarter" in pnad.load(2015, survey="continuous")
+    assert "quarter" in pnad.load(2016)
+
+
+def test_fields_follow_the_survey(server):
+    assert pnad.fields().loc["income", "years"] == [2015, 2016]
+    assert pnad.fields(survey="annual").loc["income", "years"] == [2015]
+
+
+def test_prices_of_the_continuous_survey_depend_on_the_quarter(server):
+    real = pnad.load(2016, ["income"], prices="2025-12")
+    expected = [pnad.deflator(2016, "2025-12", quarter=quarter) for quarter in (1, 4)]
+    assert list(real) == ["income"]
+    assert real["income"].tolist() == pytest.approx(expected)

@@ -1,12 +1,12 @@
 {
- "version": "2026.12",
+ "version": "2026.12.1",
  "descriptions": {
   "person": {
-   "income_retirement": "Retirement pensions. Includes survivor pensions in 1976",
+   "income_retirement": "Retirement pensions. Includes survivor pensions in 1976 and in the continuous survey",
    "income_pension": "Survivor pensions",
    "income_permanence_bonus": "Bonus for people who could retire but keep working",
    "income_rent": "Rents",
-   "income_investments": "Interest and other yields. From 1992 on it includes social programs such as Bolsa Familia",
+   "income_investments": "Interest and other yields. In the annual survey, from 1992 on, it includes social programs such as Bolsa Familia",
    "income_property_sales": "Sale of real estate, which IBGE counted as income",
    "income_donation": "Donations and allowances from people of other households",
    "income_other": "Income that does not fit the other columns",
@@ -45,16 +45,1106 @@
    "income_family": "Total monthly income of the family, as computed by IBGE",
    "income_household": "Total monthly income of the household, as computed by IBGE",
    "income_household_per_capita": "Household income per resident, as computed by IBGE",
-   "income_family_per_capita": "Family income per member, as computed by IBGE"
+   "income_family_per_capita": "Family income per member, as computed by IBGE",
+   "quarter": "Quarter of the interview, from 1 to 4. Only in the continuous survey",
+   "income_programs": "Social programs (BPC, Bolsa Familia and others) and unemployment insurance. Only in the continuous survey"
   },
   "household": {
    "weight": "Number of households that the household represents. IBGE revised it after the 1991 census in 1984, 1986, 1987 and 1989, so it matches `weight_census91` of the people",
    "state": "State. Before 1981, MT includes MS. Before 1992, GO includes TO",
    "residents": "Number of residents",
-   "income": "Total monthly income of the residents, in the currency of the year, as computed by IBGE"
+   "income": "Total monthly income of the residents, in the currency of the year, as computed by IBGE",
+   "quarter": "Quarter of the interview, from 1 to 4. Only in the continuous survey"
   }
  },
  "files": {
+  "continuous-household-2012": {
+   "sha256": "b89e11a8bf630a8960557ad3190c742c51917bdc220d3241357616052bd306a3",
+   "size": 1584952,
+   "rows": 137938,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2013": {
+   "sha256": "d9755aebd3ee95c90029a7e463067185c7b7bcd8413196775006c27b4dfb05b2",
+   "size": 1652037,
+   "rows": 145074,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2014": {
+   "sha256": "cff9323da2f9a15fae5486839a2ce9eb361be350c5c5d784657a5f5259010d44",
+   "size": 1694268,
+   "rows": 149052,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2015": {
+   "sha256": "8f3fcd538e6c0432602c06e340bf3a2c1855a4c5e0546c1988f4a7342383c1fd",
+   "size": 1695863,
+   "rows": 149423,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2016": {
+   "sha256": "d869a846d9c59782e2a8bda620a8db930e78d7eacf8904ca010fab2a2e745167",
+   "size": 1708190,
+   "rows": 151284,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2017": {
+   "sha256": "d636a8815e621644faf5ef64ff87558068e2ae53c1060c3061f0dd6a76f7480f",
+   "size": 1710357,
+   "rows": 151655,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2018": {
+   "sha256": "45175a6169dcea99fb167857d5a66d7768b00ec2fa359fcf7e6c26769bc2c7ef",
+   "size": 1713977,
+   "rows": 151979,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2019": {
+   "sha256": "7b6496b56b9a315ff542d26a4df2960b82671611a992fa508e5cf797aa8dea0f",
+   "size": 1705842,
+   "rows": 150667,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2020": {
+   "sha256": "4cf072a065816327e84108a10b4676c62e88e6ccbe15632171961df1aa5a4512",
+   "size": 1415026,
+   "rows": 122793,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2021": {
+   "sha256": "e301d7cd94dce265006052d3d2deb831077d3a03121766fda719eb04c257aa46",
+   "size": 1333318,
+   "rows": 116923,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2022": {
+   "sha256": "85dcf00bca448d7f67b0ddddba0657094f0e6b08ee68450d08fae1d6fd991a92",
+   "size": 1505951,
+   "rows": 132587,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2023": {
+   "sha256": "758dd2ad114ea62e781a340508e1da61a67738be43bc469ce6f784bfb1e413c4",
+   "size": 1572367,
+   "rows": 139014,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2024": {
+   "sha256": "571b1455c5c82c43d3b54b68d4e393f89d5fc7f8a43b7dab1c464255939b7475",
+   "size": 1588650,
+   "rows": 140385,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-household-2025": {
+   "sha256": "09641902be57b7106c19e5a8ea3c1f71000f06c64795f4c0cf5a5ae92af6f54a",
+   "size": 1683164,
+   "rows": 152488,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "continuous-person-2012": {
+   "sha256": "1971b709cb2a69fd9aa38b9f706c2a60326e3bccb1d1a94f3767c209ee50409f",
+   "size": 5617764,
+   "rows": 446445,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2013": {
+   "sha256": "ac739aed6ee25636426afdb5ce8fe63437d21e5b15f2e2ab052995a6316eaef2",
+   "size": 5787405,
+   "rows": 461033,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2014": {
+   "sha256": "8dc1a323a71cf681cc56b5c818247da7d44ec71dabca4f212aa5c2f75de78c41",
+   "size": 5880565,
+   "rows": 465038,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2015": {
+   "sha256": "cba0aec90e879d7fca45b0337dc4e8bbb4d3929bc35342d48872bf2bdd83ca6b",
+   "size": 5871553,
+   "rows": 459273,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2016": {
+   "sha256": "12bafd1f50c1113d88d6bf3963178293b7fa475635cd5423356967b62f54e1fb",
+   "size": 5780209,
+   "rows": 459718,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2017": {
+   "sha256": "085f601fbe64f679d26bc53792a2e48594a63329587bab0665e1d16b65e7fd0b",
+   "size": 5807722,
+   "rows": 457992,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2018": {
+   "sha256": "7eb0bec82d9e957f856fe33d80af4e57e7ee102c6a7cbcabf2dd9562e6d90b0e",
+   "size": 5848274,
+   "rows": 452654,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2019": {
+   "sha256": "d79d304ffc42ede06eed2e15c0c36430c4f90e8c04ff20f9776bcbfa3f822814",
+   "size": 5732013,
+   "rows": 443790,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2020": {
+   "sha256": "d15e86ca4490682f88a832f5d695a850ff67ac4df83f7db31f929b3386277e22",
+   "size": 4549013,
+   "rows": 355436,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2021": {
+   "sha256": "d6ff9febcb4f714540ce9718060e2fe9c7888a9f6cb67f53ad679fbeeea0532d",
+   "size": 4243351,
+   "rows": 335100,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2022": {
+   "sha256": "0517739b51d093c959eb6146fda991473d7887b4774501f46b137daa0fe58fa5",
+   "size": 4911504,
+   "rows": 376821,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2023": {
+   "sha256": "e7e294bef2f7d945b978bcf4f0d4c3fdd109460a9ea8d2176f50066c6711618d",
+   "size": 5079651,
+   "rows": 383049,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2024": {
+   "sha256": "3d9947fc7727da8f226212d2302297de32d4d40ca8657194f0079125fab2a55c",
+   "size": 5134620,
+   "rows": 381815,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "continuous-person-2025": {
+   "sha256": "e7b9f95be38ca4d205acaf356e13849b5493b251292c021bffd41b32d4b8f953",
+   "size": 5457195,
+   "rows": 408364,
+   "columns": [
+    "weight",
+    "quarter",
+    "state",
+    "gender",
+    "age",
+    "race",
+    "education_years",
+    "occupation_week",
+    "occupation_secondary",
+    "is_active",
+    "is_occupied",
+    "work_hours_class",
+    "income_work_main_money_fixed",
+    "income_work_main_products",
+    "income_work_secondary_money",
+    "income_work_secondary_products",
+    "income_work_extra_money",
+    "income_work_extra_products",
+    "income_work_main",
+    "income_work_other",
+    "income_work",
+    "income_retirement",
+    "income_rent",
+    "income_investments",
+    "income_donation",
+    "income_programs",
+    "income_social",
+    "income_capital",
+    "income_misc",
+    "income",
+    "income_household",
+    "income_household_per_capita"
+   ]
+  },
+  "household-1976": {
+   "sha256": "258cb2dd7dfca83e7b618df7042f3d031fccaf4de2620d0190b353c029507d05",
+   "size": 119315,
+   "rows": 85075,
+   "columns": [
+    "weight",
+    "state",
+    "residents"
+   ]
+  },
+  "household-1978": {
+   "sha256": "bacf1612b57ecacc5276d7117eedaaa23747854a3aeb3fba127c40b26a768f3a",
+   "size": 356780,
+   "rows": 108776,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1979": {
+   "sha256": "6dd191fffe5ffeae03ce06080db18c99b4cef32eb538a4dd871e73be545cfa91",
+   "size": 312258,
+   "rows": 88975,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1981": {
+   "sha256": "34661101c6d9e63c710fba2727d235b9f7035f463cf80c3758c1904536416a9a",
+   "size": 311947,
+   "rows": 103961,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1982": {
+   "sha256": "1123322a20178191a10c07976e341139d36bde3c2b77cc3a7bdb3dbd18c33b83",
+   "size": 357462,
+   "rows": 112009,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1983": {
+   "sha256": "97152c039263f7fd013a0140be6f99b3f3b791b325ebee173c73d008b72dd51f",
+   "size": 413164,
+   "rows": 114186,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1984": {
+   "sha256": "ca8f329ce2e7e180380f76b2b41a47021592d8c7bb2266ac9f384ad4e6e5bad8",
+   "size": 389291,
+   "rows": 116409,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1985": {
+   "sha256": "97a4c79be0300bb47c4a7c74f19b83c15a2b5e2fe0a8df2e751413afa28d2460",
+   "size": 418934,
+   "rows": 119651,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1986": {
+   "sha256": "e63dfc2ac9a9fc24e79a8f2d31eb83e323051103490bf6cbaa12a5ab34ca0ae8",
+   "size": 170915,
+   "rows": 65446,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1987": {
+   "sha256": "6901c28610e451c721bad3dfcd8fb7dd191fa438512e8836e52cc8a0c51dd416",
+   "size": 208078,
+   "rows": 68739,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1988": {
+   "sha256": "0c9bcaff462593c33b09e692a66f71718dc2911cbd933e394d0b6a59178b95f8",
+   "size": 236954,
+   "rows": 69066,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1989": {
+   "sha256": "5b3b75bda03e881f045f344141dd1979689d426a4de07bd9391cf315a09e5185",
+   "size": 180569,
+   "rows": 70834,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1990": {
+   "sha256": "ed981c541b90f44ab2ff637a0da9813632b521284ffd59dea889be5894b14c8f",
+   "size": 237980,
+   "rows": 73200,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1992": {
+   "sha256": "53d147c3c60ef0ff001f742b76a44ce136afbe6a837e917a89d76f17f67f5c27",
+   "size": 238343,
+   "rows": 78321,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1993": {
+   "sha256": "ec6af3b9377b148ff96089ad05446af175aa7d8ff56b834249fe647c628d6c3f",
+   "size": 237273,
+   "rows": 80167,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1995": {
+   "sha256": "c075e9b2b0a59f5f1fa6478d50437578999fd773b012b45d50d597be1ea6fc69",
+   "size": 182950,
+   "rows": 85270,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1996": {
+   "sha256": "5e942dba557e3af272aab3d6b96a46af95c00017ca26f7419c9f2f41b627800c",
+   "size": 185243,
+   "rows": 84947,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1997": {
+   "sha256": "955ea7ccb24d5aafac8091619ba298ae39361d2e5f76349216ee436bf5aef708",
+   "size": 186667,
+   "rows": 89939,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1998": {
+   "sha256": "727e5b0b937b3c89398d0db40d097e2bc26800452561ccff939a71d4f56ccf42",
+   "size": 192228,
+   "rows": 90913,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-1999": {
+   "sha256": "72b1f3f4fec26e2dd1962b261d7cb3f3b1e01cbe2be428a7aef2b9eba4fa235c",
+   "size": 203883,
+   "rows": 93959,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2001": {
+   "sha256": "6c28fd78c39a1a026095d0b28c5e932650abfe00cdf2576faaa42f926e6887da",
+   "size": 216133,
+   "rows": 103483,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2002": {
+   "sha256": "591f7e2bcb60e912cf236eb4cc01790d5f7dbe46871edc5332ed23659acb5d37",
+   "size": 216752,
+   "rows": 105984,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2003": {
+   "sha256": "69eb1fdd3762f536477bf961d1ed53e8a82de6ce020457f241430e3baf92abcf",
+   "size": 229180,
+   "rows": 107846,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2004": {
+   "sha256": "765416925e04f7a1363b947cf5cc4809b72fb1a5d76007e5706bbc3afc01914b",
+   "size": 247672,
+   "rows": 112716,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2005": {
+   "sha256": "38ad8d1649f03ba9a6e5516fe847a5c3af88c121d09c8d6677d5f56f5ae6b55a",
+   "size": 242460,
+   "rows": 116452,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2006": {
+   "sha256": "fc016b3c0202ef4436ab90e024cb5eb142b787ab0f7c2b355d6ff727af6451e9",
+   "size": 253302,
+   "rows": 118590,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2007": {
+   "sha256": "e28a736535743e8e7380ceabe67221e6f86e2a89de4fcb7f7de7dc85ad1f32f8",
+   "size": 255281,
+   "rows": 117858,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2008": {
+   "sha256": "ec99532d21d4d191ca574c69a98d5577999f18aa1d4be7ed4399114ee8fce37d",
+   "size": 262556,
+   "rows": 118138,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2009": {
+   "sha256": "f6ab3f2565e90a20d75b043d6c3f29e9468cbdff41f76a01128cd936f7e17dfd",
+   "size": 277399,
+   "rows": 121163,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2011": {
+   "sha256": "6d30daa26935265f2a318d8c84583f06bb0b3dbe4fe192b039d5f75ca3b8ac06",
+   "size": 250667,
+   "rows": 111986,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2012": {
+   "sha256": "892951153f5f7ee0659e5e9468426e36e55ad72d1f7fa361147483510a0e81ad",
+   "size": 254522,
+   "rows": 114906,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2013": {
+   "sha256": "810fcff1d5e1452007476422f29d6e6a1a668f7df3613a594df88b9d99cbbf60",
+   "size": 256736,
+   "rows": 116543,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2014": {
+   "sha256": "f018e2e2ed2e52bb2c3f5ce83c9f1b6cf2f35ec79f382f58f00e51212bd9cad5",
+   "size": 265522,
+   "rows": 119001,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
+  "household-2015": {
+   "sha256": "1fc5a5dcb735244c786ccf9130766f435bfff645e2bb0353ffcd096090197101",
+   "size": 266876,
+   "rows": 117939,
+   "columns": [
+    "weight",
+    "state",
+    "residents",
+    "income"
+   ]
+  },
   "person-1976": {
    "sha256": "2e6942deb3ca18da79f108abd9b068a46d01f1f1a743f6f084cf9b3383fc9244",
    "size": 2052641,
@@ -83,29 +1173,9 @@
     "income"
    ]
   },
-  "raw-person-1976": {
-   "sha256": "1c2df53d1b72b913e0d668ae0f67d11a0e16e3cfab5534e86f5b709cb7c1258b",
-   "size": 21206204,
-   "rows": 393956
-  },
-  "household-1976": {
-   "sha256": "258cb2dd7dfca83e7b618df7042f3d031fccaf4de2620d0190b353c029507d05",
-   "size": 119315,
-   "rows": 85075,
-   "columns": [
-    "weight",
-    "state",
-    "residents"
-   ]
-  },
-  "raw-household-1976": {
-   "sha256": "188a9d23193739abd6643984b994c2938126d80997d91980257bd71eaddc4236",
-   "size": 2181264,
-   "rows": 98519
-  },
   "person-1977": {
-   "sha256": "47d20dc581abb1d2aaba13ee61224755a84a0c1d86e3d3f655c0bad4e591b06f",
-   "size": 3137064,
+   "sha256": "a4e3ff5771b106fed32669361d22d14a7ae32a32b8d3a9453a4ae45685e6beba",
+   "size": 3136781,
    "rows": 498679,
    "columns": [
     "income_retirement",
@@ -135,14 +1205,9 @@
     "income_family"
    ]
   },
-  "raw-person-1977": {
-   "sha256": "0226e82f4024817a8baf0fa32f1cf7812e8ef82aec8688e949e49f45e2d39fb1",
-   "size": 20802839,
-   "rows": 498679
-  },
   "person-1978": {
-   "sha256": "dd43541033afb5bb4a0238da7961b0efea4330c7aba0fbdc538c352a916ae5f1",
-   "size": 3993756,
+   "sha256": "42fbfa1b9cf93a73d9cdb377447290ca1b3409c8d4252f9bd97608af076accf1",
+   "size": 3994617,
    "rows": 534109,
    "columns": [
     "income_retirement",
@@ -174,30 +1239,9 @@
     "income_family"
    ]
   },
-  "raw-person-1978": {
-   "sha256": "9520bf254cae51fe20a03ef07ce772db60805c31eebd831b2f1757f3b45b20c3",
-   "size": 15633814,
-   "rows": 534109
-  },
-  "household-1978": {
-   "sha256": "7abb4c5bd5fd759432d213cd1ee1933a5084f00bfb3945d88f18cf8398396d72",
-   "size": 356739,
-   "rows": 108776,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1978": {
-   "sha256": "99fcb9e17997a4088f8739b483d404cce69f2899416099e07a0c424c929ef923",
-   "size": 1845921,
-   "rows": 108776
-  },
   "person-1979": {
-   "sha256": "45b29dfb311daac11f5a48c99d21439e8e5aeb777f98d4356ac15ed7a12c868d",
-   "size": 3330246,
+   "sha256": "981ad4774ace166c0f3ee8138735af67cfb412ff3fed03a1c62399d526b62a7f",
+   "size": 3329410,
    "rows": 437564,
    "columns": [
     "income_retirement",
@@ -226,27 +1270,6 @@
     "income",
     "income_family"
    ]
-  },
-  "raw-person-1979": {
-   "sha256": "e3867309913904153979e9a9c1071bac51bb07228eb9e41ce27b5f98699b0ccc",
-   "size": 10345817,
-   "rows": 437564
-  },
-  "household-1979": {
-   "sha256": "9d2fdf4ee492b731a39134e6d50b72466a9622be5522bfd05a598b626ca8186c",
-   "size": 311831,
-   "rows": 88975,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1979": {
-   "sha256": "6469e0e06c58434408d24b294506e4dbf5c741506c048e350fca4d8db50bb3f4",
-   "size": 1180088,
-   "rows": 88975
   },
   "person-1981": {
    "sha256": "228d51a996098f9ede9f37f7a54ae5bc582ff4b9c6733f21c17030ddc6e09bc6",
@@ -278,27 +1301,6 @@
     "income",
     "income_family"
    ]
-  },
-  "raw-person-1981": {
-   "sha256": "00630db2727b6c0c705b52da2ad25cdc3272579dc423a785291502b207989fe3",
-   "size": 13934167,
-   "rows": 482610
-  },
-  "household-1981": {
-   "sha256": "34661101c6d9e63c710fba2727d235b9f7035f463cf80c3758c1904536416a9a",
-   "size": 311947,
-   "rows": 103961,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1981": {
-   "sha256": "e4d51bc800c83956f5420231192fee18418d6f923d27ea276837978f9147a6c3",
-   "size": 2411082,
-   "rows": 103961
   },
   "person-1982": {
    "sha256": "0f07026ee781c78ee874d9e1a41c2cc86e0cd5d4f5b81efb4610bc65914d2aa1",
@@ -332,27 +1334,6 @@
     "income_family"
    ]
   },
-  "raw-person-1982": {
-   "sha256": "166c1c88e43e3ba5b8f7e46ebbd3d5d395426ce4a1e60da5ce6b015e315ba295",
-   "size": 18008473,
-   "rows": 507030
-  },
-  "household-1982": {
-   "sha256": "1123322a20178191a10c07976e341139d36bde3c2b77cc3a7bdb3dbd18c33b83",
-   "size": 357462,
-   "rows": 112009,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1982": {
-   "sha256": "0d3df0fe117495ab7fd7cd062ca94dfcf89188122b80788d57dadb774081b1b6",
-   "size": 2206011,
-   "rows": 112009
-  },
   "person-1983": {
    "sha256": "a463148161bebc0cea46abe6e8b4d0617ae79d4f9bf48267cae6f3dddeaa2f18",
    "size": 4013814,
@@ -383,27 +1364,6 @@
     "income",
     "income_family"
    ]
-  },
-  "raw-person-1983": {
-   "sha256": "9b8ef584fc9e96765ea4779b8672af6e6289d65514e85029556faf311780a1ee",
-   "size": 18781807,
-   "rows": 512016
-  },
-  "household-1983": {
-   "sha256": "97152c039263f7fd013a0140be6f99b3f3b791b325ebee173c73d008b72dd51f",
-   "size": 413164,
-   "rows": 114186,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1983": {
-   "sha256": "9de2103cc82f7ce44fc6b1af27130c0471e0d8a232015876397cab2350beb4c6",
-   "size": 1573484,
-   "rows": 114186
   },
   "person-1984": {
    "sha256": "1a97b8d29bbb22eedcc270509ace574b90dedcc4e03225710bed4cca6d42c567",
@@ -438,27 +1398,6 @@
     "income_family"
    ]
   },
-  "raw-person-1984": {
-   "sha256": "a07e1eaa2e5f867f335f9c1dc04f3c06c4f03ec835857dd545a8e109924f16c0",
-   "size": 17175328,
-   "rows": 514866
-  },
-  "household-1984": {
-   "sha256": "ca8f329ce2e7e180380f76b2b41a47021592d8c7bb2266ac9f384ad4e6e5bad8",
-   "size": 389291,
-   "rows": 116409,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1984": {
-   "sha256": "804b134f7e3b47285ca3288ac47abbcd45df8c4a033dfeec42d9259e56767706",
-   "size": 1581333,
-   "rows": 116409
-  },
   "person-1985": {
    "sha256": "1d78ca563b9efdb03116d4120afeaf38b87378d7a55c8298fad8d9dc72f3e0b0",
    "size": 4084361,
@@ -489,27 +1428,6 @@
     "income",
     "income_family"
    ]
-  },
-  "raw-person-1985": {
-   "sha256": "7dc5ffa43dc04e12833e98e8e85414bf0baac9116cf7a32dece0b03811d07172",
-   "size": 13873628,
-   "rows": 523632
-  },
-  "household-1985": {
-   "sha256": "97a4c79be0300bb47c4a7c74f19b83c15a2b5e2fe0a8df2e751413afa28d2460",
-   "size": 418934,
-   "rows": 119651,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1985": {
-   "sha256": "aef18895d0e1dfe7dcc612c80da5258959b53aa276ae71dba900b10cbf4b2fcb",
-   "size": 1802254,
-   "rows": 119651
   },
   "person-1986": {
    "sha256": "345c20784c81425aa6e806cccdbe41b875c60bcb7b493dbf22f92cd3bb0f47dc",
@@ -543,27 +1461,6 @@
     "income_family"
    ]
   },
-  "raw-person-1986": {
-   "sha256": "16f860291568f753fcfb81e720995c69af14df05cd38ba74e54d5ec1878f7729",
-   "size": 8796459,
-   "rows": 289783
-  },
-  "household-1986": {
-   "sha256": "e6be9b41597072656d6badf14493e0ade73e3320ee0d135f8441dfced5c03b61",
-   "size": 177286,
-   "rows": 65446,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1986": {
-   "sha256": "c842f6c6d5dfbe1d150938b9cf68ccc4e4e7fb0d699c1954317d019bd8fbfb76",
-   "size": 967423,
-   "rows": 65446
-  },
   "person-1987": {
    "sha256": "9b8776846365dca615f2a30ae0282064f03ab73c286ba71e6c5980e7faa16d9f",
    "size": 2270781,
@@ -595,27 +1492,6 @@
     "income",
     "income_family"
    ]
-  },
-  "raw-person-1987": {
-   "sha256": "ccd37ec5bb223851564efce77e8ad529500178179aeda1a87a1b645e9f96aa55",
-   "size": 6718958,
-   "rows": 299704
-  },
-  "household-1987": {
-   "sha256": "6901c28610e451c721bad3dfcd8fb7dd191fa438512e8836e52cc8a0c51dd416",
-   "size": 208078,
-   "rows": 68739,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1987": {
-   "sha256": "8f6f2001bc9ba1321312e2030329055d6856757ff50ad4b68e894a06c42d1936",
-   "size": 1063578,
-   "rows": 68739
   },
   "person-1988": {
    "sha256": "2ad091e9ec064cd5daba1c214eb76fd724a7edd729af4c7b1c048dccd934c132",
@@ -649,27 +1525,6 @@
     "income_family"
    ]
   },
-  "raw-person-1988": {
-   "sha256": "c00965eb48c719d22108b7dc9ae702bf722f9adcd34123eb5fe4615fb6686a78",
-   "size": 11765301,
-   "rows": 298368
-  },
-  "household-1988": {
-   "sha256": "0c9bcaff462593c33b09e692a66f71718dc2911cbd933e394d0b6a59178b95f8",
-   "size": 236954,
-   "rows": 69066,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1988": {
-   "sha256": "37bf330b23953c588fe34a988d4009bad06f4d8655ba1cb015313057fb46355a",
-   "size": 1533273,
-   "rows": 69066
-  },
   "person-1989": {
    "sha256": "c3f51196922ae7c29909b4206316cd64f200229db18d3af06c380bd77c304c8b",
    "size": 2189107,
@@ -702,27 +1557,6 @@
     "income_family"
    ]
   },
-  "raw-person-1989": {
-   "sha256": "d96e8b2879b4b20daf792278e6bb1692c0907e34195624893839e177e27da78f",
-   "size": 9474175,
-   "rows": 301312
-  },
-  "household-1989": {
-   "sha256": "5b3b75bda03e881f045f344141dd1979689d426a4de07bd9391cf315a09e5185",
-   "size": 180569,
-   "rows": 70834,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1989": {
-   "sha256": "6e06ed96e97f301926bfb004841c36e5f9f2b80f39204534f9af28987b313ce5",
-   "size": 1049575,
-   "rows": 70834
-  },
   "person-1990": {
    "sha256": "5bab2f372c39c1b517a661e7f4fb842e8f94e5dfdae5fadb1483d91ba8028f38",
    "size": 2424448,
@@ -754,27 +1588,6 @@
     "income",
     "income_family"
    ]
-  },
-  "raw-person-1990": {
-   "sha256": "8608401e68ecde1a1303ca937501995467a18fca25e976b212da26beebaf1573",
-   "size": 10122579,
-   "rows": 306493
-  },
-  "household-1990": {
-   "sha256": "ed981c541b90f44ab2ff637a0da9813632b521284ffd59dea889be5894b14c8f",
-   "size": 237980,
-   "rows": 73200,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1990": {
-   "sha256": "2eb8a0aa78d181c12ad6888776e92ffe6f3f0d3671165e724bf79f58f8f6b8f9",
-   "size": 848847,
-   "rows": 73200
   },
   "person-1992": {
    "sha256": "13ebe6cff5fb38231b99a6582883417e2266362266c7b86b87e8dfd151776686",
@@ -817,27 +1630,6 @@
     "income_household"
    ]
   },
-  "raw-person-1992": {
-   "sha256": "339d79fd096050c74adf0f3f98181e0c8924c23e6ed2d2b4790f243c1d3c6dbb",
-   "size": 14486114,
-   "rows": 317355
-  },
-  "household-1992": {
-   "sha256": "53d147c3c60ef0ff001f742b76a44ce136afbe6a837e917a89d76f17f67f5c27",
-   "size": 238343,
-   "rows": 78321,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1992": {
-   "sha256": "6c4912f4d94c9933a1c76aad0fc723f1a41b909dd3d6cf9761ac9310ff6ceb8d",
-   "size": 1179303,
-   "rows": 94171
-  },
   "person-1993": {
    "sha256": "27c6ef3578dbeb6313952d19033a01a8abed61de03611e23a45bc1365acf5c76",
    "size": 3072474,
@@ -879,27 +1671,6 @@
     "income_household"
    ]
   },
-  "raw-person-1993": {
-   "sha256": "ee897c5743b6921f07f6e5ff3c261847d86f1540df4830d4b243a5a99d0574fb",
-   "size": 14704587,
-   "rows": 322205
-  },
-  "household-1993": {
-   "sha256": "ec6af3b9377b148ff96089ad05446af175aa7d8ff56b834249fe647c628d6c3f",
-   "size": 237273,
-   "rows": 80167,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1993": {
-   "sha256": "c64e343c7a8365c652390a9a9723110c52dd43b4aab364b8c5fe9df8f3cce1bb",
-   "size": 1204610,
-   "rows": 96820
-  },
   "person-1995": {
    "sha256": "e84b03197d6dff13797837b9a67b43c004058a09bff7f17d4ab6a32d92b646fb",
    "size": 2733135,
@@ -940,27 +1711,6 @@
     "income_family",
     "income_household"
    ]
-  },
-  "raw-person-1995": {
-   "sha256": "bba9e0f2e48b92183f99fbb222b4ee10ecba73b33301a9a00506bf4bd81ec562",
-   "size": 14699091,
-   "rows": 334263
-  },
-  "household-1995": {
-   "sha256": "c075e9b2b0a59f5f1fa6478d50437578999fd773b012b45d50d597be1ea6fc69",
-   "size": 182950,
-   "rows": 85270,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1995": {
-   "sha256": "244181d2212f415c0ad3e58514d1650a76d78d24a4b71d430c75bd891786461d",
-   "size": 1200533,
-   "rows": 102787
   },
   "person-1996": {
    "sha256": "f089b38fb6833c30f16ae1fb79ebf2c09e153e2bdcec3c7e7d06266cef5d6f8c",
@@ -1006,27 +1756,6 @@
     "income_household"
    ]
   },
-  "raw-person-1996": {
-   "sha256": "550b124382b21d936d781d1572440e8d68abaa8c0ab9cb0c5b454475f8e4dad5",
-   "size": 16537564,
-   "rows": 331263
-  },
-  "household-1996": {
-   "sha256": "5e942dba557e3af272aab3d6b96a46af95c00017ca26f7419c9f2f41b627800c",
-   "size": 185243,
-   "rows": 84947,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1996": {
-   "sha256": "0450537f8a4d4674cc6eae8bc94e65b43e265aee3f447c777b045e2297b5c5d9",
-   "size": 1156608,
-   "rows": 105059
-  },
   "person-1997": {
    "sha256": "3e667cbae8e2ce9f895344b6939b2ecb847df3c369988aa9e3375e1822de15b3",
    "size": 2886696,
@@ -1068,27 +1797,6 @@
     "income_family",
     "income_household"
    ]
-  },
-  "raw-person-1997": {
-   "sha256": "7b6f51c03387656d6cc67594efd304462524083122f377e2c9dab47aef98bed9",
-   "size": 15024613,
-   "rows": 346269
-  },
-  "household-1997": {
-   "sha256": "955ea7ccb24d5aafac8091619ba298ae39361d2e5f76349216ee436bf5aef708",
-   "size": 186667,
-   "rows": 89939,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1997": {
-   "sha256": "53eac0e9aefc7159f57790b1f112c455e46d8a97988e6c67cf8f5a93ce3e1567",
-   "size": 1183587,
-   "rows": 109541
   },
   "person-1998": {
    "sha256": "821ac3fb9dad894307f7e893b8e7b06a2303863330bd566e608362356b8df00e",
@@ -1132,27 +1840,6 @@
     "income_household"
    ]
   },
-  "raw-person-1998": {
-   "sha256": "ad198d40cc33c68db27b8fe13780cc4e239342a78edcb2622404e4085bc55338",
-   "size": 17752482,
-   "rows": 344975
-  },
-  "household-1998": {
-   "sha256": "727e5b0b937b3c89398d0db40d097e2bc26800452561ccff939a71d4f56ccf42",
-   "size": 192228,
-   "rows": 90913,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1998": {
-   "sha256": "a13770620229b11bbc0d9634b8d29e11e284c26281163b28a2b137751cbaa0ff",
-   "size": 1221187,
-   "rows": 112434
-  },
   "person-1999": {
    "sha256": "6eafb1ecc37b5bca290b0bea4c3d98e6500e01afbc09a0d8d624f417948e8880",
    "size": 2985272,
@@ -1195,27 +1882,6 @@
     "income_household"
    ]
   },
-  "raw-person-1999": {
-   "sha256": "c4e8dc5bb16a37fb909cc10aa638a637d7e7215ade20e6b913225931a4850338",
-   "size": 13854553,
-   "rows": 352393
-  },
-  "household-1999": {
-   "sha256": "72b1f3f4fec26e2dd1962b261d7cb3f3b1e01cbe2be428a7aef2b9eba4fa235c",
-   "size": 203883,
-   "rows": 93959,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-1999": {
-   "sha256": "17f610b8fdce273515ef4c0f080277b6adbc05e84161fb6fa44ada4839f53aa1",
-   "size": 1247671,
-   "rows": 115654
-  },
   "person-2001": {
    "sha256": "5f5c566039b4aa1d252e4ed5423d29cc59575e313ed69d664415958fc463c026",
    "size": 2943206,
@@ -1254,27 +1920,6 @@
     "income_family",
     "income_household"
    ]
-  },
-  "raw-person-2001": {
-   "sha256": "0be4a73edcf2f85cf9d1f9b097e22be7f7d31d5656fdccedcedb6fa517a1865e",
-   "size": 17269137,
-   "rows": 378837
-  },
-  "household-2001": {
-   "sha256": "6c28fd78c39a1a026095d0b28c5e932650abfe00cdf2576faaa42f926e6887da",
-   "size": 216133,
-   "rows": 103483,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2001": {
-   "sha256": "337fb9bb636140a7e5382683559adc4d6d216cd9da9dcc8d69064328dee4fa75",
-   "size": 1417308,
-   "rows": 126858
   },
   "person-2002": {
    "sha256": "7900403d46e78a53a2c16f5fb2172e27211c3551a1480cb8b3bf28292bf284cd",
@@ -1318,27 +1963,6 @@
     "income_household"
    ]
   },
-  "raw-person-2002": {
-   "sha256": "30faff41b017fb6a536712a8c0d95a2a12c0cef281681ccfc824f7b6e243bc3d",
-   "size": 15573387,
-   "rows": 385431
-  },
-  "household-2002": {
-   "sha256": "591f7e2bcb60e912cf236eb4cc01790d5f7dbe46871edc5332ed23659acb5d37",
-   "size": 216752,
-   "rows": 105984,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2002": {
-   "sha256": "44fa4a8b90aef919b2ffe9e369919d6dba842502df3110e7ce93a62d8565cfc2",
-   "size": 1634486,
-   "rows": 129705
-  },
   "person-2003": {
    "sha256": "716eacf69d02521a0c1b8f16d2f5b1fc242540b081b56316b0dfd80f163207e2",
    "size": 3342827,
@@ -1380,27 +2004,6 @@
     "income_family",
     "income_household"
    ]
-  },
-  "raw-person-2003": {
-   "sha256": "997399cd1838b7339ac3e3e7103aed2b0feb392ad99c8e905c2a5571b8bcec01",
-   "size": 20189077,
-   "rows": 384834
-  },
-  "household-2003": {
-   "sha256": "69eb1fdd3762f536477bf961d1ed53e8a82de6ce020457f241430e3baf92abcf",
-   "size": 229180,
-   "rows": 107846,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2003": {
-   "sha256": "106478419f5da4666e0469de320849e075d47853079b4dd8b950904740264c9f",
-   "size": 1679559,
-   "rows": 133255
   },
   "person-2004": {
    "sha256": "521e38c221b1b63c3c2bf4bf875241a08716301d138689654ad498bf50356f20",
@@ -1445,27 +2048,6 @@
     "income_household_per_capita"
    ]
   },
-  "raw-person-2004": {
-   "sha256": "e347ff889bdec845780176137110fe211354d679332cde645d73fce2b033389c",
-   "size": 17410227,
-   "rows": 399354
-  },
-  "household-2004": {
-   "sha256": "765416925e04f7a1363b947cf5cc4809b72fb1a5d76007e5706bbc3afc01914b",
-   "size": 247672,
-   "rows": 112716,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2004": {
-   "sha256": "4d8e9c158949e17605d60cd977b71c326481f210ae9b4bdc2cda4b91124c8ef7",
-   "size": 3010224,
-   "rows": 139157
-  },
   "person-2005": {
    "sha256": "b929952fcf6171521f2b181e90138a855aeed2e34fb4253fd1aaaded15ce605c",
    "size": 3941610,
@@ -1509,27 +2091,6 @@
     "income_household_per_capita"
    ]
   },
-  "raw-person-2005": {
-   "sha256": "d1a3a045c191366655df06d940de3bcacae7903beac3e816e63fad2404c5280c",
-   "size": 18708680,
-   "rows": 408148
-  },
-  "household-2005": {
-   "sha256": "38ad8d1649f03ba9a6e5516fe847a5c3af88c121d09c8d6677d5f56f5ae6b55a",
-   "size": 242460,
-   "rows": 116452,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2005": {
-   "sha256": "bb82c53513629e0a5c3092989deb45de8ceb79d753627eb6eaeeb28cae2372dc",
-   "size": 1934957,
-   "rows": 142471
-  },
   "person-2006": {
    "sha256": "155b36876e2fb49ae267ec666075afb8e9a6b3668b9bcceb06b41e90e836b9de",
    "size": 4068086,
@@ -1572,27 +2133,6 @@
     "income_household",
     "income_household_per_capita"
    ]
-  },
-  "raw-person-2006": {
-   "sha256": "c4ea27cc81ec43a5545d1afaa82db54a58cb82bebf3608942e4decbe47c696ea",
-   "size": 18437997,
-   "rows": 410241
-  },
-  "household-2006": {
-   "sha256": "fc016b3c0202ef4436ab90e024cb5eb142b787ab0f7c2b355d6ff727af6451e9",
-   "size": 253302,
-   "rows": 118590,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2006": {
-   "sha256": "da2f1fc923529ee68430047cf1fa0f7d4c9d5aee08592fa8fec75c8150425b21",
-   "size": 2171890,
-   "rows": 145547
   },
   "person-2007": {
    "sha256": "7df7fb70023cb09243556229edd8b45d18b29c2105e34558aaa8088b1d407225",
@@ -1638,27 +2178,6 @@
     "income_family_per_capita"
    ]
   },
-  "raw-person-2007": {
-   "sha256": "39dd4d5c276eafee09e899c1b9e812ad1df63ccaf6b9a6d56c92aa3dbc88b69d",
-   "size": 20007783,
-   "rows": 399964
-  },
-  "household-2007": {
-   "sha256": "e28a736535743e8e7380ceabe67221e6f86e2a89de4fcb7f7de7dc85ad1f32f8",
-   "size": 255281,
-   "rows": 117858,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2007": {
-   "sha256": "5298e014c1b17f67171cc17ae3ba13dc79e3ff6ca0396681bbe5c1d861ea67f5",
-   "size": 1998277,
-   "rows": 147851
-  },
   "person-2008": {
    "sha256": "02474432908150a5c8034ec4f1e2f7f125de7fb5eaa87a2d988df20cbdf9514c",
    "size": 4435775,
@@ -1702,27 +2221,6 @@
     "income_household_per_capita",
     "income_family_per_capita"
    ]
-  },
-  "raw-person-2008": {
-   "sha256": "1041a440b5099ca27c00c76f9e91590a36004df93753aa9a05b2691160ae0123",
-   "size": 30100204,
-   "rows": 391868
-  },
-  "household-2008": {
-   "sha256": "ec99532d21d4d191ca574c69a98d5577999f18aa1d4be7ed4399114ee8fce37d",
-   "size": 262556,
-   "rows": 118138,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2008": {
-   "sha256": "fd8b8bd114a187bd7f77cc561797e94c1a5e02a7ed5e113c432af122d4916c7e",
-   "size": 2180277,
-   "rows": 150591
   },
   "person-2009": {
    "sha256": "f588a7f816a19221f954a4e9845ae074dcb71587fb49d83000886b91cf50fbb1",
@@ -1768,27 +2266,6 @@
     "income_family_per_capita"
    ]
   },
-  "raw-person-2009": {
-   "sha256": "bd67ddcf2ef477bd9d0d297f3dc021663fb42cc70af7f9af633b903f5c892c6b",
-   "size": 19832917,
-   "rows": 399387
-  },
-  "household-2009": {
-   "sha256": "f6ab3f2565e90a20d75b043d6c3f29e9468cbdff41f76a01128cd936f7e17dfd",
-   "size": 277399,
-   "rows": 121163,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2009": {
-   "sha256": "d7684b3328d4bdeaa5162f64460b48cac6bf6c85eb5143dc30b76bf2f6ad0f0b",
-   "size": 2973606,
-   "rows": 153837
-  },
   "person-2011": {
    "sha256": "83dd3247c9785979a74db1698262ba5772aad0d775654e3a8c17c71b44edbdb9",
    "size": 4045143,
@@ -1832,27 +2309,6 @@
     "income_household_per_capita",
     "income_family_per_capita"
    ]
-  },
-  "raw-person-2011": {
-   "sha256": "23ca9815a6c09034c246fbfb1a6afffa5be45020f391b454d853882c82c45f2a",
-   "size": 16275415,
-   "rows": 358919
-  },
-  "household-2011": {
-   "sha256": "6d30daa26935265f2a318d8c84583f06bb0b3dbe4fe192b039d5f75ca3b8ac06",
-   "size": 250667,
-   "rows": 111986,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2011": {
-   "sha256": "20760c4fd6e7fccf434d74386f6a361decf94eaee9ad28366fb71dc09afdd366",
-   "size": 2031736,
-   "rows": 146207
   },
   "person-2012": {
    "sha256": "dcbe71092ebbc92c289489814f6262b94981edb396ce5d6f1055f5e1e5bf6312",
@@ -1898,27 +2354,6 @@
     "income_family_per_capita"
    ]
   },
-  "raw-person-2012": {
-   "sha256": "9e5bfc4c45804220a75e693306a8581199689d4756832edd78e220e65ff9e876",
-   "size": 16612094,
-   "rows": 362451
-  },
-  "household-2012": {
-   "sha256": "892951153f5f7ee0659e5e9468426e36e55ad72d1f7fa361147483510a0e81ad",
-   "size": 254522,
-   "rows": 114906,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2012": {
-   "sha256": "7aa99445e708678629a640e0d376538dfbe672433a76e0d43a2a00c12cfb2522",
-   "size": 2047496,
-   "rows": 147203
-  },
   "person-2013": {
    "sha256": "0f1b0122e9d5fc6204d87e656d9c6a56e307f821b6d17e20e8941d93bf440c08",
    "size": 4151120,
@@ -1962,27 +2397,6 @@
     "income_household_per_capita",
     "income_family_per_capita"
    ]
-  },
-  "raw-person-2013": {
-   "sha256": "445fc2ff2626f5eb1df30331484d240ce81f49958ac28c62694c741fdbeeb4e4",
-   "size": 16835097,
-   "rows": 362555
-  },
-  "household-2013": {
-   "sha256": "810fcff1d5e1452007476422f29d6e6a1a668f7df3613a594df88b9d99cbbf60",
-   "size": 256736,
-   "rows": 116543,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2013": {
-   "sha256": "bd48c3c51997935b1c5f80ed94871695cc4ca813273a24b938b0ad26e3bd73d2",
-   "size": 2984030,
-   "rows": 148697
   },
   "person-2014": {
    "sha256": "150df86149476c1bf2c9f171cb3b8aeedb58c94b6746fa4883e6b4e52f108d6a",
@@ -2028,27 +2442,6 @@
     "income_family_per_capita"
    ]
   },
-  "raw-person-2014": {
-   "sha256": "acfc10ad74a6e8cb26586c6ae976a62ca03b43d7777bcbbc922193466f6a84c8",
-   "size": 20634694,
-   "rows": 362627
-  },
-  "household-2014": {
-   "sha256": "f018e2e2ed2e52bb2c3f5ce83c9f1b6cf2f35ec79f382f58f00e51212bd9cad5",
-   "size": 265522,
-   "rows": 119001,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
-  },
-  "raw-household-2014": {
-   "sha256": "9c66d846e04b8f05ad2cc8d5d1778e5c2a7a1176a31fab287e7f3500fd3bc938",
-   "size": 2828802,
-   "rows": 151291
-  },
   "person-2015": {
    "sha256": "19c018c1d3d466ad1dd2634368de6127743a507619a49788fe8d95abeec52358",
    "size": 4157380,
@@ -2093,26 +2486,420 @@
     "income_family_per_capita"
    ]
   },
-  "raw-person-2015": {
-   "sha256": "44317cb80559b2e24d2d077ecc42d819b90b45e92fc8daa9e3ce9a68128469e6",
-   "size": 19496199,
-   "rows": 356904
+  "raw-continuous-person-2012": {
+   "sha256": "5e3f405775b26da46dc77a42dba09cab3e7e63d5dd1df62d4b42fd3fdb3bba85",
+   "size": 19289188,
+   "rows": 446445
   },
-  "household-2015": {
-   "sha256": "1fc5a5dcb735244c786ccf9130766f435bfff645e2bb0353ffcd096090197101",
-   "size": 266876,
-   "rows": 117939,
-   "columns": [
-    "weight",
-    "state",
-    "residents",
-    "income"
-   ]
+  "raw-continuous-person-2013": {
+   "sha256": "e238cb942329a54bbe1ee3ee0282aa8823aaa25132254f8491f50da33fef1607",
+   "size": 19850526,
+   "rows": 461033
+  },
+  "raw-continuous-person-2014": {
+   "sha256": "a738feeca7ac9155a13fac9d903daf3e70659dd35e15255711a7e6bc9cdaac67",
+   "size": 20050827,
+   "rows": 465038
+  },
+  "raw-continuous-person-2015": {
+   "sha256": "6cdbdbf3dd2ac8b1d9bb416dae1cb4582caa794f519a89f2a14bed614417dc78",
+   "size": 20992218,
+   "rows": 459273
+  },
+  "raw-continuous-person-2016": {
+   "sha256": "e24e73209b5d415dd7ae4209d4e4dc1841094305f3f4fa277f39d80af8b15cb4",
+   "size": 23827864,
+   "rows": 459718
+  },
+  "raw-continuous-person-2017": {
+   "sha256": "9d7d968363c128d80603e64bcadc278c60ac3e0b1514e918cdff3ae600021580",
+   "size": 24061034,
+   "rows": 457992
+  },
+  "raw-continuous-person-2018": {
+   "sha256": "07734dd9c985d6277c7ca7028f07d3a81b51f967905116a77a335d1562407226",
+   "size": 24008477,
+   "rows": 452654
+  },
+  "raw-continuous-person-2019": {
+   "sha256": "fce0242a14975acde7d415b4b99985e2c2f250d5b793aa44af9ac0d9bf39c3a9",
+   "size": 23726742,
+   "rows": 443790
+  },
+  "raw-continuous-person-2020": {
+   "sha256": "5638980aa7b9135d0e56f29ebc47699390a8c7eaa5cdd53d5262ee61b71e26d1",
+   "size": 16831513,
+   "rows": 355436
+  },
+  "raw-continuous-person-2021": {
+   "sha256": "8bb94f974f4b01eef0fd240d3611515218da3b394efef7fd20339621b4691a03",
+   "size": 15736020,
+   "rows": 335100
+  },
+  "raw-continuous-person-2022": {
+   "sha256": "3611533cd667aa347c2363bbde8ad8326c3181d03a485ef27ba1d2e9943fb78a",
+   "size": 19807908,
+   "rows": 376821
+  },
+  "raw-continuous-person-2023": {
+   "sha256": "49a9f6bacdbced4aa270bf52d0a68a35102b77106a590cb09110adb055cc0309",
+   "size": 20407417,
+   "rows": 383049
+  },
+  "raw-continuous-person-2024": {
+   "sha256": "156422744f64dde448cd0b9c00cbfb75bff773020df79bf58205c0eea7aa5a06",
+   "size": 20582152,
+   "rows": 381815
+  },
+  "raw-continuous-person-2025": {
+   "sha256": "ab5a543a9123139bab458efa75390df413de25694de7a4e7756bbbcd03166a03",
+   "size": 21968650,
+   "rows": 408364
+  },
+  "raw-household-1976": {
+   "sha256": "188a9d23193739abd6643984b994c2938126d80997d91980257bd71eaddc4236",
+   "size": 2181264,
+   "rows": 98519
+  },
+  "raw-household-1978": {
+   "sha256": "99fcb9e17997a4088f8739b483d404cce69f2899416099e07a0c424c929ef923",
+   "size": 1845921,
+   "rows": 108776
+  },
+  "raw-household-1979": {
+   "sha256": "6469e0e06c58434408d24b294506e4dbf5c741506c048e350fca4d8db50bb3f4",
+   "size": 1180088,
+   "rows": 88975
+  },
+  "raw-household-1981": {
+   "sha256": "e4d51bc800c83956f5420231192fee18418d6f923d27ea276837978f9147a6c3",
+   "size": 2411082,
+   "rows": 103961
+  },
+  "raw-household-1982": {
+   "sha256": "0d3df0fe117495ab7fd7cd062ca94dfcf89188122b80788d57dadb774081b1b6",
+   "size": 2206011,
+   "rows": 112009
+  },
+  "raw-household-1983": {
+   "sha256": "9de2103cc82f7ce44fc6b1af27130c0471e0d8a232015876397cab2350beb4c6",
+   "size": 1573484,
+   "rows": 114186
+  },
+  "raw-household-1984": {
+   "sha256": "804b134f7e3b47285ca3288ac47abbcd45df8c4a033dfeec42d9259e56767706",
+   "size": 1581333,
+   "rows": 116409
+  },
+  "raw-household-1985": {
+   "sha256": "aef18895d0e1dfe7dcc612c80da5258959b53aa276ae71dba900b10cbf4b2fcb",
+   "size": 1802254,
+   "rows": 119651
+  },
+  "raw-household-1986": {
+   "sha256": "228d21b2feeeb4151a9e6df0cdf0aea1aba6793574274947a3e0a6d1d2cdff1a",
+   "size": 964345,
+   "rows": 65446
+  },
+  "raw-household-1987": {
+   "sha256": "8f6f2001bc9ba1321312e2030329055d6856757ff50ad4b68e894a06c42d1936",
+   "size": 1063578,
+   "rows": 68739
+  },
+  "raw-household-1988": {
+   "sha256": "37bf330b23953c588fe34a988d4009bad06f4d8655ba1cb015313057fb46355a",
+   "size": 1533273,
+   "rows": 69066
+  },
+  "raw-household-1989": {
+   "sha256": "6e06ed96e97f301926bfb004841c36e5f9f2b80f39204534f9af28987b313ce5",
+   "size": 1049575,
+   "rows": 70834
+  },
+  "raw-household-1990": {
+   "sha256": "2eb8a0aa78d181c12ad6888776e92ffe6f3f0d3671165e724bf79f58f8f6b8f9",
+   "size": 848847,
+   "rows": 73200
+  },
+  "raw-household-1992": {
+   "sha256": "6c4912f4d94c9933a1c76aad0fc723f1a41b909dd3d6cf9761ac9310ff6ceb8d",
+   "size": 1179303,
+   "rows": 94171
+  },
+  "raw-household-1993": {
+   "sha256": "c64e343c7a8365c652390a9a9723110c52dd43b4aab364b8c5fe9df8f3cce1bb",
+   "size": 1204610,
+   "rows": 96820
+  },
+  "raw-household-1995": {
+   "sha256": "244181d2212f415c0ad3e58514d1650a76d78d24a4b71d430c75bd891786461d",
+   "size": 1200533,
+   "rows": 102787
+  },
+  "raw-household-1996": {
+   "sha256": "0450537f8a4d4674cc6eae8bc94e65b43e265aee3f447c777b045e2297b5c5d9",
+   "size": 1156608,
+   "rows": 105059
+  },
+  "raw-household-1997": {
+   "sha256": "53eac0e9aefc7159f57790b1f112c455e46d8a97988e6c67cf8f5a93ce3e1567",
+   "size": 1183587,
+   "rows": 109541
+  },
+  "raw-household-1998": {
+   "sha256": "a13770620229b11bbc0d9634b8d29e11e284c26281163b28a2b137751cbaa0ff",
+   "size": 1221187,
+   "rows": 112434
+  },
+  "raw-household-1999": {
+   "sha256": "17f610b8fdce273515ef4c0f080277b6adbc05e84161fb6fa44ada4839f53aa1",
+   "size": 1247671,
+   "rows": 115654
+  },
+  "raw-household-2001": {
+   "sha256": "337fb9bb636140a7e5382683559adc4d6d216cd9da9dcc8d69064328dee4fa75",
+   "size": 1417308,
+   "rows": 126858
+  },
+  "raw-household-2002": {
+   "sha256": "44fa4a8b90aef919b2ffe9e369919d6dba842502df3110e7ce93a62d8565cfc2",
+   "size": 1634486,
+   "rows": 129705
+  },
+  "raw-household-2003": {
+   "sha256": "106478419f5da4666e0469de320849e075d47853079b4dd8b950904740264c9f",
+   "size": 1679559,
+   "rows": 133255
+  },
+  "raw-household-2004": {
+   "sha256": "4d8e9c158949e17605d60cd977b71c326481f210ae9b4bdc2cda4b91124c8ef7",
+   "size": 3010224,
+   "rows": 139157
+  },
+  "raw-household-2005": {
+   "sha256": "bb82c53513629e0a5c3092989deb45de8ceb79d753627eb6eaeeb28cae2372dc",
+   "size": 1934957,
+   "rows": 142471
+  },
+  "raw-household-2006": {
+   "sha256": "da2f1fc923529ee68430047cf1fa0f7d4c9d5aee08592fa8fec75c8150425b21",
+   "size": 2171890,
+   "rows": 145547
+  },
+  "raw-household-2007": {
+   "sha256": "5298e014c1b17f67171cc17ae3ba13dc79e3ff6ca0396681bbe5c1d861ea67f5",
+   "size": 1998277,
+   "rows": 147851
+  },
+  "raw-household-2008": {
+   "sha256": "fd8b8bd114a187bd7f77cc561797e94c1a5e02a7ed5e113c432af122d4916c7e",
+   "size": 2180277,
+   "rows": 150591
+  },
+  "raw-household-2009": {
+   "sha256": "d7684b3328d4bdeaa5162f64460b48cac6bf6c85eb5143dc30b76bf2f6ad0f0b",
+   "size": 2973606,
+   "rows": 153837
+  },
+  "raw-household-2011": {
+   "sha256": "20760c4fd6e7fccf434d74386f6a361decf94eaee9ad28366fb71dc09afdd366",
+   "size": 2031736,
+   "rows": 146207
+  },
+  "raw-household-2012": {
+   "sha256": "7aa99445e708678629a640e0d376538dfbe672433a76e0d43a2a00c12cfb2522",
+   "size": 2047496,
+   "rows": 147203
+  },
+  "raw-household-2013": {
+   "sha256": "bd48c3c51997935b1c5f80ed94871695cc4ca813273a24b938b0ad26e3bd73d2",
+   "size": 2984030,
+   "rows": 148697
+  },
+  "raw-household-2014": {
+   "sha256": "9c66d846e04b8f05ad2cc8d5d1778e5c2a7a1176a31fab287e7f3500fd3bc938",
+   "size": 2828802,
+   "rows": 151291
   },
   "raw-household-2015": {
    "sha256": "f2a8401a3955c0f193d5aaecbb47d5d710a190b1987b6b4d3a95a552b08d1006",
    "size": 2805509,
    "rows": 151189
+  },
+  "raw-person-1976": {
+   "sha256": "1c2df53d1b72b913e0d668ae0f67d11a0e16e3cfab5534e86f5b709cb7c1258b",
+   "size": 21206204,
+   "rows": 393956
+  },
+  "raw-person-1977": {
+   "sha256": "0226e82f4024817a8baf0fa32f1cf7812e8ef82aec8688e949e49f45e2d39fb1",
+   "size": 20802839,
+   "rows": 498679
+  },
+  "raw-person-1978": {
+   "sha256": "9520bf254cae51fe20a03ef07ce772db60805c31eebd831b2f1757f3b45b20c3",
+   "size": 15633814,
+   "rows": 534109
+  },
+  "raw-person-1979": {
+   "sha256": "e3867309913904153979e9a9c1071bac51bb07228eb9e41ce27b5f98699b0ccc",
+   "size": 10345817,
+   "rows": 437564
+  },
+  "raw-person-1981": {
+   "sha256": "00630db2727b6c0c705b52da2ad25cdc3272579dc423a785291502b207989fe3",
+   "size": 13934167,
+   "rows": 482610
+  },
+  "raw-person-1982": {
+   "sha256": "166c1c88e43e3ba5b8f7e46ebbd3d5d395426ce4a1e60da5ce6b015e315ba295",
+   "size": 18008473,
+   "rows": 507030
+  },
+  "raw-person-1983": {
+   "sha256": "9b8ef584fc9e96765ea4779b8672af6e6289d65514e85029556faf311780a1ee",
+   "size": 18781807,
+   "rows": 512016
+  },
+  "raw-person-1984": {
+   "sha256": "a07e1eaa2e5f867f335f9c1dc04f3c06c4f03ec835857dd545a8e109924f16c0",
+   "size": 17175328,
+   "rows": 514866
+  },
+  "raw-person-1985": {
+   "sha256": "7dc5ffa43dc04e12833e98e8e85414bf0baac9116cf7a32dece0b03811d07172",
+   "size": 13873628,
+   "rows": 523632
+  },
+  "raw-person-1986": {
+   "sha256": "16f860291568f753fcfb81e720995c69af14df05cd38ba74e54d5ec1878f7729",
+   "size": 8796459,
+   "rows": 289783
+  },
+  "raw-person-1987": {
+   "sha256": "ccd37ec5bb223851564efce77e8ad529500178179aeda1a87a1b645e9f96aa55",
+   "size": 6718958,
+   "rows": 299704
+  },
+  "raw-person-1988": {
+   "sha256": "c00965eb48c719d22108b7dc9ae702bf722f9adcd34123eb5fe4615fb6686a78",
+   "size": 11765301,
+   "rows": 298368
+  },
+  "raw-person-1989": {
+   "sha256": "d96e8b2879b4b20daf792278e6bb1692c0907e34195624893839e177e27da78f",
+   "size": 9474175,
+   "rows": 301312
+  },
+  "raw-person-1990": {
+   "sha256": "8608401e68ecde1a1303ca937501995467a18fca25e976b212da26beebaf1573",
+   "size": 10122579,
+   "rows": 306493
+  },
+  "raw-person-1992": {
+   "sha256": "339d79fd096050c74adf0f3f98181e0c8924c23e6ed2d2b4790f243c1d3c6dbb",
+   "size": 14486114,
+   "rows": 317355
+  },
+  "raw-person-1993": {
+   "sha256": "ee897c5743b6921f07f6e5ff3c261847d86f1540df4830d4b243a5a99d0574fb",
+   "size": 14704587,
+   "rows": 322205
+  },
+  "raw-person-1995": {
+   "sha256": "bba9e0f2e48b92183f99fbb222b4ee10ecba73b33301a9a00506bf4bd81ec562",
+   "size": 14699091,
+   "rows": 334263
+  },
+  "raw-person-1996": {
+   "sha256": "550b124382b21d936d781d1572440e8d68abaa8c0ab9cb0c5b454475f8e4dad5",
+   "size": 16537564,
+   "rows": 331263
+  },
+  "raw-person-1997": {
+   "sha256": "7b6f51c03387656d6cc67594efd304462524083122f377e2c9dab47aef98bed9",
+   "size": 15024613,
+   "rows": 346269
+  },
+  "raw-person-1998": {
+   "sha256": "ad198d40cc33c68db27b8fe13780cc4e239342a78edcb2622404e4085bc55338",
+   "size": 17752482,
+   "rows": 344975
+  },
+  "raw-person-1999": {
+   "sha256": "c4e8dc5bb16a37fb909cc10aa638a637d7e7215ade20e6b913225931a4850338",
+   "size": 13854553,
+   "rows": 352393
+  },
+  "raw-person-2001": {
+   "sha256": "0be4a73edcf2f85cf9d1f9b097e22be7f7d31d5656fdccedcedb6fa517a1865e",
+   "size": 17269137,
+   "rows": 378837
+  },
+  "raw-person-2002": {
+   "sha256": "30faff41b017fb6a536712a8c0d95a2a12c0cef281681ccfc824f7b6e243bc3d",
+   "size": 15573387,
+   "rows": 385431
+  },
+  "raw-person-2003": {
+   "sha256": "997399cd1838b7339ac3e3e7103aed2b0feb392ad99c8e905c2a5571b8bcec01",
+   "size": 20189077,
+   "rows": 384834
+  },
+  "raw-person-2004": {
+   "sha256": "e347ff889bdec845780176137110fe211354d679332cde645d73fce2b033389c",
+   "size": 17410227,
+   "rows": 399354
+  },
+  "raw-person-2005": {
+   "sha256": "d1a3a045c191366655df06d940de3bcacae7903beac3e816e63fad2404c5280c",
+   "size": 18708680,
+   "rows": 408148
+  },
+  "raw-person-2006": {
+   "sha256": "c4ea27cc81ec43a5545d1afaa82db54a58cb82bebf3608942e4decbe47c696ea",
+   "size": 18437997,
+   "rows": 410241
+  },
+  "raw-person-2007": {
+   "sha256": "39dd4d5c276eafee09e899c1b9e812ad1df63ccaf6b9a6d56c92aa3dbc88b69d",
+   "size": 20007783,
+   "rows": 399964
+  },
+  "raw-person-2008": {
+   "sha256": "1041a440b5099ca27c00c76f9e91590a36004df93753aa9a05b2691160ae0123",
+   "size": 30100204,
+   "rows": 391868
+  },
+  "raw-person-2009": {
+   "sha256": "bd67ddcf2ef477bd9d0d297f3dc021663fb42cc70af7f9af633b903f5c892c6b",
+   "size": 19832917,
+   "rows": 399387
+  },
+  "raw-person-2011": {
+   "sha256": "23ca9815a6c09034c246fbfb1a6afffa5be45020f391b454d853882c82c45f2a",
+   "size": 16275415,
+   "rows": 358919
+  },
+  "raw-person-2012": {
+   "sha256": "9e5bfc4c45804220a75e693306a8581199689d4756832edd78e220e65ff9e876",
+   "size": 16612094,
+   "rows": 362451
+  },
+  "raw-person-2013": {
+   "sha256": "445fc2ff2626f5eb1df30331484d240ce81f49958ac28c62694c741fdbeeb4e4",
+   "size": 16835097,
+   "rows": 362555
+  },
+  "raw-person-2014": {
+   "sha256": "acfc10ad74a6e8cb26586c6ae976a62ca03b43d7777bcbbc922193466f6a84c8",
+   "size": 20634694,
+   "rows": 362627
+  },
+  "raw-person-2015": {
+   "sha256": "44317cb80559b2e24d2d077ecc42d819b90b45e92fc8daa9e3ce9a68128469e6",
+   "size": 19496199,
+   "rows": 356904
   }
  }
 }

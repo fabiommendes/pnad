@@ -1,7 +1,7 @@
 # pnad
 
-Python library with the microdata of the Brazilian PNAD survey (1976 to 2015), harmonized
-into columns that have the same meaning in every year.
+Python library with the microdata of the Brazilian PNAD survey (annual from 1976 to 2015, and
+PNAD Contínua from 2012 on), harmonized into columns that have the same meaning in every year.
 
 ## Language
 
@@ -19,7 +19,9 @@ with the human is in Portuguese (pt-BR).
 
 - `pnad/loader.py`: public functions. Downloads the files listed in `pnad/manifest.json`.
 - `pnad/build/`: converts the IBGE files. `person.py` and `household.py` declare the columns,
-  and which original variable holds each one in each year.
+  and which original variable holds each one in each year. `continuous.py` does the same for
+  PNAD Contínua.
+- `pnad/prices.py`: conversion of the incomes to constant prices, with the INPC in `inpc.csv`.
 - `pnad/layouts/`: position of each variable in the original files, generated.
 
 ## Rules

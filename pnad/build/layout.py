@@ -19,6 +19,8 @@ from importlib import resources
 from pathlib import Path
 from typing import Literal
 
+from ..years import Survey, file_stem
+
 Kind = Literal["person", "household"]
 KINDS: tuple[Kind, ...] = ("person", "household")
 
@@ -40,9 +42,9 @@ class Variable:
 type Layout = dict[str, Variable]
 
 
-def load_layout(year: int, kind: Kind) -> Layout:
+def load_layout(year: int, kind: Kind, survey: Survey = "annual") -> Layout:
     """Read the layout shipped with the package."""
-    path = resources.files("pnad") / "layouts" / f"{kind}-{year}.csv"
+    path = resources.files("pnad") / "layouts" / f"{file_stem(kind, year, survey)}.csv"
     with path.open(encoding="utf-8") as fd:
         return {
             row["name"]: Variable(row["name"], int(row["start"]), int(row["size"]), row["label"])
@@ -72,7 +74,8 @@ _SAS_LINE = re.compile(
 
 def parse_sas(source: str) -> Layout:
     """Parse the INPUT statement of a SAS program."""
-    _, _, body = source.partition("INPUT")
+    _, _, body = source.upper().partition("INPUT")
+    body = source[len(source) - len(body) :]
     found = []
     for line in body.splitlines():
         if match := _SAS_LINE.match(line):

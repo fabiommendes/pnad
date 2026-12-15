@@ -1,0 +1,288 @@
+name,start,size,label
+ANO,0,4,Ano de referência
+TRIMESTRE,4,1,Trimestre de referência
+UF,5,2,Unidade da Federação
+CAPITAL,7,2,Município da Capital
+RM_RIDE,9,2,Reg. Metr. e Reg. Adm. Int. Des.
+UPA,11,9,Unidade Primária de Amostragem
+ESTRATO,20,7,Estrato
+V1008,27,2,Número de seleção do domicílio
+V1014,29,2,Painel
+V1022,31,1,Tipo de situação da região
+V1023,32,1,Tipo de área
+V1030,33,9,Projeção da população por níveis geográficos
+V1031,42,15,Peso SEM calibração
+V1032,57,15,Peso COM calibração
+V1034,72,9,Projeção da população por sexo e idade
+POSEST,81,3,Domínios de projeção geográficos
+POSEST_SXI,84,3,Domínios de projeção por sexo e idade
+V2001,87,2,Número de pessoas no domicílio
+V2003,89,2,Número de ordem
+V2005,91,2,Condição no domicílio
+V2007,93,1,Sexo
+V2008,94,2,Dia de nascimento
+V20081,96,2,Mês de nascimento
+V20082,98,4,Ano de nascimento
+V2009,102,3,Idade na data de referência
+V2010,105,1,Cor ou raça
+V3001,106,1,Sabe ler e escrever
+V3002,107,1,Frequenta escola
+V3002A,108,1,A escola que ... frequenta é de
+V3003A,109,2,Qual é o curso que frequenta
+V3005A,111,1,Curso que freq é organizado em:
+V3006,112,2,Qual é o ano/série que frequenta
+V3006A,114,1,Qual é a etapa que frequenta
+V3007,115,1,Concluiu outro curso de graduação
+V3008,116,1,Anteriormente frequentou escola
+V3009A,117,2,Curso mais elevado que frequentou
+V3010,119,1,Duração do curso que frequentou
+V3011A,120,1,Curso que freq é organizado em:
+V3012,121,1,Aprovado na prim. série do curso
+V3013,122,2,Último ano/série que concluiu
+V3013A,124,1,Qual é a etapa que frequentou
+V3013B,125,1,Cursou os anos iniciais deste curso
+V3014,126,1,Concluiu o curso que frequentou
+V4001,127,1,Trabalhou 1 hr em ativ. remunerd.
+V4002,128,1,Trabalhou 1 hr em produtos etc...
+V4003,129,1,Fez algum bico pelo menos de 1 hr
+V4004,130,1,Ajudou sem receber no domic. 1 hr
+V4005,131,1,Afastado trabalho remunerado
+V4006A,132,1,Motivo de estar afastado
+V4008,133,1,Quanto tempo que estava afastado
+V40081,134,2,Tempo de afastamenento até 1 ano
+V40082,136,2,Tempo de afastamen. de 1 a 2 anos
+V40083,138,2,Tempo de afastamen. mais d 2 anos
+V4009,140,1,Quantos trabalhos tinhana semana
+V4010,141,4,Ocupação no trab. principal
+V4012,145,1,Posição na ocupação
+V40121,146,1,Tipo trabalhador não remunerado
+V4013,147,5,Atividade no trab. principal
+V40132A,152,1,Seção da atividade
+V4014,153,1,Esse trabalho era na área
+V4015,154,1,Teve ajuda de pelo menos um trabalhador não remunerado
+V40151,155,1,Qnts trabalhadores não remunerados
+V401511,156,1,1 a 5 trabalhadores não remunerados
+V401512,157,2,6 a 10 trabalhadores não remunerados
+V4016,159,1,Qnts empregados trabalhavam nesse negócio/empresa
+V40161,160,1,1 a 5 empregados
+V40162,161,2,6 a 10 empregados
+V40163,163,2,11 a 50 empregados
+V4017,165,1,Tinha pelo menos um sócio que trab. nesse negócio/empresa
+V40171,166,1,Quantos sócios
+V401711,167,1,1 a 5 sócios
+V4018,168,1,Qnts pessoas trabalhavam nesse negócio/empresa
+V40181,169,1,1 a 5pessoas
+V40182,170,2,6 a 10pessoas
+V40183,172,2,11 a 50pessoas
+V4019,174,1,Negócio/empresa registrado no CNPJ
+V4020,175,1,Em que tipo de local funcionava esse negócio/empresa
+V4021,176,1,Exercia o trabalho em estabelecimento desse negócio/empresa
+V4022,177,1,Onde exercia normalmente esse trabalho
+V4024,178,1,Serv. domést. em mais de 1 domic.
+V4025,179,1,Contratado como empreg. temporário
+V4026,180,1,Era contratado somente por pessoa responsável pelo negócio
+V4027,181,1,Era contratado somente por intermediário
+V4028,182,1,Servidor público estatutário
+V4029,183,1,Carteira de trabalho assinada
+V4030,184,1,Era assoc. a coop. de trab. ou associação de produção
+V4031,185,1,Condição em relação ao negócio/empresa
+V4032,186,1,Contribuinte de instit. d previd.
+V4033,187,1,Rendimento habitual var. auxil.
+V40331,188,1,Rendimento habitual em dinheiro
+V403311,189,1,Faixa do valor do rendimento hab.
+V403312,190,8,Valor do rend. hab. em dinheiro
+V40332,198,1,Rendimento habitual em produtos
+V403321,199,1,Faixa do valor do rendimento hab.
+V403322,200,8,Valor do rend. hab. em produtos
+V40333,208,1,Rendimento habitual em benefícios
+V403331,209,1,Tipo rend. habitual em benefícios
+V4034,210,1,Rendimento efetivo var. auxil.
+V40341,211,1,Rendimento efetivo em dinheiro
+V403411,212,1,Faixa do valor do rendimento efe.
+V403412,213,8,Valor do rend. efe. em dinheiro
+V40342,221,1,Rendimento efetivo em produtos
+V403421,222,1,Faixa do valor do rendimento efe.
+V403422,223,8,Valor do rend. efe. em produtos
+V4035,231,1,Jornada de trab. das 5 da manhã as 10 da noite
+V4036,232,1,Jornada de trab. das 10 da noite as 5 da manhã
+V4039,233,3,Hrs habituais no trab. princ.
+V4039C,236,3,Hrs efetivas no trab. princ.
+V4040,239,1,Tempo que estava nesse trabalho
+V40401,240,2,De 1 mês a menos de 1 ano
+V40402,242,2,De 1 ano a menos de 2 anos
+V40403,244,2,De 2 anos ou mais tempo
+V4041,246,4,Ocupação no trab. secundário
+V4043,250,1,Posição na ocupação
+V40431,251,1,Tipo trabalhador não remunerado
+V4044,252,5,Atividade no trab. secundário
+V4045,257,1,Esse trabalho era na área
+V4046,258,1,Negócio/empresa registrado no CNPJ
+V4047,259,1,Servidor público estatutário
+V4048,260,1,Carteira de trabalho assinada
+V4049,261,1,Contribuinte de instit. d previd.
+V4050,262,1,Rendimento habitual var. auxil.
+V40501,263,1,Rendimento habitual em dinheiro
+V405011,264,1,Faixa do valor do rendimento hab.
+V405012,265,8,Valor do rend. hab. em dinheiro
+V40502,273,1,Rendimento habitual em produtos
+V405021,274,1,Faixa do valor do rendimento hab.
+V405022,275,8,Valor do rend. hab. em produtos
+V40503,283,1,Rendimento habitual em benefícios
+V405031,284,1,Tipo rend. habitual em benefícios
+V4051,285,1,Rendimento efetivo var. auxil.
+V40511,286,1,Rendimento efetivo em dinheiro
+V405111,287,1,Faixa do valor do rendimento efe.
+V405112,288,8,Valor do rend. efe. em dinheiro
+V40512,296,1,Rendimento efetivo em produtos
+V405121,297,1,Faixa do valor do rendimento efe.
+V405122,298,8,Valor do rend. efe. em produtos
+V4052,306,1,Jornada de trab. das 5 da manhã as 10 da noite
+V4053,307,1,Jornada de trab. das 10 da noite as 5 da manhã
+V4056,308,3,Hrs habituais no trab. secun.
+V4056C,311,3,Hrs efetivas no trab. secun.
+V4057,314,1,Contribuinte de instit. d previd.
+V4058,315,1,Rendimento habitual var. auxil.
+V40581,316,1,Rendimento habitual em dinheiro
+V405811,317,1,Faixa do valor do rendimento hab.
+V405812,318,8,Valor do rend. hab. em dinheiro
+V40582,326,1,Rendimento habitual em produtos
+V405821,327,1,Faixa do valor do rendimento hab.
+V405822,328,8,Valor do rend. hab. em produtos
+V40583,336,1,Rendimento habitual em benefícios
+V405831,337,1,Tipo rend. habitual em benefícios
+V40584,338,1,Não remunerado
+V4059,339,1,Rendimento efetivo var. auxil.
+V40591,340,1,Rendimento efetivo em dinheiro
+V405911,341,1,Faixa do valor do rendimento efe.
+V405912,342,8,Valor do rend. efe. em dinheiro
+V40592,350,1,Rendimento efetivo em produtos
+V405921,351,1,Faixa do valor do rendimento efe.
+V405922,352,8,Valor do rend. efe. em produtos
+V4062,360,3,Hrs habituais no(s) outro(s) trab.
+V4062C,363,3,Hrs efetivas no(s) outro(s) trab .
+V4063A,366,1,Gostaria trabalhar + hrs habituais
+V4064A,367,1,Dispon. trabalhar + hrs habituais
+V4071,368,1,Providência p/ conseg. trab.(30d)
+V4072A,369,1,Principal provid. p/conseg. trab.
+V4073,370,1,Gostaria de ter trabalhado
+V4074A,371,2,Motivo de não ter tomado provid.
+V4075A,373,1,Tempo em que irá começar o trab.
+V4075A1,374,2,Meses em que irá começar o trab.
+V4076,376,1,Tempo tentando conseguir trabalho
+V40761,377,2,Tempo tentando trab. 1 mes-1 ano
+V40762,379,2,Tempo tentando trab. 1 ano-2 anos
+V40763,381,2,Tempo tentando trab. + de 2 anos
+V4077,383,1,Poderia ter começado a trabalhar
+V4078A,384,1,Motivo p /ñ querer/começar a trab.
+V4082,385,1,Trab por pelo menos 1 hora em 1 ano
+V4097,386,1,Era associado a algum sindicato
+V5001A,387,1,Recebeu BPC-LOAS
+V5001A2,388,8,Rend recebido de BPC-LOAS
+V5002A,396,1,Recebeu bolsa família
+V5002A2,397,8,Rend recebido de bolsa familia
+V5003A,405,1,Recebeu outro prog social
+V5003A2,406,8,Rend recebido de outro prog social
+V5004A,414,1,Recebeu aposentadoria e pensão
+V5004A2,415,8,Rend recebido de aposentadoria e pensão
+V5005A,423,1,"Recebeu rendimentos de seguro-desemprego, seguro-defeso"
+V5005A2,424,8,"Rend recebido de seguro-desemprego, seguro-defeso"
+V5006A,432,1,"Recebeu pensão alimentícia, doação, etc"
+V5006A2,433,8,"Rend recebido por pensão alimentícia, doação, etc"
+V5007A,441,1,Recebeu aluguel e arrendamento
+V5007A2,442,8,Rend recebido aluguel e arrendamento
+V5008A,450,1,"Recebeu outros rendimentos (bolsa de estudos, rendimento de poupança, aplic finan, etc.)"
+V5008A2,451,8,"Rend recebido de outros rendimentos (bolsa de estudos, rendimento de poupança, aplic finan, etc.)"
+S01001,459,1,Domicílio é do tipo:
+S01002,460,1,Material predominante na construção das paredes externas
+S01003,461,1,Material predominante na cobertura (telhado)
+S01004,462,1,Material predominante no piso
+S01005,463,2,Número de cômodos
+S01006,465,2,Número de cômodos servem permanentemente de dormitório para os moradores
+S01007,467,1,Principal forma de abastecimento de água utilizada
+S01008,468,1,Frequência que a água proveniente de rede geral esteve disponível
+S01009,469,1,"Possui ou faz uso de reservatório, caixa d'água, cisterna, para armazenar a água"
+S01010,470,1,A água utilizada neste domicílio chega:
+S01011A,471,2,Numero de banheiros (com chuveiro e vaso sanitário) de uso exclusivo dos moradores no domicílio
+S01011B,473,2,Numero de banheiros (com chuveiro e vaso sanitário) de uso comum dos moradores existem neste domicílio
+S01011C,475,1,Usa sanitário ou buraco para dejeções (cercado por paredes de qualquer material)
+S01012,476,1,Forma que é feito o escoadouro deste(s) banheiro(s) ou sanitário(s) ou buracos
+S01013,477,1,Qual é o (principal) destino dado ao lixo?
+S01014,478,1,Origem da energia elétrica utilizada
+S010141,479,1,A origem da energia eletrica é de rede geral?
+S010142,480,1,"Há outra origem de energia eletrica (gerador, placa solar, eólica)?"
+S01015,481,1,"Frequência que a energia elétrica, proveniente de rede geral, está habitualmente disponível"
+S01016,482,1,Combustível(is) são utilizados neste domicílio na preparação dos alimentos?
+S010161,483,1,Utiliza gás de botijão ou encanado na preparação de alimentos?
+S010162,484,1,Utiliza lenha ou carvão na preparação de alimentos?
+S010163,485,1,Utiliza energia eletrica na preparação de alimentos?
+S010164,486,1,Utiliza outro combustivel na preparação de alimentos?
+S01017,487,1,Este domicílio é:
+S01018,488,8,"Valor da prestação paga, ou que deveria ter sido paga, no mês de referência"
+S01019,496,8,"Valor do aluguel pago, ou que deveria ter sido pago, no mês de referência"
+S01020,504,1,O terreno onde está localizado este domicílio é próprio?
+S01021,505,2,Número de moradores que têm telefone móvel celular para uso pessoal
+S01022,507,1,Este domicílio tem telefone fixo convencional?
+S01023,508,1,Este domicílio tem geladeira?
+S01024,509,1,Este domicílio tem máquina de lavar roupa?
+S01025,510,1,Este domicílio tem televisão?
+S01026,511,1,Possui serviço de televisão por assinatura
+S01027,512,1,Tem televisão com antena parabólica
+S01028,513,1,Tem microcomputador (considere inclusive os portáteis)
+S01029,514,1,"Acessa à Internet por meio de microcomputador, tablet, celular, televisão ou outro equipamento?"
+S01030,515,1,Utiliza para acessar à Internet:
+S010301,516,1,Utiliza microcomputador (de mesa ou portátil) para acessar à Internet
+S010302,517,1,Utiliza tablet para acessar à Internet
+S010303,518,1,Utiliza telefone móvel celular para acessar à Internet
+S010304,519,1,Utiliza televisão para acessar à Internet
+S010305,520,1,Utiliza outro equipamento eletrônico para acessar à Internet
+S01031,521,1,Possui automóvel ou motocicleta de uso pessoal?
+S010311,522,1,Possui automóvel para uso pessoal?
+S010312,523,1,Possui motocicleta para uso pessoal?
+VD2002,524,2,Condição no domicílio
+VD2003,526,2,Número de componentes do domic.
+VD2004,528,1,Espécie da unidade doméstica
+VD2006,529,2,Faixas etárias utilizadas no processo de calibração
+VD3004,531,1,Nível de instrução mais elevado alcançado (5 anos ou mais de idade)
+VD3005,532,2,Anos de estudo (5 anos ou mais de idade) para fundamental de 9 anos
+VD3006,534,1,Grupamento de anos de estudo (pessoas de 5 anos ou mais de idade) para fundamental de 9 anos
+VD4001,535,1,Condição em relação força d trab.
+VD4002,536,1,Condição de ocupação
+VD4003,537,1,Força de trabalho potencial
+VD4004A,538,1,Subocupação por insuficiên. de hrs hab
+VD4005,539,1,Pessoas desalentadas
+VD4007,540,1,Posição na ocupação trab. princ.
+VD4008,541,1,Posição na ocupação trab. princ.
+VD4009,542,2,Posição na ocupação trab. princ.
+VD4010,544,2,Grupamen. d ativid. trab. princ.
+VD4011,546,2,Grupamen. ocupacion. trab. Princ.
+VD4012,548,1,Contrib. instit. previd. qq trab.
+VD4013,549,1,Faixa hrs habituais em todos trab.
+VD4014,550,1,Faixa hrs efetivas em todos trab.
+VD4015,551,1,Tipo d remuneração trab. princ.
+VD4016,552,8,Rendim. habitual trab. princ.
+VD4017,560,8,Rendim. efetivo trab. princ.
+VD4018,568,1,Tipo d remuneração em qq trabalho
+VD4019,569,8,Rendim. habitual qq trabalho
+VD4020,577,8,Rendim. efetivo qq trabalho
+VD4022,585,8,Rendim. Efetivo tds fontes
+VD4030,593,1,Pq ñ proc./ñ gost./ñ disp.p/trab.
+VD4031,594,3,Hrs habituais em todos trab.
+VD4035,597,3,Hrs efetivas em todos trab.
+VD4036,600,1,Faixa hrs habituais trab. princ.
+VD4037,601,1,Faixa hrs efetivas trab. princ.
+VD4046,602,8,Rendim. habitual tds fontes
+VD4047,610,8,"Rend efetivo de progr sociais, seguro-desemprego, etc"
+VD4048,618,8,Rend efetivo recebido de outras fontes
+VD4052,626,8,Rendim. habitual tds fontes com ticket
+VD5001,634,8,Rend efetivo domiciliar
+VD5002,642,8,Rend efetivo domiciliar per capita
+VD5003,650,1,Faixa de rend efetivo domiciliar per capita
+VD5004,651,8,Rend efetivo domiciliar
+VD5005,659,8,Rend efetivo domiciliar per capita
+VD5006,667,1,Faixa de rend efetivo domiciliar per capita
+VD5007,668,8,Rend habitual domiciliar
+VD5008,676,8,Rend habitual domiciliar per capita
+VD5009,684,1,Faixa de rend habital domiciliar per capita
+VD5010,685,8,Rend habitual domiciliar
+VD5011,693,8,Rend habitual domiciliar per capita
+VD5012,701,1,Faixa de rend habitual domiciliar per capita

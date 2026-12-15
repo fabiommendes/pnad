@@ -2,12 +2,14 @@
 
 A folder holds the files as they were published (zip archives, since 2013) or
 the older text files compressed with gzip. Its name may start with an
-underscore, as in ``_1983``.
+underscore, as in ``_1983``. The files of PNAD Contínua are in the same format, inside the
+folder ``continuous``.
 """
 
 from __future__ import annotations
 
 import gzip
+import re
 import zipfile
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
@@ -15,6 +17,9 @@ from dataclasses import replace
 from pathlib import Path
 
 from .layout import Kind, Layout, parse_dictionary, parse_sas
+
+#: Weights for bootstrap estimates of the variance. The 200 of them take most of the file.
+REPLICATE_WEIGHT = re.compile(r"V1032\d{3}")
 
 PREFIX = {"person": "pes", "household": "dom"}
 
@@ -46,6 +51,45 @@ def open_records(root: Path, year: int, kind: Kind) -> Iterator[Iterable[bytes]]
                 yield fd
             return
     raise SourceNotFound(f"no {kind} records of {year} in {root}")
+
+
+@contextmanager
+def open_continuous_records(root: Path, year: int) -> Iterator[Iterable[bytes]]:
+    """Open the file of PNAD Contínua, which has people only."""
+    path = _continuous_file(root, year, f"PNADC_{year}_visita{visit(year)}*.zip")
+    with zipfile.ZipFile(path) as file:
+        (member,) = (name for name in file.namelist() if name.lower().endswith(".txt"))
+        with file.open(member) as fd:
+            yield fd
+
+
+def read_continuous_layout(root: Path, year: int) -> Layout:
+    """Parse the layout of PNAD Contínua, without the replicate weights."""
+    source = _continuous_file(root, year, f"input_PNADC_*_visita{visit(year)}*.txt").read_bytes()
+    try:
+        text = source.decode("utf-8")
+    except UnicodeDecodeError:
+        text = source.decode("latin1")
+    return {
+        name: variable
+        for name, variable in parse_sas(text).items()
+        if not REPLICATE_WEIGHT.fullmatch(name)
+    }
+
+
+def visit(year: int) -> int:
+    """Which of the five visits to each household is in the file of PNAD Contínua.
+
+    The pandemic disrupted the first visits of 2020 and 2021, and IBGE did not publish them.
+    """
+    return 5 if year in (2020, 2021) else 1
+
+
+def _continuous_file(root: Path, year: int, pattern: str) -> Path:
+    found = sorted((root / "continuous" / f"{year}").glob(pattern))
+    if len(found) != 1:
+        raise SourceNotFound(f"expected one file {pattern} of {year} in {root}, found {found}")
+    return found[0]
 
 
 def read_layout(root: Path, year: int, kind: Kind) -> Layout:

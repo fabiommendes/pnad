@@ -114,6 +114,14 @@ class Income(column):
         self.compute = compute
 
 
+class Total(column):
+    """Sum of other income columns, skipping the ones that do not exist in the year."""
+
+    def __init__(self, description: str, *parts: str):
+        self.description = description
+        self.compute = lambda table: table.total(self.name, *parts)
+
+
 class Columns:
     """The columns of one survey file."""
 
@@ -166,3 +174,11 @@ class Columns:
         mask = np.any(undeclared, axis=0)
         self._undeclared[name] = mask
         return np.where(np.isnan(stack).all(axis=0) | mask, np.nan, np.nansum(stack, axis=0))
+
+
+def recode(values: np.ndarray, codes: dict, default: float) -> np.ndarray:
+    """Replace the codes. Anything that is not a known code becomes the default."""
+    result = np.full(len(values), default, dtype=float)
+    for code, replacement in codes.items():
+        result[values == code] = replacement
+    return result
