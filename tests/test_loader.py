@@ -1,0 +1,107 @@
+from __future__ import annotations
+
+import hashlib
+
+import pandas as pd
+import pytest
+
+import pnad
+from pnad import loader
+
+
+@pytest.fixture
+def server(tmp_path, monkeypatch):
+    """A directory that stands for the site with the files, and an empty local cache."""
+    site = tmp_path / "site"
+    site.mkdir()
+    files = {}
+    tables = {
+        "person-2015": pd.DataFrame({"age": [30, 40], "income": [1.0, None]}),
+        "raw-person-2015": pd.DataFrame({"V8005": [30, 40]}),
+    }
+    for name, table in tables.items():
+        path = site / f"{name}.parquet"
+        table.to_parquet(path)
+        files[name] = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    files["person-2015"]["columns"] = ["age", "income"]
+    manifest = {
+        "version": "test",
+        "files": files,
+        "descriptions": {"person": {"age": "Age", "income": "Income"}, "household": {}},
+    }
+    monkeypatch.setattr(loader, "_manifest", lambda: manifest)
+    monkeypatch.setattr(loader, "URL", site.as_uri() + "/{name}.parquet")
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    monkeypatch.delenv("PNAD_DATA", raising=False)
+    return site
+
+
+def test_load_all_columns(server):
+    assert list(pnad.load(2015)) == ["age", "income"]
+
+
+def test_load_returns_the_fields_in_the_requested_order(server):
+    frame = pnad.load(2015, ["income", "year", "age"])
+    assert list(frame) == ["income", "year", "age"]
+    assert set(frame["year"]) == {2015}
+
+
+def test_year_can_be_the_only_field(server):
+    assert pnad.load(2015, ["year"])["year"].tolist() == [2015, 2015]
+
+
+def test_load_raw(server):
+    assert pnad.load_raw(2015, fields=["V8005"])["V8005"].tolist() == [30, 40]
+
+
+def test_second_load_uses_the_cache(server):
+    first = pnad.load(2015)
+    (server / "person-2015.parquet").unlink()
+    pd.testing.assert_frame_equal(pnad.load(2015), first)
+
+
+def test_corrupted_download_is_not_kept(server):
+    path = server / "person-2015.parquet"
+    good = path.read_bytes()
+    path.write_bytes(good[:-10])
+    with pytest.raises(pnad.DataNotFound, match="corrupted"):
+        pnad.load(2015)
+
+    path.write_bytes(good)
+    assert len(pnad.load(2015)) == 2
+
+
+def test_failed_download_says_the_address(server):
+    (server / "person-2015.parquet").unlink()
+    with pytest.raises(pnad.DataNotFound, match=r"cannot download .*person-2015"):
+        pnad.load(2015)
+
+
+def test_local_directory_is_used_instead_of_downloads(server, tmp_path, monkeypatch):
+    monkeypatch.setattr(loader, "URL", "file:///nowhere/{name}")
+    monkeypatch.setenv("PNAD_DATA", str(server))
+    assert len(pnad.load(2015)) == 2
+    assert not (tmp_path / "cache").exists()
+
+
+def test_year_without_survey(server):
+    with pytest.raises(pnad.DataNotFound, match="no file person-2010"):
+        pnad.load(2010)
+
+
+def test_unknown_field(server):
+    with pytest.raises(pnad.DataNotFound, match="height"):
+        pnad.load(2015, ["age", "height"])
+
+
+def test_single_string_is_not_a_list_of_fields(server):
+    with pytest.raises(TypeError):
+        pnad.load(2015, "age")
+
+
+def test_fields_tells_the_years_of_each_column(server):
+    assert pnad.fields().loc["age", "years"] == [2015]
+
+
+def test_fields_of_a_raw_file(server):
+    assert "V8005" in pnad.fields(raw=2015).index

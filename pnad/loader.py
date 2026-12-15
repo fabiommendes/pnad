@@ -1,51 +1,173 @@
+"""Load the survey data, downloading each file the first time it is used."""
+
+from __future__ import annotations
+
+import functools
+import hashlib
+import json
+import os
+import shutil
+import tempfile
+import urllib.error
+import urllib.request
+from collections.abc import Iterable
+from importlib import resources
+from pathlib import Path
+from typing import Literal
+
 import pandas as pd
+import pyarrow.parquet as pq
 
-from .transformer import PersonTransformer
-from .utils import data_path
+from .years import YEARS
 
+type Kind = Literal["person", "household"]
 
-def load(year, fields=None):
-    """Load person data from PNAD survey for the given year.
-
-    This function automatically caches the results and can be much
-    slower to execute the first time than subsequent executions.
-
-    Args:
-        year : int
-            The year for the desired PNAD survey.
-        fields : list
-            List of column names to load. If not given, select all columns.
-    """
-    return _load('person', year, fields)
+URL = "https://github.com/fabiommendes/pnad/releases/download/data-{version}/{name}.parquet"
 
 
-def load_household(year, fields=None):
-    """Load household data from PNAD survey for the given year.
+class DataNotFound(LookupError):
+    """The survey does not have the requested year or column, or the file cannot be obtained."""
 
-    This function automatically caches the results and can be much
-    slower to execute the first time an year is requested than subsequent
-    executions.
+
+def load(year: int, fields: Iterable[str] | None = None) -> pd.DataFrame:
+    """Load the people interviewed in a year, one per row.
 
     Args:
-        year : int
-            The year for the desired PNAD survey.
-        fields : list
-            List of column names to load. If not given, select all columns.
+        year: Year of the survey. `pnad.YEARS` lists them.
+        fields: Names of the columns, or None to load all of them. `pnad.fields()` describes
+            the columns. The name "year" is also valid, and adds a column with the year.
+
+    Raises:
+        DataNotFound: If there was no survey in the year, or if it does not have some column.
     """
-    return _load('household', year, fields)
+    return _load("person", year, fields)
 
 
-def load_raw(year, which):
+#: Old name of `load`.
+load_person = load
+
+
+def load_household(year: int, fields: Iterable[str] | None = None) -> pd.DataFrame:
+    """Load the households interviewed in a year, one per row.
+
+    The arguments are the same of `load`. There is no household data for 1977.
     """
-    Load raw data frame for given year. `which` must be either 'person' or
-    'household'.
+    return _load("household", year, fields)
+
+
+def load_raw(year: int, kind: Kind = "person", fields: Iterable[str] | None = None) -> pd.DataFrame:
+    """Load the original variables, with the names and codes that IBGE used in that year.
+
+    The household files also have the households that did not answer the interview.
+    Use `fields(kind, raw=year)` to see the names of the variables.
     """
-    name = {'person': 'pes', 'household': 'dom'}
-    path = f'{data_path()}/{year}/{name[which]}{year}.pnad'
-    return pd.read_pickle(path, 'gzip')
+    return _read(f"raw-{kind}-{year}", None if fields is None else list(fields))
 
 
-def _load(which, year, fields):
-    loader_class = {'person': PersonTransformer}[which]
-    loader = loader_class(year, fields, loader=lambda: load_raw(year, which))
-    return loader()
+def fields(kind: Kind = "person", *, raw: int | None = None) -> pd.DataFrame:
+    """Describe the columns, with the years that have each one.
+
+    If `raw` is a year, describe the original variables of that year instead.
+    """
+    if raw is not None:
+        _entry(f"raw-{kind}-{raw}")
+        path = resources.files(__package__) / "layouts" / f"{kind}-{raw}.csv"
+        with path.open(encoding="utf-8") as fd:
+            table = pd.read_csv(fd, index_col="name", keep_default_na=False)
+        return table[["label"]]
+
+    manifest = _manifest()
+    columns_of = {
+        year: set(manifest["files"].get(f"{kind}-{year}", {}).get("columns", ())) for year in YEARS
+    }
+    return pd.DataFrame(
+        [
+            (name, description, [year for year in YEARS if name in columns_of[year]])
+            for name, description in manifest["descriptions"][kind].items()
+        ],
+        columns=["name", "description", "years"],
+    ).set_index("name")
+
+
+def _load(kind: Kind, year: int, names: Iterable[str] | None) -> pd.DataFrame:
+    if names is None:
+        return _read(f"{kind}-{year}", None)
+    if isinstance(names, str):
+        raise TypeError(f"fields must be a list of names, not the string {names!r}")
+    names = list(names)
+    frame = _read(f"{kind}-{year}", [name for name in names if name != "year"])
+    if "year" in names:
+        frame["year"] = year
+    return frame[names]
+
+
+def _read(name: str, columns: list[str] | None) -> pd.DataFrame:
+    entry = _entry(name)
+    path = _local_path(name, entry)
+    if columns is not None:
+        available = pq.read_schema(path).names
+        if unknown := [column for column in columns if column not in available]:
+            raise DataNotFound(f"{name} does not have the columns {unknown}")
+    if columns == []:  # old versions of pyarrow lose the number of rows
+        return pd.DataFrame(index=pd.RangeIndex(pq.read_metadata(path).num_rows))
+    return pd.read_parquet(path, columns=columns)
+
+
+@functools.cache
+def _manifest() -> dict:
+    """The files of the current version of the data, with their sizes and checksums."""
+    path = resources.files(__package__) / "manifest.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _entry(name: str) -> dict:
+    try:
+        return _manifest()["files"][name]
+    except KeyError:
+        raise DataNotFound(f"there is no file {name}. The surveys are in {list(YEARS)}") from None
+
+
+def _local_path(name: str, entry: dict) -> Path:
+    """Path of the file in this machine.
+
+    If the variable PNAD_DATA is set, it must be a directory with all the files,
+    and nothing is downloaded.
+    """
+    if directory := os.environ.get("PNAD_DATA"):
+        path = Path(directory) / f"{name}.parquet"
+        if not path.exists():
+            raise DataNotFound(f"{path} does not exist (the directory comes from PNAD_DATA)")
+        return path
+
+    version = _manifest()["version"]
+    path = _cache_directory() / version / f"{name}.parquet"
+    if not path.exists():
+        _download(URL.format(version=version, name=name), path, entry["sha256"])
+    return path
+
+
+def _cache_directory() -> Path:
+    base = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
+    return Path(base) / "pnad"
+
+
+def _download(url: str, path: Path, sha256: str) -> None:
+    """Download to a temporary file, and move it into place if the checksum is right."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False) as fd:
+        partial = Path(fd.name)
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                shutil.copyfileobj(response, fd)
+        except urllib.error.URLError as error:
+            partial.unlink()
+            raise DataNotFound(f"cannot download {url}: {error}") from error
+        except BaseException:
+            partial.unlink()
+            raise
+    with partial.open("rb") as fd:
+        digest = hashlib.file_digest(fd, "sha256").hexdigest()
+    if digest != sha256:
+        partial.unlink()
+        raise DataNotFound(f"the file downloaded from {url} is corrupted")
+    partial.replace(path)
