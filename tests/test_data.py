@@ -330,3 +330,49 @@ def test_both_surveys_agree_while_they_overlap(year):
     assert mean(continuous, "education_years") == pytest.approx(
         mean(annual, "education_years"), abs=0.4
     )
+
+
+#
+# Occupations
+#
+SURVEYS = [(y, "annual") for y in ANNUAL_YEARS] + [(y, "continuous") for y in CONTINUOUS_YEARS]
+
+
+@pytest.mark.parametrize(("year", "survey"), SURVEYS)
+def test_every_occupation_code_has_a_name(year, survey):
+    if year <= 1977:
+        columns = pnad.load_raw(year, fields=["V2304" if year == 1976 else "V67"])
+    else:
+        stem = f"person-{year}" if survey == "annual" else f"continuous-person-{year}"
+        names = [n for n in pq.read_schema(path_of(stem)).names if n.startswith("occupation_")]
+        columns = pnad.load(year, names, survey=survey)
+    codes = pnad.occupations(year, survey=survey).index
+    for name, column in columns.items():
+        unknown = column.dropna()[lambda values: ~values.isin(codes)]
+        # One person of 1992 has a code of the old classification.
+        assert len(unknown) == (1 if (year, name) == (1992, "occupation_year") else 0)
+
+
+def category_shares(year: int, survey: str) -> pd.Series:
+    """Percentage of the workers in each category, except the ill-defined occupations."""
+    df = pnad.load(year, ["occupation_week", "age", "weight"], survey=survey)  # type: ignore[arg-type]
+    df = df[df["age"] >= 14]
+    category = df["occupation_week"].map(pnad.occupations(year, survey=survey)["category"])  # type: ignore[arg-type]
+    weight = df["weight"].groupby(category, observed=False).sum()
+    return 100 * weight / weight.sum()
+
+
+def test_categories_of_the_occupations_are_continuous():
+    """A code in the wrong category, or a wrong classification for a year, makes a jump."""
+    years = [year for year in ANNUAL_YEARS if year >= 1978]
+    shares = pd.DataFrame({year: category_shares(year, "annual") for year in years}).T
+    jumps = shares.diff().abs().max(axis=1)
+    new_codes = [1981, 1992, 2002]
+    assert jumps.drop(new_codes).max() < 3
+    assert jumps[new_codes].max() < 5.5
+
+
+@pytest.mark.parametrize("year", [2012, 2013, 2014, 2015])
+def test_both_surveys_have_similar_categories_of_occupations(year):
+    difference = category_shares(year, "annual") - category_shares(year, "continuous")
+    assert difference.abs().max() < 5
