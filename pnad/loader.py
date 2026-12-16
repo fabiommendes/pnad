@@ -28,7 +28,7 @@ from .surveys import (
     file_stem,
 )
 
-URL = "https://github.com/fabiommendes/pnad/releases/download/data-{version}/{name}.parquet"
+URL = "https://github.com/fabiommendes/pnad-data/releases/download/{version}/{name}.parquet"
 
 
 class DataNotFound(LookupError):

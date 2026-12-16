@@ -29,6 +29,9 @@ with the human is in Portuguese (pt-BR).
 - `data/` holds the original IBGE files and `cache/` the pickles of the old version. Both are
   ignored by git and there is no other copy: never delete or overwrite them.
 - Original files and built Parquet files never enter git nor the wheel.
+- The built files go to a release of the repository `fabiommendes/pnad-data`, whose tag is the
+  version in `pnad/manifest.json`. Publish it before pushing the new manifest, and never replace
+  the files of a release: the package checks their sha256.
 - The codes of IBGE change from year to year. Before mapping a variable, read its entry in the
   dictionary of that year and look at the values in the raw file.
 - When a column can be checked against a total that IBGE computed, add the check to

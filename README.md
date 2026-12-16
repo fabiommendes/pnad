@@ -15,7 +15,7 @@ adults.groupby("race", observed=True).apply(lambda g: np.average(g.income, weigh
 
 `load` downloads the file of the year the first time, checks it, and keeps it in
 `~/.cache/pnad`. To use files that you already have, set the environment variable
-`PNAD_DATA` to their directory.
+`PNAD_DATA` to their directory. The files are in the releases of [pnad-data][data].
 
 | Function | Result |
 |---|---|
@@ -101,6 +101,7 @@ again from the documentation of IBGE.
 `scripts/check.sh` runs the linters, the type checker and the tests. The tests that need the
 data are skipped if `PNAD_DATA` is not set.
 
+[data]: https://github.com/fabiommendes/pnad-data/releases
 [ibge]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_anual/microdados/
 [continuous]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/
 [deflators]: https://www.ipea.gov.br/portal/images/stories/PDFs/TDs/td_0897.pdf
