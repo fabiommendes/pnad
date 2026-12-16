@@ -22,6 +22,8 @@ with the human is in Portuguese (pt-BR).
   and which original variable holds each one in each year. `continuous.py` does the same for
   PNAD Contínua.
 - `pnad/prices.py`: conversion of the incomes to constant prices, with the INPC in `inpc.csv`.
+- `pnad/classification.py`: names and ISCO-08 groups of the occupation codes, in
+  `pnad/occupation_codes/`. The files are edited by hand, and the user approved the groups.
 - `pnad/layouts/`: position of each variable in the original files, generated.
 
 ## Rules

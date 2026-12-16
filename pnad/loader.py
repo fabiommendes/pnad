@@ -141,6 +141,7 @@ def _load(
         stored = [name for name in dict.fromkeys(wanted) if name != "year"]
 
     frame = _read(stem, stored)
+    _widen_weights(frame)
     if prices is not None:
         _convert_incomes(frame, _price_factor(stem, year, prices, survey or default_survey(year)))
     if wanted is None:
@@ -167,6 +168,17 @@ def _convert_incomes(frame: pd.DataFrame, factor: float | pd.Series) -> None:
     for name in frame.columns:
         if name.startswith("income"):
             frame[name] *= factor
+
+
+def _widen_weights(frame: pd.DataFrame) -> None:
+    """Convert the weights to 64 bits in place.
+
+    The files have them in 32 bits, and pandas keeps the type in the sum of a group. The sum is
+    a number of people, so something as simple as multiplying it by 100 would overflow.
+    """
+    for name in frame.columns:
+        if name.startswith("weight") and pd.api.types.is_integer_dtype(frame[name]):
+            frame[name] = frame[name].astype("int64" if frame[name].dtype == "int32" else "Int64")
 
 
 def _read(name: str, columns: list[str] | None) -> pd.DataFrame:

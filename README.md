@@ -30,6 +30,7 @@ adults.groupby("race", observed=True).apply(lambda g: np.average(g.income, weigh
 | `pnad.load_raw(year, kind)` | The original variables, such as `V4729`, with the codes of IBGE |
 | `pnad.fields()` | Description of each column, and the years that have it |
 | `pnad.fields(raw=2012)` | Description of the original variables of a year |
+| `pnad.occupations(year)` | Name and group of each occupation code |
 | `pnad.YEARS`, `pnad.years(start, stop)` | The years of the survey |
 
 There was no survey in 1980, 1991, 1994, 2000 and 2010. From 2012 to 2015 both surveys
@@ -128,6 +129,39 @@ homes.merge(total, on="household_id").head(3)
   survey until 2015, so IBGE seems to have changed what it records as a boarder.
 
 
+## Occupations
+
+The columns `occupation_*` have the codes of IBGE, and `pnad.occupations` describes them:
+
+```python
+codes = pnad.occupations(2012)
+df = pnad.load(2012, ["occupation_week", "weight"]).dropna()
+df["category"] = df.occupation_week.map(codes.category)
+df.groupby("category", observed=True).weight.sum()
+
+codes[codes.description.str.contains("padeiro", case=False)]
+```
+
+The same code means different things in 1976-1979, 1981-1990, 1992-2001, 2002-2015 and in PNAD
+Contínua, so never compare codes of different periods. Compare the column `category`, with the
+ten major groups of [ISCO-08][isco], the classification of the International Labour
+Organization. `skill_level` is the level of skill that ISCO-08 gives to the group.
+
+IBGE only publishes these groups for PNAD Contínua. In the other years we chose the group of
+each code, except where `category_source` is `ibge`. The series is still not perfect:
+
+- Employees in agriculture are elementary workers until 2015, since the old codes do not tell the
+  skilled ones apart. In 2012, 24% of the workers are in this group in the annual survey and 21%
+  in PNAD Contínua.
+- In 2002, part of the craft workers become machine operators. Most of them sew clothes.
+- Shop owners with employees are managers, and the ones without are sales workers. From 1976 to
+  1979 the codes do not tell them apart, and all of them are sales workers.
+- All the domestic workers until 2015 are elementary workers, including nannies and cooks.
+- The military police and the firefighters are with the armed forces, as in the groups of IBGE.
+
+The codes of 1976 and 1977 are in the variables `V2304` and `V67` of `load_raw`.
+
+
 ## Building the data
 
 The build reads the files of the [IBGE site][ibge] as they are, so `ibge` has a copy of its
@@ -152,4 +186,5 @@ data are skipped if `PNAD_DATA` is not set.
 [data]: https://github.com/fabiommendes/pnad-data/releases
 [ibge]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_anual/microdados/
 [continuous]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/
+[isco]: https://isco.ilo.org/en/isco-08
 [deflators]: https://www.ipea.gov.br/portal/images/stories/PDFs/TDs/td_0897.pdf

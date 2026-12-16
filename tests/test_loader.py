@@ -145,3 +145,11 @@ def test_prices_of_the_continuous_survey_depend_on_the_quarter(server):
     expected = [pnad.deflator(2016, "2025-12", quarter=quarter) for quarter in (1, 4)]
     assert list(real) == ["income"]
     assert real["income"].tolist() == pytest.approx(expected)
+
+
+def test_percentages_of_the_weights_do_not_overflow(server, monkeypatch):
+    path = server / "person-2015.parquet"
+    pd.DataFrame({"weight": pd.array([100_000_000] * 2, dtype="int32")}).to_parquet(path)
+    monkeypatch.setenv("PNAD_DATA", str(server))
+    weight = pnad.load(2015, ["weight"])["weight"]
+    assert (100 * weight.groupby([0, 0]).sum()).tolist() == [20_000_000_000]

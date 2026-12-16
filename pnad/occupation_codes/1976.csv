@@ -1,0 +1,296 @@
+code,name,description,group,source
+11,Quimicos,,2,pnad
+12,Fisicos,,2,pnad
+13,"Outros especialistas em ciencias fisico-quimica, não especificados",,2,pnad
+21,Engenheiros,,2,pnad
+22,Arquitetos e urbanistas,,2,pnad
+23,Geologos,,2,pnad
+25,Agrimensores e topógrafos,,2,pnad
+26,Desenhistas cartógrafos,,3,pnad
+27,Outras ocupações auxiliares da engenharia,,3,pnad
+31,Agronomos,,2,pnad
+32,Farmacologistas,,2,pnad
+33,Biologistas,,2,pnad
+34,"Outras ocupações auxiliares de da agronomia, biologia e farmacologia",,3,pnad
+41,Medicos,,2,pnad
+42,Dentistas,,2,pnad
+43,Veterinarios,,2,pnad
+44,Farmaceuticos,,2,pnad
+45,Parteiros diplomados,,2,pnad
+46,Enfermeiros diplomados,,2,pnad
+47,Outros especialistas em medicina não especificados,,2,pnad
+51,Enfermeiros não diplomados,,3,pnad
+52,Ortopedistas,,3,pnad
+53,Optometristas,,3,pnad
+54,Massagistas,,3,pnad
+55,Proteticos,,3,pnad
+56,Operadores de raios x,,3,pnad
+57,Farmaceuticos praticos,,3,pnad
+58,Laboratoristas,,3,pnad
+59,Visitadores sanitarios,,3,pnad
+61,Estatisticos,,2,pnad
+62,Matematicos e atuarios,,2,pnad
+63,Analista de sistemas,,2,pnad
+71,Economistas,,2,pnad
+72,Contadores,,2,pnad
+73,Tecnico administrativo,,2,pnad
+74,"Ocupações auxiliares da estatistica, matematica, analise de sistemas,",,3,pnad
+81,Magistrados,,2,pnad
+82,Procurador e promotor publico,,2,pnad
+83,Advogado e defensor publico,,2,pnad
+84,Tabelião e oficial de registro,,2,pnad
+91,Escrivão de cartorio,,3,pnad
+92,Oficial de justiça,,3,pnad
+93,Outras ocupações da justiça,,3,pnad
+101,Professor de ensino superior,,2,pnad
+102,Professor de ensino de 2º grau,,2,pnad
+103,Professor de ensino de 1º grau,,2,pnad
+104,Professor de ensino não especificado,,2,pnad
+121,Escritores e jornalistas,,2,pnad
+122,Publicitarios,,2,pnad
+131,Escultores e pintores,,2,pnad
+132,Decoradores e cenografos,,3,pnad
+133,Fotografos,,3,pnad
+141,Musicos e compositores,,2,pnad
+142,Atores e cantores,,2,pnad
+143,Bailarinos e coreografos,,2,pnad
+144,Locutor e comentarista de radio e televisão,,2,pnad
+145,Produtor e diretor de espetaculo,,2,pnad
+146,"Operador tecnico de cinema, radio e televisão",,3,pnad
+151,Religiosos,,2,pnad
+161,Assistentes sociais,,2,pnad
+162,Sociologos,,2,pnad
+163,Bibliotecarios e museologos,,2,pnad
+164,Outras ocupações cientificas não discriminadas,,2,pnad
+201,Agricultores e pecuaristas,,6,pnad
+202,Avicultor e criador de pequenos animais,,6,pnad
+203,Industriais,,1,pnad
+204,Comerciantes,,5,pnad
+205,Hoteleiros e donos de pensão,,5,pnad
+206,Empresarios nos transportes,,1,pnad
+207,Outros empresarios,,1,pnad
+211,Membros do poder legislativo,,1,pnad
+212,"Ministros de estado, governadores, prefeitos e administradores de",,1,pnad
+213,Membros do corpo diplomatico,,1,pnad
+214,Diretores e chefes do serviço publico,,1,pnad
+221,"Administrador e diretor de empresa agropecuaria, florestais, extrativas",,1,pnad
+222,Administrador e diretor de empresa de extração mineral,,1,pnad
+223,Administrador e diretor de empresa de industria de transformação,,1,pnad
+224,Administrador e diretor de empresa de construção,,1,pnad
+225,Administrador e diretor de empresa de comercio de valores e companhia,,1,pnad
+226,Administrador e diretor de empresa de comercio,,1,pnad
+227,Administrador e diretor de empresa de transporte e comunicação,,1,pnad
+228,Administrador e diretor de empresa de serviço e hospedagem,,1,pnad
+229,Outros administradores e diretores de empresas privadas,,1,pnad
+231,Chefe de seção e encarregado da administração de empresas privadas,,3,pnad
+232,Chefe de seção e encarregado da contabilidade e finança de empresa,,3,pnad
+233,Chefe de seção e encarregado do serviço de compra e venda de empresas,,3,pnad
+234,Chefe de seção e encarregado do serviço de produção e manutenção de,,3,pnad
+235,Outros chefes de seção encarregados de serviço de empresas privadas,,3,pnad
+241,Agentes fiscais de tributos e controladores de arrecadação no serviço,,3,pnad
+242,Inspetores de trabalho e fiscais de previdencia,,3,pnad
+243,Assistentes administrativos,,4,pnad
+244,Tesoureiros e caixas,,4,pnad
+245,Almoxarifes e armazenistas,,4,pnad
+246,Datilografos e taquigrafos,,4,pnad
+247,Auxiliares de escritorio e de administração em geral,,4,pnad
+301,Trabalhadores autonomos da agropecuaria,,6,pnad
+302,Tecnicos agricolas e praticos rurais,,3,pnad
+303,Operadores de equipamentos e implementos mecanicos na agropecuaria,,8,pnad
+311,"Chacareiros, hortelões e floricultores",,6,pnad
+312,Jardineiros,,9,pnad
+313,Trabalhadores de pecuaria,,9,pnad
+314,Trabalhadores de cultura,,9,pnad
+321,Caçadores,,6,pnad
+322,Pescadores,,6,pnad
+331,Madeireiros e lenhadores,,6,pnad
+332,Carvoeiros (fabricantes),,6,pnad
+333,Seringueiros,,6,pnad
+334,Ervateiros,,6,pnad
+335,"Apanhadores, descascadores e quebradores de produtos vegetais",,6,pnad
+341,Mineiros,,8,pnad
+351,Canteiros e marroeiros,,7,pnad
+361,Garimpeiros,,8,pnad
+371,Trabalhadores de extração de petroleo e gas,,8,pnad
+401,Trabalhadores de fornos metalurgicos,,8,pnad
+402,Operadores de trens de laminação,,8,pnad
+403,Operadores de fornos de segunda fusão e reaquecimento,,8,pnad
+404,Fundidores de metais em moldes,,7,pnad
+405,Moldadores e macheiros,,7,pnad
+406,Trabalhadores de tratamento termico de metais,,8,pnad
+407,Trefiladores e estiradores de metais,,8,pnad
+408,"Galvanizadores, recobridores e decapadores de metais",,8,pnad
+410,"Ferreiros, serralheiros e forjadores",,7,pnad
+411,"Ferramenteiros, ajustadores especializados em ferramentas matrizes,",,7,pnad
+412,Operadores de maquinas e ferramentas,,7,pnad
+413,Polidores de metais e afiadores de ferramentas,,7,pnad
+414,"Ajustadores, montadores e instaladores de maquinaria",,7,pnad
+415,Relojoeiros e mecanicos de instrumentos de precisão,,7,pnad
+416,Mecanicos de veiculos de motor,,7,pnad
+417,Mecanicos de motores e sistemas hidraulicos de aviões,,7,pnad
+418,Soldadores,,7,pnad
+419,Chapeadores e caldeireiros,,7,pnad
+420,Lanterneiros de veiculos,,7,pnad
+421,Rebitadores de metais,,7,pnad
+422,Funileiros de metais,,7,pnad
+431,Marceneiros,,7,pnad
+432,Carpinteiros e tanoeiros,,7,pnad
+433,Serradores,,8,pnad
+434,Lustradores,,7,pnad
+435,Estofadores e capoteiros,,7,pnad
+436,Colchoeiros,,7,pnad
+437,Preparadores de pasta para papel,,8,pnad
+441,Preparadores de fibras,,8,pnad
+442,Fiandeiros e bobinadores,,8,pnad
+443,Ajustadores de teares e preparadores de cartões para tecidos,,8,pnad
+444,Tecelões,,8,pnad
+445,Tapeceiros,,7,pnad
+446,Rendeiros,,7,pnad
+447,Redeiros,,7,pnad
+448,"Branqueadores, tintureiros e trabalhadores de acabamento",,8,pnad
+451,Curtidores,,7,pnad
+452,Correeiros e seleiros,,7,pnad
+461,Moleiros e trabalhadores assemelhados,,8,pnad
+462,Trabalhadores da fabricação e refinação do açucar,,8,pnad
+463,Charqueadores e magarefes,,7,pnad
+464,Trabalhadores na conserva de alimentos,,8,pnad
+465,Trabalhadores do tratamento do leite e elaboração de laticinios,,8,pnad
+466,Padeiros e confeiteiros,,7,pnad
+467,"Trabalhadores da preparação do cafe, cha e cacau",,8,pnad
+468,Cervejeiros e trabalhadores da fabricação de vinhos e outras bebidas,,8,pnad
+469,Trabalhadores da industrialização do pescado,,8,pnad
+470,Preparadores de fumo,,7,pnad
+471,Charuteiros e cigarreiros,,7,pnad
+472,Alfaiates e costureiros,,7,pnad
+473,Peleteiros e trabalhadores assemelhados,,7,pnad
+474,Padronizadores e cortadores,,7,pnad
+475,Bordadores e cerzidores,,7,pnad
+476,Chapeleiros de palha,,7,pnad
+477,Chapeleiros exclusive de palha,,7,pnad
+478,"Sapateiros, montadores e acabadores de sapatos",,7,pnad
+479,Bolseiros e cinteiros,,7,pnad
+480,Ajustadores de equipamentos eletricos e eletronicos,,7,pnad
+481,Montadores de equipamentos eletricos e eletronicos,,8,pnad
+482,Reparadores de receptores de radio e televisão,,7,pnad
+483,Eletricistas,,7,pnad
+484,Instaladores de telefones e telegrafos,,7,pnad
+485,Instaladores de linhas eletricas e de telecomunicações,,7,pnad
+490,Vidreiros e ampoleiros,,7,pnad
+491,Ceramista e louceiros,,7,pnad
+492,Gravadores de vidros,,7,pnad
+493,Pintores e decoradores de vidro e ceramica,,7,pnad
+494,Oleiros,,7,pnad
+500,Trabalhadores da fabricação de produtos de borracha e plastico,,8,pnad
+501,Borracheiro,,7,pnad
+502,Trabalhadores da fabricação e vulcanização de pneumaticos,,8,pnad
+510,Confeccionadores de produtos de papel e papelão,,8,pnad
+520,"Compositores, tipograficos e linotipistas",,7,pnad
+521,Impressores tipograficos,,7,pnad
+522,Estereotipistas e eletrotipistas,,7,pnad
+523,Clicheristas e gravadores,,7,pnad
+524,Fotogravadores,,7,pnad
+525,Encadernadores e cartonadores,,7,pnad
+526,Outras ocupações da industria grafica,,7,pnad
+530,Mestre e contramestres (exclusive mestres-de-obras),,3,pnad
+531,Armadores de concreto,,7,pnad
+532,Pedreiros,,7,pnad
+533,Serventes de pedreiros,,9,pnad
+534,Pintores e caiadores,,7,pnad
+535,Estucadores,,7,pnad
+536,Ladrilheiros e taqueiros,,7,pnad
+537,Encanadores,,7,pnad
+538,Vidraceiros,,7,pnad
+539,Calceteiros e asfaltadores,,7,pnad
+540,Calafates,,7,pnad
+541,Montadores de estrutura metalica,,7,pnad
+542,Operadores de maquinas de construção civil,,8,pnad
+550,Mestres e contramestres (exclusive mestes-de-obra),,3,pnad
+551,Aprendizes,,9,pnad
+552,Confeccionadores e afinadores de instrumentos musicais,,7,pnad
+553,Cesteiros e esteireiros,,7,pnad
+554,Ourives,,7,pnad
+555,Lapiladores,,7,pnad
+556,Fogueteiros,,8,pnad
+557,Vassoureiros,,7,pnad
+558,Marmoristas,,7,pnad
+559,Polidores e esmerilhadores,,7,pnad
+560,Operadores de maquina (exclusive nas industrias mecanica e de,,8,pnad
+561,Pintores a pistola,,7,pnad
+562,Foguistas (exclusive de embarcações e trens),,8,pnad
+563,Embaladores e expedidores,,9,pnad
+564,Outras ocupações das industrias de transformação,,9,pnad
+600,Açougueiros,,7,pnad
+601,Balconistas e vendedores,,5,pnad
+602,Vendedores ambulantes,,9,pnad
+603,Vendedores de jornais e revistas,,9,pnad
+610,Pracistas e viajantes comerciais,,3,pnad
+611,Representantes comerciais,,3,pnad
+612,Propagandistas,,3,pnad
+620,Corretores de seguros,,3,pnad
+621,Corretores de imoveis,,3,pnad
+622,Corretores de titulos e valores,,3,pnad
+623,Outros agentes corretores,,3,pnad
+700,Aviadores civis,,3,pnad
+701,Comissarios de bordo,,5,pnad
+710,Oficiais de marinha mercante,,3,pnad
+711,Mestres de embarcação,,3,pnad
+712,Maquinistas de embarcação,,3,pnad
+713,Foguistas de embarcação,,8,pnad
+714,Marinheiros civis,,8,pnad
+715,Taifeiros nos transportes maritimos,,5,pnad
+716,Barqueiros e canoeiros,,8,pnad
+720,Guindasteiros,,8,pnad
+721,Estivadores,,9,pnad
+730,Agentes de estrada de ferro,,4,pnad
+731,Condutores e chefes de trem,,5,pnad
+732,Maquinistas de trem,,8,pnad
+733,Foguistas de trem,,8,pnad
+734,Guarda-freios,,8,pnad
+735,Manobreiros e sinaleiros,,8,pnad
+740,Agentes e vendedores de passagens rodoviarias,,5,pnad
+741,Motoristas,,8,pnad
+742,Trocadores,,5,pnad
+743,Carroceiros e tropeiros,,9,pnad
+744,Agencia de venda de passagens rodoviarias,,5,pnad
+745,Motoristas,,8,pnad
+746,Trocadores,,5,pnad
+747,Carroceiros e tropeiros,,9,pnad
+750,Recepcionistas nos transportes,,4,pnad
+751,Inspetores e despachantes nos transportes,,4,pnad
+752,Trabalhadores de conservação de rodovias,,9,pnad
+753,Trabalhadores de conservação de ferrovias,,9,pnad
+760,Agentes postais e telegraficos,,4,pnad
+761,Postalistas,,4,pnad
+762,Telegrafistas e radiotelegrafistas,,3,pnad
+763,Telefonistas,,4,pnad
+764,Carteiros,,4,pnad
+765,Guarda-fios,,7,pnad
+800,Cozinheiros,,5,pnad
+801,Garçons,,5,pnad
+802,Empregados domesticos,,9,pnad
+810,Barbeiros e cabelereiros,,5,pnad
+811,Manicuros e pedicuros,,5,pnad
+812,Lavadeiras e passadeiras,,9,pnad
+813,Engraxates,,9,pnad
+820,Atletas profissionais,,3,pnad
+821,Tecnicos e juizes de esporte,,3,pnad
+900,Oficiais e praças das forças armadas,,0,pnad
+901,Oficiais e praças do corpo de bombeiros,,0,pnad
+902,Delegados e comissarios de policia,,2,pnad
+903,Investigadores de policia,,3,pnad
+904,Escrivães de policia,,3,pnad
+905,Guardas-civis e inspetores de trafego,,5,pnad
+906,Carcereiros e guardas de presidio,,5,pnad
+907,Datiloscopistas,,3,pnad
+908,Guardas-vigias de organizações particulares,,5,pnad
+950,Capatazes,,3,pnad
+951,"Porteiros, vigias e serventes",,9,pnad
+952,Ascensoristas,,5,pnad
+953,Guardas-sanitarios,,3,pnad
+954,Inspetores e fiscais,,3,pnad
+955,Lixeiros,,9,pnad
+956,Guardadores de automoveis,,9,pnad
+957,"Trabalhadores braçais, sem especificação",,9,pnad
+958,Biscateiros,,9,pnad
+959,Outras ocupações mal definidas,,,
+960,Sem declaração de ocupação,,,
