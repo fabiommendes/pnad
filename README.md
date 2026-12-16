@@ -83,6 +83,50 @@ children have 0 years from 1996 to 2015, but are missing in the other years: und
 to 1995, and under 5 in PNAD Contínua. Filter by age before you compare means.
 
 
+## Grouping by household
+
+`household_id` is in the person and in the household files of every year, and `household_role`
+is the relation of each person to the person in charge of the household.
+
+```python
+import pnad
+
+df = pnad.load(2012, ["household_id", "household_role", "income"])
+left_out = ["BOARDER", "DOMESTIC_WORKER", "WORKER_RELATIVE", "NON_RESIDENT"]
+counted = df[~df.household_role.isin(left_out)]
+total = counted.groupby("household_id").income.sum(min_count=1).rename("income_people")
+
+homes = pnad.load_household(2012, ["household_id", "residents", "income"])
+homes.merge(total, on="household_id").head(3)
+#    household_id  residents   income  income_people
+# 0   11000015002        4.0   8200.0         8200.0
+# 1   11000015003        3.0  10960.0        10960.0
+# 2   11000015004        4.0   2444.0         2444.0
+```
+
+- `household_id` is only unique within a year and a survey. To join years, group by `year`
+  and `household_id`. It does not depend on the order of the rows.
+- The people of the household include boarders (`BOARDER`), domestic workers
+  (`DOMESTIC_WORKER`) and their relatives (`WORKER_RELATIVE`), and `residents` counts them.
+  IBGE does not add their incomes to the income of the household. The example above leaves
+  them out, and the result is the `income` of `load_household` in practically all the
+  households where IBGE computed it. It leaves it missing when someone did not declare an income.
+- The other roles are `HEAD` (the person in charge, also called the reference person),
+  `SPOUSE` (of any sex), `CHILD` (includes stepchildren), `OTHER_RELATIVE` (grandchildren,
+  parents and in-laws too), `NON_RELATIVE` (lodgers who share expenses and other people who
+  are not relatives) and `UNKNOWN`. `pnad.HouseholdRole.COUNTED` groups the ones that IBGE counts.
+- From 1976 to 1979 the files also have the people who were at the house at the interview
+  but did not live there (`NON_RESIDENT`). `residents` counts them as well. A person alone in
+  a collective household, such as a hotel, is `HEAD`.
+- In 1978, 705 households are missing from the household file, so 2,981 people have no match.
+  Every person has a household from 1981 on, and in PNAD Contínua.
+- The value of `household_id` in 1976 to 1979 comes from the first digits of the number that
+  IBGE gives to each person. IBGE does not document it, and the household files confirm it.
+  The 1977 survey has no household file to compare with.
+- In PNAD Contínua, only 0.01% of the people are `BOARDER`, against about 0.1% in the annual
+  survey until 2015, so IBGE seems to have changed what it records as a boarder.
+
+
 ## Building the data
 
 The build reads the files of the [IBGE site][ibge] as they are, so `ibge` has a copy of its

@@ -10,7 +10,7 @@ year.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import NamedTuple, Self, overload
 
 import numpy as np
@@ -210,6 +210,21 @@ class Columns:
     def raw(self, name: str) -> np.ndarray:
         """A raw variable as floats, with NaN where it is blank."""
         return self._frame[name].to_numpy(dtype=float, na_value=np.nan)
+
+    def raw_id(self, parts: Sequence[str | tuple[str, ...]], drop: int = 0) -> np.ndarray:
+        """Join raw variables into one integer, writing each one with the size it has in the file.
+
+        A part given as a tuple has several names, and the file has only one of them. `drop` is
+        the number of digits to remove from the end of the number.
+        """
+        number = np.zeros(len(self._frame), dtype=np.int64)
+        for part in parts:
+            name = part if isinstance(part, str) else next(n for n in part if n in self._layout)
+            values = self.raw(name)
+            if np.isnan(values).any():
+                raise ValueError(f"{name} is blank in some records, so it cannot identify them")
+            number = number * 10 ** self._layout[name].size + values.astype(np.int64)
+        return number // 10**drop
 
     def raw_income(self, name: str, code: int | None = None) -> Amounts:
         """A raw income, where `code` or a field full of nines means undeclared."""

@@ -5,11 +5,12 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .columns import Columns, Income, Values, Variable, column
+from .columns import Income, Values, Variable, column
+from .identity import HouseholdIdentity
 from .state import state_codes
 
 
-class Household(Columns):
+class Household(HouseholdIdentity):
     weight = Variable(
         {
             1976: "V1997",

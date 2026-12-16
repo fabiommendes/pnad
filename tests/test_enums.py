@@ -3,10 +3,10 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from pnad import Gender, Race, State
+from pnad import Gender, HouseholdRole, Race, State
 
 
-@pytest.mark.parametrize("category", [Gender, Race, State])
+@pytest.mark.parametrize("category", [Gender, HouseholdRole, Race, State])
 def test_codes_become_the_names_of_the_members(category):
     members = category.categories()
     converted = category.categorical(np.array([int(member) for member in members]))
@@ -34,3 +34,8 @@ def test_each_state_belongs_to_one_region(region, size):
 
 def test_verbose_name():
     assert State.DF.verbose_name == "Distrito Federal"
+
+
+def test_counted_roles_are_the_ones_that_ibge_adds_to_the_income_of_the_household():
+    counted = {role.name for role in HouseholdRole.categories() if role & HouseholdRole.COUNTED}
+    assert counted == {"HEAD", "SPOUSE", "CHILD", "OTHER_RELATIVE", "NON_RELATIVE"}
