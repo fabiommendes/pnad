@@ -100,10 +100,7 @@ def _records_by_kind(raw: pd.DataFrame, task: Task) -> dict[Kind, pd.DataFrame]:
 def _summary(report: ImportReport | None) -> str:
     if report is None:
         return "raw file reused"
-    return (
-        f"{len(report.damaged_lines)} damaged lines, "
-        f"{sum(report.invalid_values.values())} invalid values"
-    )
+    return f"{sum(report.invalid_values.values())} invalid values"
 
 
 def write_parquet(frame: pd.DataFrame, path: Path) -> None:

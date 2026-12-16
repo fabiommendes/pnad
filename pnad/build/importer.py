@@ -21,14 +21,6 @@ MAX_DIGITS = 15  # float64 holds these integers exactly; wider fields are text
 MIN_LENGTH = 20  # shorter lines are end-of-file marks
 SPACE, ZERO, NINE = b" 09"
 
-#: Length of the intact lines in the 1976 file. In the others, some characters are lost or
-#: two records are joined, so the fields are out of place. Some of them would weigh as much
-#: as 900 thousand people.
-LINE_LENGTHS_1976 = frozenset({101, 410, 441, 444, 448})
-
-#: Damaged lines that have the length of an intact one.
-DAMAGED_LINES = {1976: frozenset({37375}), 1981: frozenset({16074})}
-
 
 @dataclass
 class ImportReport:
@@ -36,7 +28,6 @@ class ImportReport:
 
     records: int = 0
     short_lines: list[int] = field(default_factory=list)
-    damaged_lines: list[int] = field(default_factory=list)
     invalid_values: dict[str, int] = field(default_factory=dict)
 
 
@@ -84,10 +75,6 @@ def _select_lines(
         line = line.rstrip(b"\r\n")
         if len(line) <= max(position, MIN_LENGTH):
             report.short_lines.append(number)
-        elif number in DAMAGED_LINES.get(year, ()) or (
-            year == 1976 and len(line) not in LINE_LENGTHS_1976
-        ):
-            report.damaged_lines.append(number)
         elif marker is None or line[position : position + 1] == marker[1]:
             yield line
 

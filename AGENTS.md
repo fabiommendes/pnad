@@ -26,8 +26,11 @@ with the human is in Portuguese (pt-BR).
 
 ## Rules
 
-- `data/` holds the original IBGE files and `cache/` the pickles of the old version. Both are
-  ignored by git and there is no other copy: never delete or overwrite them.
+- `ibge/` is a copy of the IBGE site, and the records are built from it. IBGE is the source of
+  truth: when it publishes a file again, replace the copy and build again. Do not edit the files.
+- `data/` holds an older copy, with a damaged 1976 file, and the documentation converted to text
+  that the layouts come from. `cache/` has the pickles of the old version. Git ignores both and
+  there is no other copy: never delete or overwrite them.
 - Original files and built Parquet files never enter git nor the wheel.
 - The built files go to a release of the repository `fabiommendes/pnad-data`, whose tag is the
   version in `pnad/manifest.json`. Publish it before pushing the new manifest, and never replace

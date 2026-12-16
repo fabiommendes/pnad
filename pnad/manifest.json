@@ -1,5 +1,5 @@
 {
- "version": "2026.12.2",
+ "version": "2026.12.3",
  "descriptions": {
   "person": {
    "income_retirement": "Retirement pensions. Includes survivor pensions in 1976 and in the continuous survey",
@@ -773,9 +773,9 @@
    ]
   },
   "household-1976": {
-   "sha256": "258cb2dd7dfca83e7b618df7042f3d031fccaf4de2620d0190b353c029507d05",
-   "size": 119315,
-   "rows": 85075,
+   "sha256": "295c55014b93deef46a4f95962dcd657c08e195e72386da80b3faba9f86cf9cf",
+   "size": 112855,
+   "rows": 85733,
    "columns": [
     "weight",
     "state",
@@ -838,8 +838,8 @@
    ]
   },
   "household-1984": {
-   "sha256": "ca8f329ce2e7e180380f76b2b41a47021592d8c7bb2266ac9f384ad4e6e5bad8",
-   "size": 389291,
+   "sha256": "671001776dbc509e68b853bcd637d869ce250b693f66768a2d702432ae28c086",
+   "size": 410463,
    "rows": 116409,
    "columns": [
     "weight",
@@ -1080,8 +1080,8 @@
    ]
   },
   "household-2009": {
-   "sha256": "f6ab3f2565e90a20d75b043d6c3f29e9468cbdff41f76a01128cd936f7e17dfd",
-   "size": 277399,
+   "sha256": "7680954738703f02d076f22959d0c642a5efa9604e33929e715037f3164fd9b1",
+   "size": 277392,
    "rows": 121163,
    "columns": [
     "weight",
@@ -1146,9 +1146,9 @@
    ]
   },
   "person-1976": {
-   "sha256": "2e6942deb3ca18da79f108abd9b068a46d01f1f1a743f6f084cf9b3383fc9244",
-   "size": 2052641,
-   "rows": 393956,
+   "sha256": "24823795734eaa276c4332b2a4acd7979280323fef50bc829e0b499d34538fea",
+   "size": 2047298,
+   "rows": 393869,
    "columns": [
     "income_retirement",
     "income_rent",
@@ -1272,9 +1272,9 @@
    ]
   },
   "person-1981": {
-   "sha256": "228d51a996098f9ede9f37f7a54ae5bc582ff4b9c6733f21c17030ddc6e09bc6",
-   "size": 3304765,
-   "rows": 482610,
+   "sha256": "fc7682beb6ba0964fe6ffb923362cffccbe3d896043f30f4f069e67f75b2d925",
+   "size": 3304684,
+   "rows": 482611,
    "columns": [
     "income_retirement",
     "income_pension",
@@ -1366,8 +1366,8 @@
    ]
   },
   "person-1984": {
-   "sha256": "1a97b8d29bbb22eedcc270509ace574b90dedcc4e03225710bed4cca6d42c567",
-   "size": 4257448,
+   "sha256": "6214a02505cb44a614a5db8a6364972506f909387d52602f46abd36edb53ab24",
+   "size": 4266032,
    "rows": 514866,
    "columns": [
     "income_retirement",
@@ -2557,9 +2557,9 @@
    "rows": 408364
   },
   "raw-household-1976": {
-   "sha256": "188a9d23193739abd6643984b994c2938126d80997d91980257bd71eaddc4236",
-   "size": 2181264,
-   "rows": 98519
+   "sha256": "61324d5471a83bab63e52bdfdb2efcaf491dd84cbd0e110e61de64c3212bac70",
+   "size": 2196481,
+   "rows": 99162
   },
   "raw-household-1978": {
    "sha256": "99fcb9e17997a4088f8739b483d404cce69f2899416099e07a0c424c929ef923",
@@ -2587,8 +2587,8 @@
    "rows": 114186
   },
   "raw-household-1984": {
-   "sha256": "804b134f7e3b47285ca3288ac47abbcd45df8c4a033dfeec42d9259e56767706",
-   "size": 1581333,
+   "sha256": "9a9b30dc612eb7a167d2ddb517cc4f5222122beafc7363f2ea4c67a5124d906e",
+   "size": 1602507,
    "rows": 116409
   },
   "raw-household-1985": {
@@ -2672,8 +2672,8 @@
    "rows": 133255
   },
   "raw-household-2004": {
-   "sha256": "4d8e9c158949e17605d60cd977b71c326481f210ae9b4bdc2cda4b91124c8ef7",
-   "size": 3010224,
+   "sha256": "8bcbc51fb3f33240d13366233059b3f4526b7b8f567a631ab562ced31cde1459",
+   "size": 3057005,
    "rows": 139157
   },
   "raw-household-2005": {
@@ -2697,8 +2697,8 @@
    "rows": 150591
   },
   "raw-household-2009": {
-   "sha256": "d7684b3328d4bdeaa5162f64460b48cac6bf6c85eb5143dc30b76bf2f6ad0f0b",
-   "size": 2973606,
+   "sha256": "ffc002423e885756ec7604f82267c0c0b9ca9c5ff00fcc6db9fc4459240dceb8",
+   "size": 2973584,
    "rows": 153837
   },
   "raw-household-2011": {
@@ -2727,9 +2727,9 @@
    "rows": 151189
   },
   "raw-person-1976": {
-   "sha256": "1c2df53d1b72b913e0d668ae0f67d11a0e16e3cfab5534e86f5b709cb7c1258b",
-   "size": 21206204,
-   "rows": 393956
+   "sha256": "7b4119fdb402ccfd78c54743797932d9fbc4ffa54dae1ae8b45bdaf07b548449",
+   "size": 21246640,
+   "rows": 393869
   },
   "raw-person-1977": {
    "sha256": "0226e82f4024817a8baf0fa32f1cf7812e8ef82aec8688e949e49f45e2d39fb1",
@@ -2747,9 +2747,9 @@
    "rows": 437564
   },
   "raw-person-1981": {
-   "sha256": "00630db2727b6c0c705b52da2ad25cdc3272579dc423a785291502b207989fe3",
-   "size": 13934167,
-   "rows": 482610
+   "sha256": "fe6b5d38dfbfa333b1b13474f8e8faba5a783cd84c25ecdc65ab8447df289145",
+   "size": 13933821,
+   "rows": 482611
   },
   "raw-person-1982": {
    "sha256": "166c1c88e43e3ba5b8f7e46ebbd3d5d395426ce4a1e60da5ce6b015e315ba295",
@@ -2762,8 +2762,8 @@
    "rows": 512016
   },
   "raw-person-1984": {
-   "sha256": "a07e1eaa2e5f867f335f9c1dc04f3c06c4f03ec835857dd545a8e109924f16c0",
-   "size": 17175328,
+   "sha256": "a6954da8287e8b6b179c4567da3b3f01722c4af644084e05c5cfdd5c407f1272",
+   "size": 17221657,
    "rows": 514866
   },
   "raw-person-1985": {
@@ -2812,8 +2812,8 @@
    "rows": 334263
   },
   "raw-person-1996": {
-   "sha256": "550b124382b21d936d781d1572440e8d68abaa8c0ab9cb0c5b454475f8e4dad5",
-   "size": 16537564,
+   "sha256": "8341762d5781caf31cbae68bc0943186b9d78c7a3248c1f6b1b506f8a4c1181d",
+   "size": 16537612,
    "rows": 331263
   },
   "raw-person-1997": {

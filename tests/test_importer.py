@@ -92,10 +92,3 @@ def test_files_with_mixed_records_are_split(year, marker, kind, expected):
     lines = [f"{i}{PADDING}".encode() for i in (1, 2, 3)]
     frame, _ = read_records(lines, year, kind, layout_of(**{marker: 1}))
     assert frame[marker].tolist() == expected
-
-
-def test_lines_of_1976_with_the_wrong_length_are_dropped():
-    lines = [b"2".ljust(410), b"2".ljust(409)]
-    frame, report = read_records(lines, 1976, "person", layout_of(V91=1))
-    assert len(frame) == 1
-    assert report.damaged_lines == [2]

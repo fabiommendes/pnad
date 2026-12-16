@@ -14,10 +14,10 @@ def main(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
 
     layouts = commands.add_parser("layouts", help="parse the IBGE documentation into pnad/layouts")
-    layouts.add_argument("source", type=Path, help="directory with one folder per year")
+    layouts.add_argument("source", type=Path, help="IBGE documentation converted to text")
 
     files = commands.add_parser("files", help="convert the IBGE files to Parquet")
-    files.add_argument("source", type=Path, help="directory with one folder per year")
+    files.add_argument("source", type=Path, help="copy of the IBGE site")
     files.add_argument("output", type=Path)
     files.add_argument("--years", type=int, nargs="*", default=YEARS, choices=YEARS, metavar="YEAR")
     files.add_argument("--survey", choices=("annual", "continuous"), help="default: both")

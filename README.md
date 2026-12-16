@@ -85,19 +85,18 @@ to 1995, and under 5 in PNAD Contínua. Filter by age before you compare means.
 
 ## Building the data
 
-The files come from the [IBGE site][ibge]. The build needs one folder per year, with the zip
-files of IBGE or with the older text files (`pnad1985.txt`, `pes2001.txt`, `dom2001.txt`),
-which can be compressed with gzip. [PNAD Contínua][continuous] needs one folder per year
-inside `continuous`, with the zip file of the visit and the `input_PNADC_*.txt` of that year.
+The build reads the files of the [IBGE site][ibge] as they are, so `ibge` has a copy of its
+folders. [PNAD Contínua][continuous] needs one folder per year inside `ibge/continuous`, with the
+zip file of the visit and the `input_PNADC_*.txt` of that year.
 
 ```sh
-python -m pnad.build files data build         # convert everything to Parquet
+python -m pnad.build files ibge build         # convert everything to Parquet
 PNAD_DATA=build pytest                        # compare the result with the IBGE totals
 python -m pnad.build manifest build 2026.12   # write the checksums in pnad/manifest.json
 ```
 
 The record layouts are in `pnad/layouts`. `python -m pnad.build layouts data` creates them
-again from the documentation of IBGE.
+again from the documentation of IBGE, converted to text.
 
 
 ## Development
