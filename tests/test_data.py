@@ -22,6 +22,7 @@ pytestmark = pytest.mark.skipif("PNAD_DATA" not in os.environ, reason="PNAD_DATA
 
 #: Records in the original file, as stated in the IBGE dictionaries.
 RECORDS = {
+    1976: 493_031,
     1977: 498_679,
     1979: 526_539,
     1981: 586_572,
@@ -67,8 +68,14 @@ def path_of(name: str) -> Path:
 def test_number_of_records(year, records):
     names = [f"raw-person-{year}", f"raw-household-{year}"]
     rows = sum(pq.read_metadata(path_of(name)).num_rows for name in names if path_of(name).exists())
-    damaged = 1 if year == 1981 else 0
-    assert rows + damaged == records
+    assert rows == records
+
+
+@pytest.mark.parametrize("year", [year for year in ANNUAL_YEARS if year != 1977])
+def test_no_block_of_the_household_file_is_repeated(year):
+    """A damaged copy of the 1976 file had blocks of records in the place of others."""
+    household = pd.read_parquet(path_of(f"raw-household-{year}"))
+    assert household.duplicated().mean() < 0.01
 
 
 @pytest.mark.parametrize(("year", "millions"), POPULATION.items())

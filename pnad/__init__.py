@@ -7,7 +7,7 @@ from .loader import DataNotFound, fields, load, load_household, load_person, loa
 from .prices import deflator
 from .surveys import YEARS, years
 
-__version__ = "1.0.0a1"
+__version__ = "1.0.0a2"
 __all__ = [
     "YEARS",
     "DataNotFound",
