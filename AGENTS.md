@@ -32,6 +32,9 @@ with the human is in Portuguese (pt-BR).
 - The built files go to a release of the repository `fabiommendes/pnad-data`, whose tag is the
   version in `pnad/manifest.json`. Publish it before pushing the new manifest, and never replace
   the files of a release: the package checks their sha256.
+- To publish the package, set `__version__` in `pnad/__init__.py` and push the tag `v<version>` of a
+  commit of `master`. `.github/workflows/publish.yml` sends it to PyPI, where a version can never
+  be replaced.
 - The codes of IBGE change from year to year. Before mapping a variable, read its entry in the
   dictionary of that year and look at the values in the raw file.
 - When a column can be checked against a total that IBGE computed, add the check to
