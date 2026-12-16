@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-authors = [{ name = "Fábio Macêdo Mendes", email = "fabiomacedomendes@gmail.com" }]
+authors = [{ name = "Fábio Macêdo Mendes" }]
 classifiers = [
     "Intended Audience :: Science/Research",
     "Development Status :: 3 - Alpha",

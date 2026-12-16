@@ -4,6 +4,10 @@ Microdata of the household surveys of IBGE in Brazil, from 1976 to 2025, as pand
 frames. The columns have the same names and codes in every year. Until 2015 the data comes
 from the annual PNAD, and after that from PNAD Contínua, which replaced it.
 
+```sh
+pip install pnad
+```
+
 ```python
 import numpy as np
 import pnad
