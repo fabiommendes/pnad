@@ -1,53 +1,51 @@
+"""Codes of the categorical columns.
+
+The members are bit flags, so a group works as a mask: `State.BA & State.NORDESTE`
+is true, and so is `Race.BLACK & Race.DARK`.
+"""
+
+from __future__ import annotations
+
 import enum
-import pandas as pd
+
 import numpy as np
+import pandas as pd
 
 
-def with_category(cls):
-    """
-    Add methods for conversion to Categorical data.
-    """
-    items = [(x.name, x.value) for x in cls if bin(x.value).count('1') <= 1]
-    items.sort(key=lambda x: x[1])
-    to_cat = {y: x for x, y in items}
-    from_cat = dict(items)
-
-    cls.dtype = pd.CategoricalDtype([x for x, y in items])
-    cls.to_category = lambda self: to_cat.get(self.value)
-    cls.from_category = staticmethod(lambda cat: cls(from_cat[cat]))
+class Category(enum.IntFlag):
+    """Flag with members for the categories of a column, and for groups of them."""
 
     @classmethod
-    def categorical(cls, n):
-        if hasattr(n, 'apply'):
-            default = cls.UNKNOWN
-            df = n.apply(lambda x: to_cat.get(x, default))
-            return df.astype(cls.dtype)
-        elif isinstance(n, (np.ndarray, list, tuple)):
-            return cls.categorical(pd.Series(n))
-        return cls(n).to_category()
+    def categories(cls) -> tuple[Category, ...]:
+        """The members that are categories, without the groups."""
+        return CATEGORIES[cls]
 
-    cls.categorical = categorical
-    return cls
+    @classmethod
+    def dtype(cls) -> pd.CategoricalDtype:
+        return pd.CategoricalDtype([member.name for member in cls.categories()])
+
+    @classmethod
+    def categorical(cls, codes: np.ndarray) -> pd.Categorical:
+        """Convert an array with the values of the members to their names."""
+        positions = {int(member): i for i, member in enumerate(cls.categories())}
+        unique, inverse = np.unique(codes, return_inverse=True)
+        return pd.Categorical.from_codes(
+            np.array([positions[int(code)] for code in unique], dtype=np.int8)[inverse],
+            dtype=cls.dtype(),
+        )
 
 
-@with_category
-class Gender(enum.IntFlag):
-    """
-    Gender enumeration.
-    """
-
+class Gender(Category):
     UNKNOWN = 0b000
     MALE = 0b001
     FEMALE = 0b010
     OTHER = 0b100
     NON_MALE = FEMALE | OTHER
     NON_FEMALE = MALE | OTHER
-    NON_UNDEFINED = MALE | FEMALE
     KNOWN = MALE | FEMALE | OTHER
 
 
-@with_category
-class Race(enum.IntFlag):
+class Race(Category):
     UNKNOWN = 0b00000
     ASIAN = 0b00001
     BLACK = 0b00010
@@ -67,8 +65,7 @@ class Race(enum.IntFlag):
     NON_WHITE = KNOWN & (~WHITE)
 
 
-@with_category
-class State(enum.IntFlag):
+class State(Category):
     UNKNOWN = 0b0
 
     # Sul
@@ -77,7 +74,6 @@ class State(enum.IntFlag):
     PR = 0b1100
 
     # Sudeste
-
     SP = 0b10001 << 4
     RJ = 0b10010 << 4
     MG = 0b10100 << 4
@@ -113,8 +109,8 @@ class State(enum.IntFlag):
     SUL = 0b1000
     SUDESTE = 0b10000 << 4
     CENTRO_OESTE = 0b10000 << 9
-    NORDESTE = 0b10000 << 14
-    NORTE = 0b10000 << 24
+    NORDESTE = 0b1000000000 << 14
+    NORTE = 0b10000000 << 24
 
     # Masks
     ANY_REGION = SUL | SUDESTE | CENTRO_OESTE | NORTE | NORDESTE
@@ -127,35 +123,47 @@ class State(enum.IntFlag):
     NON_NORTE = ANY_REGION & ~NORTE
 
     @property
-    def verbose_name(self):
-        if self in STATE_NAMES:
-            return STATE_NAMES[self]
-        return self.name
+    def verbose_name(self) -> str:
+        return STATE_NAMES.get(self, self.name or "")
 
 
 STATE_NAMES = {
     # Região norte
-    State.RO: 'Rondônia', State.AC: 'Acre', State.AM: 'Amazonas', State.RR: 'Roraima',
-    State.PA: 'Pará', State.AP: 'Amapá', State.TO: 'Tocantins',
-
+    State.RO: "Rondônia",
+    State.AC: "Acre",
+    State.AM: "Amazonas",
+    State.RR: "Roraima",
+    State.PA: "Pará",
+    State.AP: "Amapá",
+    State.TO: "Tocantins",
     # Região nordeste
-    State.MA: 'Maranhão', State.PI: 'Piauí', State.CE: 'Ceará',
-    State.RN: 'Rio Grande do Norte', State.PB: 'Paraíba', State.PE: 'Pernambuco',
-    State.AL: 'Alagoas', State.SE: 'Sergipe', State.BA: 'Bahia',
-
+    State.MA: "Maranhão",
+    State.PI: "Piauí",
+    State.CE: "Ceará",
+    State.RN: "Rio Grande do Norte",
+    State.PB: "Paraíba",
+    State.PE: "Pernambuco",
+    State.AL: "Alagoas",
+    State.SE: "Sergipe",
+    State.BA: "Bahia",
     # Região sudeste
-    State.MG: 'Minas Gerais', State.ES: 'Espírito Santo', State.RJ: 'Rio de Janeiro',
-    State.SP: 'São Paulo',
-
+    State.MG: "Minas Gerais",
+    State.ES: "Espírito Santo",
+    State.RJ: "Rio de Janeiro",
+    State.SP: "São Paulo",
     # Região sul
-    State.PR: 'Paraná', State.SC: 'Santa Catarina', State.RS: 'Rio Grande do Sul',
-
+    State.PR: "Paraná",
+    State.SC: "Santa Catarina",
+    State.RS: "Rio Grande do Sul",
     # Região centro-oeste
-    State.MS: 'Mato Grosso do Sul', State.MT: 'Mato Grosso', State.GO: 'Goiás',
-    State.DF: 'Distrito Federal',
+    State.MS: "Mato Grosso do Sul",
+    State.MT: "Mato Grosso",
+    State.GO: "Goiás",
+    State.DF: "Distrito Federal",
 }
 
-# Generic constants
-FIELD_ENUMS = {
-    'gender': Gender, 'race': Race, 'state': State,
+CATEGORIES: dict[type[Category], tuple[Category, ...]] = {
+    Gender: (Gender.UNKNOWN, Gender.MALE, Gender.FEMALE),
+    Race: (Race.UNKNOWN, Race.ASIAN, Race.BLACK, Race.BROWN, Race.INDIGENOUS, Race.WHITE),
+    State: tuple(STATE_NAMES),
 }

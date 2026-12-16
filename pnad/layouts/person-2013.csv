@@ -1,0 +1,331 @@
+name,start,size,label
+V0101,0,4,Ano de referência
+UF,4,2,Unidade da Federação
+V0102,4,8,Número de controle
+V0103,12,3,Número de série
+V0301,15,2,Número de ordem
+V0302,17,1,Sexo
+V3031,18,2,Dia de nascimento
+V3032,20,2,Mês de nascimento
+V3033,22,4,Ano de nascimento
+V8005,26,3,Idade do morador na data de referência
+V0401,29,1,Condição na unidade domiciliar
+V0402,30,1,Condição na família
+V0403,31,1,Número da família
+V0404,32,1,Cor ou raça
+V0405,33,1,Tem mãe viva
+V0406,34,1,Mãe mora no domicílio
+V0407,35,2,Número de ordem da mãe
+V0408,37,1,Tem registro de nascimento
+V0409,38,1,Principal motivo de morar neste domícilio com outra(s) família(s)
+V0410,39,1,Intenção de se mudar e constituir outro domicílio
+V4111,40,1,Vive em companhia de cônjuge ou companheiro(a)
+V4112,41,1,Natureza da união
+V4011,42,1,Estado civil
+V0412,43,1,O informante desta parte foi
+V0501,44,1,Nasceu no município de residência
+V0502,45,1,Nasceu na Unidade da Federação de residência
+V5030,46,2,Lugar de nascimento
+V0504,48,1,Morou em outra Unidade da Federação ou país estrangeiro
+V0505,49,1,Morava na Unidade da Federação na data de referência
+V5061,50,1,Tinha até 4 anos ininterruptos de residência na Unidade da Federação
+V5062,51,1,Tempo de residência na Unidade da Federação (até 4 anos)
+V5063,52,1,Tinha de 5 a 9 anos ininterruptos de residência na Unidade da Federação
+V5064,53,1,Tempo de residência na Unidade da Federação (de 5 a 9 anos)
+V5065,54,1,Tinha 10 anos ou mais de residência na Unidade da Federação
+V0507,55,1,Morava na Unidade da Federação há 5 anos da data de referência
+V5080,56,2,Lugar de residência há 5 anos da data de referência
+V5090,58,2,Lugar de residência anterior
+V0510,60,1,Morava no município na data de referência
+V0511,61,1,Morou em outro município na Unidade da Federação
+V5121,62,1,Tinha até 4 anos ininterruptos de residência no município
+V5122,63,1,Tempo de residência no município (até 4 anos)
+V5123,64,1,Tinha de 5 a 9 anos ininterruptos de residência no município
+V5124,65,1,Tempo de residência no município (de 5 a 9 anos)
+V5125,66,1,Tinha 10 anos ou mais de residência no município
+V5126,67,1,O informante desta parte foi
+V0601,68,1,Sabe ler e escrever
+V0602,69,1,Frequenta escola ou creche
+V6002,70,1,Rede de ensino
+V6020,71,1,Área da rede pública de ensino
+V6003,72,2,Curso que frequenta
+V6030,74,1,Duração do ensino fundamental
+V0604,75,1,O curso que frequenta é seriado
+V0605,76,1,Série que frequenta
+V0606,77,1,Anteriormente frequentou escola ou creche
+V6007,78,2,Curso mais elevado que frequentou anteriormente
+V6070,80,1,Duração do ensino fundamental que frequentou anteriormente
+V0608,81,1,Este curso que frequentou anteriormente era seriado
+V0609,82,1,"Concluiu, com aprovação, pelo menos a 1ª série deste curso que frequentou anteriormente"
+V0610,83,1,"Última série concluída com aprovação, neste curso que frequentou anteriormente"
+V0611,84,1,Concluiu este curso que frequentou anteriormente
+V06111,85,1,"Nos últimos três meses, utilizou a Internet em algum local"
+V061111,86,1,"Nos últimos doze meses, utilizou a Internet em algum local"
+V061112,87,1,O acesso à Internet foi feito através de microcomputador
+V061113,88,1,O acesso à Internet foi feito através de telefone celular
+V061114,89,1,O acesso à Internet foi feito através de tablet
+V061115,90,1,O acesso à Internet foi feito através de tv
+V061116,91,1,O acesso à Internet foi feito através de outro equipamento eletrônico
+V06112,92,1,Tem telefone móvel celular para uso pessoal
+V0612,93,1,O informante desta parte foi
+V0701,94,1,Teve algum trabalho no período de referência de 365 dias
+V0702,95,1,"Exerceu tarefas em cultivo, pesca ou criação de animais, destinados à própria alimentação das pessoas moradoras no domicílio, no período de referência de 365 dias"
+V0703,96,1,"Exerceu tarefas em construção de prédio, cômodo, poço ou outras obras de construção, destinadas ao próprio uso das pessoas moradoras no domicílio, no período de referência de 365 dias"
+V0704,97,1,Trabalhou na semana de referência
+V0705,98,1,Esteve afastado temporariamente do trabalho remunerado que tinha na semana de referência
+V7060,99,4,Código da ocupação no trabalho do período de captação de 358 dias
+V7070,103,5,Código da atividade principal do empreendimento no trabalho do período de captação de 358 dias
+V0708,108,1,Posição na ocupação no trabalho do período de captação de 358 dias
+V7090,109,4,Código da ocupação no trabalho da semana de referência
+V7100,113,5,Código da atividade principal do empreendimento no trabalho da semana de referência
+V0711,118,1,Posição na ocupação no trabalho da semana de referência
+V7121,119,1,Código 2 - recebia normalmente rendimento mensal em dinheiro no mês de referência no(s) trabalho(s) da semana de referência
+V7122,120,12,Rendimento mensal em dinheiro que recebia normalmente no mês de referência no(s) trabalho(s) da semana de referência
+V7124,132,1,Código 4 - recebia normalmente rendimento mensal em produtos ou mercadorias no mês de referência no(s) trabalho(s) da semana de referência
+V7125,133,12,Rendimento mensal em valor dos produtos ou mercadorias que recebia normalmente no mês de referência no(s) trabalho(s) da semana de referência
+V7127,145,1,Código 6 - recebia normalmente rendimento mensal somente em benefícios no mês de referência no(s) trabalho(s) da semana de referência
+V7128,146,1,Código 8 - era trabalhador não remunerado no(s) trabalho(s) da semana de referência
+V0713,147,2,Número de horas habitualmente trabalhadas por semana no(s) trabalho(s) da semana de referência
+V0714,149,1,Cuidava dos afazeres domésticos na semana de referência
+V0715,150,2,Número de horas que dedicava normalmente por semana aos afazeres domésticos
+V0716,152,1,O informante desta parte foi
+V9001,153,1,Trabalhou na semana de referência
+V9002,154,1,Esteve afastado temporariamente do trabalho remunerado que tinha na semana de referência
+V9003,155,1,"Exerceu tarefas em cultivo, pesca ou criação de animais, destinados à própria alimentação das pessoas moradoras no domicílio, na semana de referência"
+V9004,156,1,"Exerceu tarefas em construção de prédio, cômodo, poço ou outras obras de construção, destinadas ao próprio uso das pessoas moradoras no domicílio, na semana de referência"
+V9005,157,1,Número de trabalhos que tinha na semana de referência
+V9906,158,4,Código da ocupação no trabalho principal da semana de referência
+V9907,162,5,Código da atividade principal do empreendimento no trabalho principal da semana de referência
+V9008,167,2,Posição na ocupação no trabalho principal da semana de referência
+V9009,169,1,Recebia do empregador alguma área para produção particular
+V9010,170,1,Tinha parceria com o empregador
+V9011,171,1,Foi contratado somente por pessoa(s) responsável(véis) pelo(s) estabelecimento(s) em que trabalhou como empregado temporário no mês de referência
+V9012,172,1,"Foi contratado como empregado temporário, somente por intermediário (empresa empreiteira, empreiteiro, gato, etc.) no mês de referência"
+V9013,173,1,Teve ajuda de trabalhador não remunerado membro da unidade domiciliar no mês de referência
+V9014,174,1,"Número de trabalhadores não remunerados membros da unidade domiciliar, independentemente da idade, que ajudaram à pessoa que era empregado no mês de referência"
+V9151,175,1,Código 1 - referente à 1ª parcela ou parcela única do empreendimento
+V9152,176,11,Área informada na 1ª parcela ou parcela única do empreendimento
+V9154,187,7,"Equivalência em m², referente à unidade de medida de superfície em V9152"
+V9156,194,1,Código 3 - referente à 2ª parcela do empreendimento
+V9157,195,11,Área informada na 2ª parcela do empreendimento
+V9159,206,7,"Equivalência em m², referente à unidade de medida de superfície em V9157"
+V9161,213,1,Código 5 - referente à 3ª parcela do empreendimento
+V9162,214,11,Área informada na 3ª parcela do empreendimento
+V9164,225,7,"Equivalência em m², referente à unidade de medida de superfície em V9162"
+V9016,232,1,"Tinha pelo menos um empregado temporário, no mês de referência, no trabalho principal da semana de referência"
+V9017,233,1,"Número de empregados temporários, no mês de referência, no trabalho principal da semana de referência"
+V9018,234,1,"Tinha pelo menos um empregado permanente, no mês de referência, no trabalho principal da semana de referência"
+V9019,235,1,"Número de empregados permanentes, no mês de referência, no trabalho principal da semana de referência"
+V9201,236,1,Código 2 - referente à 1ª parcela ou parcela única do empreendimento
+V9202,237,11,Área informada na 1ª parcela ou parcela única do empreendimento
+V9204,248,7,"Equivalência em m², referente à unidade de medida de superfície em V9202"
+V9206,255,1,Código 4 - referente à 2ª parcela do empreendimento
+V9207,256,11,Área informada na 2ª parcela do empreendimento
+V9209,267,7,"Equivalência em m², referente à unidade de medida de superfície em V9207"
+V9211,274,1,Código 6 - referente à 3ª parcela do empreendimento
+V9212,275,11,Área informada na 3ª parcela do empreendimento
+V9214,286,7,"Equivalência em m², referente à unidade de medida de superfície em V9212"
+V9021,293,1,Condição em relação ao empreendimento do grupamento agrícola
+V9022,294,1,Parceria contratada neste trabalho
+V9023,295,1,"Forma contratada de pagamento pelo uso do bem, móvel ou imóvel, arrendado para o empreendimento"
+V9024,296,1,"Assumiu, previamente, o compromisso de vender uma parte da produção principal do empreendimento no período de referência de 365 dias"
+V9025,297,1,Vendeu alguma parte da produção principal do empreendimento no período de referência de 365 dias
+V9026,298,1,"Comprador que adquiriu a totalidade, ou a maior parte, da produção principal do empreendimento que foi vendida no período de referência de 365 dias."
+V9027,299,1,Algum tipo de produção desenvolvida no empreendimento foi consumida como alimentação pelos membros da unidade domiciliar no mês de referência
+V9028,300,1,"Parcela da alimentação consumida pelos membros da unidade domiciliar, no mês de referência, que foi retirada de produção desenvolvida no empreendimento"
+V9029,301,1,Posição na ocupação no trabalho principal da semana de referência
+V9030,302,1,A jornada normal desse trabalho estava totalmente compreendida no período de 5 horas da manhã às 10 horas da noite
+V9031,303,1,A jornada normal desse trabalho estava totalmente compreendida no período noturno de 10 horas da noite às 5 horas da manhã seguinte
+V9032,304,1,Setor do emprego no trabalho principal da semana de referência
+V9033,305,1,Área do emprego no trabalho principal da semana de referência
+V9034,306,1,"Era militar do Exército, Marinha de Guerra ou Aeronáutica no trabalho principal da semana de referência"
+V9035,307,1,Era funcionário público estatutário no trabalho principal da semana de referência
+V9036,308,1,"Prestava serviço doméstico remunerado em mais de um domicílio, no mês de referência"
+V9037,309,1,Exercia habitualmente esse trabalho pelo menos uma vez por semana
+V9038,310,1,"Número de dias por semana que, habitualmente, prestava serviço doméstico remunerado"
+V9039,311,1,"Número de dias por mês que, habitualmente, prestava serviço doméstico remunerado"
+V9040,312,1,"Número de pessoas ocupadas, no mês de referência, no empreendimento do trabalho principal da semana de referência"
+V9041,313,1,"Forma contratada, verbalmente ou por escrito, para o cálculo da remuneração no trabalho principal da semana de referência"
+V9042,314,1,Tinha carteira de trabalho assinada no trabalho principal da semana de referência
+V9043,315,1,Recebeu auxílio para moradia no mês de referência
+V9044,316,1,Recebeu auxílio para alimentação no mês de referência
+V9045,317,1,Recebeu auxílio para transporte no mês de referência
+V9046,318,1,Recebeu auxílio para educação ou creche no mês de referência
+V9047,319,1,Recebeu auxílio para saúde ou reabilitação no mês de referência
+V9048,320,1,"Número de empregados, no mês de referência, no empreendimento do trabalho principal da semana de referência"
+V9049,321,1,"Tinha pelo menos um sócio ocupado, no mês de referência, no empreendimento do trabalho principal da semana de referência"
+V9050,322,1,"Número de sócios ocupados, no mês de referência, no empreendimento do trabalho principal da semana de referência"
+V9051,323,1,"Tinha pelo menos um trabalhador não remunerado, no mês de referência, no trabalho principal da semana de referência"
+V9052,324,1,"Número de trabalhadores não remunerados ocupados, no mês de referência, no trabalho principal da semana de referência"
+V9531,325,1,"Código 1 - recebia normalmente rendimento mensal em dinheiro, no mês de referência, no trabalho principal da semana de referência"
+V9532,326,12,"Rendimento mensal em dinheiro que recebia normalmente, no mês de referência, no trabalho principal da semana de referência"
+V9534,338,1,"Código 3 - recebia normalmente rendimento mensal em produtos ou mercadorias, no mês de referência, no trabalho principal da semana de referência"
+V9535,339,12,"Rendimento mensal em valor dos produtos ou mercadorias que recebia normalmente, no mês de referência, no trabalho principal da semana de referência"
+V9537,351,1,"Código 5 - recebia normalmente rendimento mensal somente em benefícios, no mês de referência, no trabalho principal da semana de referência"
+V90531,352,1,O empreendimento tem registro no Cadastro Nacional de Pessoa Jurídica - CNPJ
+V90532,353,1,Esse empreendimento possuía fatura ou nota fiscal para emitir aos clientes
+V90533,354,1,Esse empreendimento entregava contracheque a seus funcionários
+V9054,355,1,Tipo de estabelecimento ou onde era exercido o trabalho principal da semana de referência
+V9055,356,1,Morava em domicílio que estava no mesmo terreno ou área do estabelecimento em que tinha trabalho
+V9056,357,1,Ia direto do domicílio em que morava para o trabalho
+V9057,358,1,Tempo de percurso diário de ida da residência para o local de trabalho
+V9058,359,2,Número de horas habitualmente trabalhadas por semana no trabalho principal da semana de referência
+V9059,361,1,Era contribuinte para instituto de previdência no trabalho principal da semana de referência
+V9060,362,1,Instituto de previdência para o qual contribuía no trabalho principal da semana de referência
+V9611,363,2,"Número de anos no trabalho principal da semana de referência, contados até a data de referência"
+V9612,365,2,"Número de meses no trabalho principal da semana de referência, contados até a data de referência"
+V9062,367,1,Saiu de algum trabalho no período de captação de 358 dias
+V9063,368,1,De quantos trabalhos saiu no período de captação de 358 dias
+V9064,369,2,Número de meses que permaneceu nesse trabalho anterior no período de captação de 358 dias
+V9065,371,1,Era empregado com carteira de trabalho assinada nesse trabalho anterior
+V9066,372,1,Recebeu seguro-desemprego depois que saiu desse emprego anterior
+V9067,373,1,Teve algum trabalho no período de captação de 358 dias
+V9068,374,1,"Exerceu tarefas em cultivo, pesca ou criação de animais, destinados à própria alimentação das pessoas moradoras no domicílio, no período de captação de 358 dias"
+V9069,375,1,"Exerceu tarefas em construção de prédio, cômodo, poço ou outras obras de construção, destinadas ao próprio uso das pessoas moradoras no domicílio, no período de captação de 358 dias"
+V9070,376,1,De quantos trabalhos saiu no período de captação de 358 dias
+V9971,377,4,Código da ocupação no trabalho anterior do período de captação de 358 dias
+V9972,381,5,Código da atividade principal do empreendimento no trabalho anterior do período de captação de 358 dias
+V9073,386,2,Posição na ocupação no trabalho anterior do período de captação de 358 dias
+V9074,388,1,Nesse emprego anterior recebia do empregador alguma área para produção particular
+V9075,389,1,Nesse emprego anterior tinha parceria com o empregador
+V9076,390,1,Condição em relação ao empreendimento agrícola nesse trabalho anterior
+V9077,391,1,Posição na ocupação nesse trabalho anterior
+V9078,392,1,Setor do emprego nesse trabalho anterior
+V9079,393,1,Área do emprego nesse trabalho anterior
+V9080,394,1,"Era militar do Exército, Marinha de Guerra ou Aeronáutica nesse trabalho anterior"
+V9081,395,1,Era funcionário público estatutário nesse trabalho anterior
+V9082,396,1,Prestava serviço doméstico remunerado em mais de um domicílio nos últimos 30 dias em que esteve nesse trabalho anterior
+V9083,397,1,Tinha carteira de trabalho assinada nesse trabalho anterior
+V9084,398,1,"Após sair desse emprego anterior, recebeu seguro-desemprego"
+V9085,399,1,Era contribuinte de instituto de previdência por esse trabalho anterior
+V9861,400,2,Número de anos nesse trabalho anterior
+V9862,402,2,Número de meses nesse trabalho anterior
+V9087,404,1,Era associado a algum sindicato no mês de referência
+V9088,405,1,Tipo de sindicato
+V9891,406,1,Faixa de idade em que começou a trabalhar
+V9892,407,2,Idade com que começou a trabalhar
+V9990,409,4,Código da ocupação no trabalho secundário da semana de referência
+V9991,413,5,Código da atividade principal do empreendimento no trabalho secundário da semana de referência
+V9092,418,1,Posição na ocupação no trabalho secundário da semana de referência
+V9093,419,1,Setor do emprego nesse trabalho secundário
+V9094,420,1,Área do emprego nesse trabalho secundário
+V9095,421,1,"Era militar do Exército, Marinha de Guerra ou Aeronáutica nesse trabalho secundário"
+V9096,422,1,Era funcionário público estatutário nesse trabalho secundário
+V9097,423,1,Tinha carteira de trabalho assinada nesse trabalho secundário
+V9981,424,1,"Código 2 - recebia normalmente rendimento mensal em dinheiro, no mês de referência, nesse trabalho secundário"
+V9982,425,12,"Rendimento mensal em dinheiro que recebia normalmente, no mês de referência, nesse trabalho secundário"
+V9984,437,1,"Código 4 - recebia normalmente rendimento mensal em produtos ou mercadorias, no mês de referência, nesse trabalho secundário"
+V9985,438,12,"Rendimento mensal em valor dos produtos ou mercadorias que recebia normalmente, no mês de referência, nesse trabalho secundário"
+V9987,450,1,"Código 6 - recebia normalmente rendimento mensal somente em benefícios, no mês de referência, nesse trabalho secundário"
+V9099,451,1,Era contribuinte de instituto de previdência nesse trabalho secundário
+V9100,452,1,Instituto de previdência para o qual contribuía nesse emprego secundário
+V9101,453,2,Número de horas habitualmente trabalhadas por semana nesse trabalho secundário
+V1021,455,1,"Código 2 - recebia normalmente rendimento mensal em dinheiro, no mês de referência, no(s) outro(s) trabalho(s) da semana de referência"
+V1022,456,12,"Rendimento mensal em dinheiro que recebia normalmente, no mês de referência, no(s) outro(s) trabalho(s) da semana de referência"
+V1024,468,1,"Código 4 - recebia normalmente rendimento mensal em produtos ou mercadorias, no mês de referência, no(s) outro(s) trabalho(s) da semana de referência"
+V1025,469,12,"Rendimento mensal em valor dos produtos ou mercadorias que recebia normalmente, no mês de referência, no(s) outro(s) trabalho(s) da semana de referência"
+V1027,481,1,"Código 6 - recebia normalmente rendimento mensal somente em benefícios no mês de referência, no(s) outro(s) trabalho(s) da semana de referência"
+V1028,482,1,"Código 8 - era trabalhador não remunerado, no mês de referência, no(s) outro(s) trabalho(s) da semana de referência"
+V9103,483,1,"Era contribuinte de instituto de previdência, por esse(s) outro(s) trabalho(s) da semana de referência"
+V9104,484,1,Instituto de previdência para o qual contribuía nesse(s) outro(s) trabalho(s) da semana de referência
+V9105,485,2,Número de horas habitualmente trabalhadas por semana nesse(s) outro(s) trabalho(s) da semana de referência
+V9106,487,1,Teve algum trabalho antes do período de referência de 365 dias
+V9107,488,1,"Exerceu tarefas em cultivo, pesca ou criação de animais, destinados à própria alimentação das pessoas moradoras no domicílio, antes do período de referência de 365 dias"
+V9108,489,1,"Exerceu tarefas em construção de prédio, cômodo, poço ou outras obras de construção, destinadas ao próprio uso das pessoas moradoras no domicílio, antes do período de referência de 365 dias"
+V1091,490,2,"Número de anos, contados até a data de referência, desde que saiu do último trabalho"
+V1092,492,2,"Número de meses, contados até a data de referência, desde que saiu do último trabalho"
+V9910,494,4,Código da ocupação no útimo trabalho que teve no período de referência de menos de 4 anos
+V9911,498,5,Código da atividade principal do empreendimento nesse último trabalho que teve no período de referência de menos de 4 anos
+V9112,503,1,Posição na ocupação no último trabalho no período de referência de menos de 4 anos
+V9113,504,1,Era militar ou funcionário público estatutário nesse último trabalho
+V9114,505,1,Tinha carteira de trabalho assinada nesse último trabalho
+V9115,506,1,Tomou alguma providência para conseguir trabalho na semana de referência
+V9116,507,1,Tomou alguma providência para conseguir trabalho no período de captação de 23 dias
+V9117,508,1,Tomou alguma providência para conseguir trabalho no período de captação de 30 dias
+V9118,509,1,Tomou alguma providência para conseguir trabalho no período de captação de 305 dias
+V9119,510,1,Última providência que tomou para conseguir trabalho no período de referência de 365 dias
+V9120,511,1,"Era contribuinte de alguma entidade de previdência privada, no mês de referência"
+V9121,512,1,Cuidava dos afazeres domésticos na semana de referência
+V9921,513,2,Número de horas que dedicava normalmente por semana aos afazeres domésticos
+V9122,515,1,"Era aposentado de instituto de previdência federal (INSS), estadual ou municipal ou do governo federal na semana de referência"
+V9123,516,1,"Era pensionista de instituto de previdência federal (INSS), estadual ou municipal ou do governo federal na semana de referência"
+V9124,517,1,"Recebia normalmente rendimento que não era proveniente de trabalho (pensão alimentícia ou de fundo de pensão, abono de permanência, aluguel, doação, juros de caderneta de poupança, dividendos ou outro qualquer) no mês de referência"
+V1251,518,2,"Código 01 - recebia normalmente rendimento de aposentadoria de instituto de previdência ou do governo federal, no mês de referência"
+V1252,520,12,"Rendimento de aposentadoria de instituto de previdência ou do governo federal que recebia, normalmente, no mês de referência"
+V1254,532,2,"Código 02 - recebia normalmente rendimento de pensão de instituto de previdência ou do governo federal, no mês de referência"
+V1255,534,12,"Rendimento de pensão de instituto de previdência ou do governo federal que recebia, normalmente, no mês de referência"
+V1257,546,2,"Código 03 - recebia normalmente rendimento de outro tipo de aposentadoria, no mês de referência"
+V1258,548,12,"Rendimento de outro tipo de aposentadoria que recebia, normalmente, no mês de referência"
+V1260,560,2,"Código 04 - recebia normalmente rendimento de outro tipo de pensão, no mês de referência"
+V1261,562,12,"Rendimento de outro tipo de pensão que recebia, normalmente, no mês de referência"
+V1263,574,2,"Código 05 - recebia normalmente rendimento de abono de permanência, no mês de referência"
+V1264,576,12,"Rendimento de abono de permanência que recebia, normalmente, no mês de referência"
+V1266,588,2,"Código 06 - recebia normalmente rendimento de aluguel, no mês de referência"
+V1267,590,12,"Rendimento de aluguel que recebia, normalmente, no mês de referência"
+V1269,602,2,"Código 07 - recebia normalmente rendimento de doação de não morador, no mês de referência"
+V1270,604,12,"Rendimento de doação de não morador que recebia, normalmente, no mês de referência"
+V1272,616,2,"Código 08 - recebia normalmente juros de caderneta de poupança ou de outras aplicações financeiras, dividendos, programas sociais ou outros rendimentos, no mês de referência"
+V1273,618,12,"Juros de caderneta de poupança e de outras aplicações financeiras, dividendos, programas sociais e outros rendimentos que recebia, normalmente, no mês de referência"
+V9126,630,1,O informante desta parte foi
+V1101,631,1,Teve algum filho nascido vivo até a data de referência
+V1141,632,2,"Número de filhos tidos, do sexo masculino, que moravam no domicílio"
+V1142,634,2,"Número de filhos tidos, do sexo feminino, que moravam no domicílio"
+V1151,636,2,"Número de filhos tidos, do sexo masculino, ainda vivos que moravam em outro local qualquer"
+V1152,638,2,"Número de filhos tidos, do sexo feminino, ainda vivos que moravam em outro local qualquer"
+V1153,640,1,"Código 5 - Não sabe o número de filhos tidos, do sexo masculino, que moravam em outro local qualquer"
+V1154,641,1,"Código 7 - Não sabe o número de filhos tidos, do sexo feminino, que moravam em outro local qualquer"
+V1161,642,2,"Número de filhos tidos, do sexo masculino, que morreram"
+V1162,644,2,"Número de filhos tidos, do sexo feminino, que morreram"
+V1163,646,1,"Código 6 - Não sabe o número de filhos tidos, do sexo masculino, que já morreram"
+V1164,647,1,"Código 8 - Não sabe o número de filhos tidos, do sexo feminino, que já morreram"
+V1107,648,1,Sexo do último filho tido nascido vivo até a data de referência
+V1181,649,2,Mês de nascimento do último filho tido nascido vivo
+V1182,651,4,Ano de nascimento do último filho tido nascido vivo
+V1109,655,1,O último filho tido nascido vivo ainda estava vivo na data de referência
+V1110,656,1,"Teve algum filho, com 7 meses ou mais de gestação, que nasceu morto até a data de referência"
+V1111,657,2,"Número de filhos tidos nascidos mortos, do sexo masculino, até a data de referência"
+V1112,659,2,"Número de filhos tidos nascidos mortos, do sexo feminino, até a data de referência"
+V1113,661,1,"Código 5 - Não sabe o número de filhos tidos nascidos mortos, do sexo masculino, até a data de referência"
+V1114,662,1,"Código 7 - Não sabe o número de filhos tidos nascidos mortos, do sexo feminino, até a data de referência"
+V1115,663,1,O informante desta parte foi
+V4801,664,2,"Nível de ensino, duração do ensino fundamental e série que frequentavam (todos os estudantes)"
+V4802,666,2,Nível de ensino e grupos de séries do ensino fundamental que frequentavam (todos os estudantes)
+V4803,668,2,Anos de estudo (todas as pessoas)
+V4704,670,1,Condição de atividade
+V4805,671,1,Condição de ocupação no período de referência de 365 dias
+V4706,672,2,Posição na ocupação no trabalho principal
+V4707,674,1,Horas habitualmente trabalhadas por semana em todos os trabalhos
+V4808,675,1,Atividade principal do empreendimento do trabalho principal
+V4809,676,2,Grupamentos de atividade principal do empreendimento do trabalho principal
+V4810,678,2,Grupamentos ocupacionais do trabalho principal
+V4711,680,1,Contribuição para instituto de previdência em qualquer trabalho
+V4812,681,1,Atividade principal do empreendimento no trabalho principal do período de referência de 365 dias
+V4713,682,1,Condição de atividade no trabalho principal do período de referência de 365 dias
+V4814,683,1,Condição de ocupação no período de referência de 365 dias
+V4715,684,2,Posição na ocupação no trabalho principal do período de referência de 365 dias
+V4816,686,2,Grupamentos de atividade no trabalho principal do período de referência de 365 dias
+V4817,688,2,Grupamentos ocupacionais do trabalho principal do período de referência de 365 dias
+V4718,690,12,Rendimento mensal do trabalho principal para pessoas de 10 anos ou mais de idade
+V4719,702,12,Rendimento mensal de todos os trabalhos para pessoas de 10 anos ou mais de idade
+V4720,714,12,Rendimento mensal de todas as fontes para pessoas de 10 anos ou mais de idade
+V4721,726,12,Rendimento mensal domiciliar
+V4722,738,12,Rendimento mensal familiar
+V4723,750,2,Tipo de família
+V4724,752,2,Número de componentes da família
+V4727,754,1,Código de área censitária
+V4728,755,1,Código de situação censitária
+V4729,756,5,Peso da pessoa
+V4732,761,5,Peso da família
+V4735,766,1,"Controle da tabulação de fecundidade, para mulheres com 10 anos ou mais de idade"
+V4838,767,1,Grupos de anos de estudo
+V6502,768,1,Criança de 5 a 17 anos de idade
+V4741,769,2,Número de componentes do domícilio
+V4742,771,12,Rendimento mensal domiciliar per capita
+V4743,783,2,Faixa de rendimento mensal domiciliar per capita
+V4745,785,1,Nível de instrução mais elevado alcançado
+V4746,786,1,Situação de ocupação na semana de referência das pessoas de 5 anos ou mais de idade
+V4747,787,1,Atividade principal do empreendimento do trabalho principal
+V4748,788,1,Atividade principal do empreendimento do trabalho principal do período de referência de 365 dias
+V4749,789,1,Situação de ocupação no período de referência de 365 dias das pessoas de 5 anos ou mais de idade
+V4750,790,12,Rendimento mensal familiar per capita
+V9993,802,8,data de geração do arquivo

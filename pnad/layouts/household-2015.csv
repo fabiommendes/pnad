@@ -1,0 +1,86 @@
+name,start,size,label
+V0101,0,4,Ano de referência
+UF,4,2,Unidade da Federação
+V0102,4,8,Número de controle
+V0103,12,3,Número de série
+V0104,15,2,Tipo de entrevista
+V0105,17,2,Total de moradores
+V0106,19,2,Total de moradores de 10 anos ou mais
+V0201,21,1,Espécie do domicílio
+V0202,22,1,Tipo do domicílio
+V0203,23,1,Material predominante na construção das paredes externas do prédio
+V0204,24,1,Material predominante na cobertura (telhado) do domicílio
+V0205,25,2,Número de cômodos do domicílio
+V0206,27,2,Número de cômodos servindo de dormitório
+V0207,29,1,Condição de ocupação do domicílio
+V0208,30,12,Aluguel mensal pago no mês de referência
+V0209,42,12,Prestação mensal paga no mês de referência
+V0210,54,1,Terreno onde está localizado o domicílio é próprio
+V0211,55,1,Tem água canalizada em pelo menos um cômodo do domicílio
+V0212,56,1,Proveniência da água canalizada utilizada no domicílio
+V0213,57,1,Água utilizada no domicílio é canalizada de rede geral de distribuição para a propriedade
+V0214,58,1,Água utilizada no domicílio é de poço ou nascente localizado na propriedade
+V0215,59,1,Tem banheiro ou sanitário no domicílio ou na propriedade
+V0216,60,1,Uso do banheiro ou sanitário
+V2016,61,2,Número de banheiros ou sanitários
+V0217,63,1,Forma de escoadouro do banheiro ou sanitário
+V0218,64,1,Destino do lixo domiciliar
+V0219,65,1,Forma de iluminação do domicílio
+V0220,66,1,Tem telefone móvel celular
+V2020,67,1,Tem telefone fixo convencional
+V0221,68,1,Tem fogão de duas ou mais bocas
+V0222,69,1,Tem fogão de uma boca
+V0223,70,1,Tipo de combustível utilizado no fogão
+V0224,71,1,Tem filtro dágua
+V0225,72,1,Tem rádio
+V0226,73,1,Tem televisão em cores
+V0227,74,1,Tem televisão em preto e branco
+V02270,75,2,Número de televisões de tela fina
+V02271,77,2,Número de televisões de tubo
+V02272,79,1,Tem televisão por assinatura
+V02273,80,1,Tem televisão com recepçao de sinal digital de tv aberta
+V02274,81,1,Tem televisão com antena parabólica
+V2027,82,1,Tem aparelho de DVD
+V0228,83,1,Tem geladeira
+V0229,84,1,Tem freezer
+V0230,85,1,Tem máquina de lavar roupa
+V0231,86,1,Tem microcomputador
+V0232,87,1,Microcomputador é utilizado para acessar a Internet
+V02321,88,1,Tem tablet
+V02322,89,1,Tem acesso à Internet no próprio domicilio
+V02323,90,1,Para acessar à Internet utiliza-se microcomputador
+V02324,91,1,Para acessar à Internet utiliza-se telefone celular
+V02325,92,1,Para acessar à Internet utiliza-se tablet
+V02326,93,1,Para acessar à Internet utiliza-se tv
+V02327,94,1,Para acessar à Internet utiliza-se outro equipamento eletrônico
+V02424,95,1,O acesso à Internet é feito através de sinal de rede celular 3G ou 4G
+V02425,96,1,O acesso à Internet é feito através de conexão discada por linha telefônica
+V02426,97,1,O acesso à Internet é feito por banda larga
+V2032,98,1,Tem carro ou motocicleta de uso pessoal
+V4105,99,1,Código de situação censitária
+V4107,100,1,Código de área censitária
+V4600,101,2,Dia de referência
+V4601,103,2,Mês de referência
+V4602,105,4,Estrato
+V4604,109,2,Número de municípios selecionados no estrato
+V4605,111,12,
+V4606,123,3,Número de setores selecionados no município
+V4607,126,12,
+V4608,138,6,Intervalo de seleção do domicílio
+V4609,144,9,Projeção de população
+V4610,153,3,Inverso da fração
+V4611,156,5,Peso do domicílio
+V4614,161,12,Rendimento mensal domiciliar
+UPA,173,4,Delimitação do município
+V4617,177,7,STRAT
+V4618,184,7,PSU
+V4620,191,2,Número de componentes do domícilio
+V4621,193,12,Rendimento mensal domiciliar per capita
+V4622,205,2,Faixa do rendimento mensal domiciliar per capita
+V4624,207,1,Forma de abastecimento de água
+V4628,208,1,Marca de seleção de domicílio para o Suplemento de Aspectos das Relações de Trabalho e/ou Suplemento de Práticas de Esporte e Atividade Física
+V4629,209,7,Projeção da população obtida com os dados dos moradores dos domicílios da pesquisa - Suplemento de Práticas de Esporte e Atividade Física
+V4630,216,5,Domínio do pós-estrato do Suplemento de Práticas de Esporte e Atividade Física
+V4632,221,7,Projeção da população obtida com os dados dos moradores dos domicílios da pesquisa - Suplemento de Aspectos das Relações de Trabalho
+V4633,228,5,Domínio do pós-estrato do Suplemento de Aspectos das Relações de Trabalho
+V9992,233,8,Data de geração do arquivo de microdados

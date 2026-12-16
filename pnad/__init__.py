@@ -1,8 +1,24 @@
-"""
-A toolbox for analysing data from the Brazilian PNAD survey.
-"""
-__author__ = 'Fábio Macëdo Mendes'
-__version__ = '0.1.0'
-from .loader import load, load_household
-from .enums import Race, Gender, State
-from .utils import years, filter_years
+"""Microdata of the Brazilian PNAD household survey as pandas data frames."""
+
+from __future__ import annotations
+
+from .enums import Gender, Race, State
+from .loader import DataNotFound, fields, load, load_household, load_person, load_raw
+from .prices import deflator
+from .surveys import YEARS, years
+
+__version__ = "1.0.0a1"
+__all__ = [
+    "YEARS",
+    "DataNotFound",
+    "Gender",
+    "Race",
+    "State",
+    "deflator",
+    "fields",
+    "load",
+    "load_household",
+    "load_person",
+    "load_raw",
+    "years",
+]

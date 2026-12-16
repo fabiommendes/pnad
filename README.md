@@ -1,0 +1,107 @@
+# pnad
+
+Microdata of the household surveys of IBGE in Brazil, from 1976 to 2025, as pandas data
+frames. The columns have the same names and codes in every year. Until 2015 the data comes
+from the annual PNAD, and after that from PNAD Contínua, which replaced it.
+
+```python
+import numpy as np
+import pnad
+
+df = pnad.load(2012, ["income", "race", "age", "weight"])
+adults = df[(df.age >= 18) & df.income.notna()]
+adults.groupby("race", observed=True).apply(lambda g: np.average(g.income, weights=g.weight))
+```
+
+`load` downloads the file of the year the first time, checks it, and keeps it in
+`~/.cache/pnad`. To use files that you already have, set the environment variable
+`PNAD_DATA` to their directory. The files are in the releases of [pnad-data][data].
+
+| Function | Result |
+|---|---|
+| `pnad.load(year, fields)` | One row per person |
+| `pnad.load(year, fields, prices="2025-12")` | The same, with the incomes in reais of that month |
+| `pnad.load(year, fields, survey="continuous")` | PNAD Contínua, also from 2012 to 2015 |
+| `pnad.load_household(year, fields)` | One row per household. Not available for 1977 |
+| `pnad.load_raw(year, kind)` | The original variables, such as `V4729`, with the codes of IBGE |
+| `pnad.fields()` | Description of each column, and the years that have it |
+| `pnad.fields(raw=2012)` | Description of the original variables of a year |
+| `pnad.YEARS`, `pnad.years(start, stop)` | The years of the survey |
+
+There was no survey in 1980, 1991, 1994, 2000 and 2010. From 2012 to 2015 both surveys
+exist, and `load` uses the annual one unless you ask for the other.
+
+
+## Before you compare years
+
+**Money.** Income is in the currency of the year, and Brazil had six of them in the period.
+`pnad.load(1985, prices="2025-12")` converts the incomes to reais of December 2025. The
+conversion uses the INPC with the corrections that [Corseuil and Foguel (2002)][deflators]
+proposed for the surveys of IBGE. `pnad.deflator(1985, "2025-12")` is the factor, for incomes
+that come from `load_raw`. In PNAD Contínua the prices are the ones of the quarter of the
+interview. IBGE uses another index, the IPCA of each state, so its tables have slightly
+different values.
+
+**The change of survey.** PNAD Contínua interviews people during the whole year, and the annual
+PNAD did it in September. From 2012 to 2015 you can compare the two, and their mean incomes
+differ by a few percent. For a series that begins in 2012 or later, use
+`survey="continuous"` in all the years. The files have the first visit to each household. The
+pandemic disrupted the first visits of 2020 and 2021, so these years have the fifth.
+
+In PNAD Contínua, `income_retirement` includes survivor pensions, and people under 14 have no
+data about work. The sample covers the whole country.
+
+**Social programs.** PNAD Contínua has them in `income_programs`. From 2001 to 2015 the annual
+survey asked about them together with interest and other yields, so both are in `income_other`,
+and `income_capital` has only rents. Until 1999, `income_investments` has the interest and
+other yields.
+
+**Missing income.** `income` is missing both for people without income and for people who did
+not declare some part of it.
+
+**Weights.** Use `weight` in every estimate. It is the weight that IBGE first published for
+each year until 1989. After the 1991 census, IBGE revised the weights of 1984, 1986, 1987, 1989
+and 1990. The revised ones are in `weight_census91`. The column `weight` uses the revised
+weight in 1990, so the population seems to fall from 144 million in 1989 to 142 million
+in 1990.
+
+**Area.** The survey did not visit the rural North until 2003, except in Tocantins. The
+surveys before 1981 left out other rural areas.
+
+**States.** Mato Grosso includes Mato Grosso do Sul before 1981 and Goiás includes Tocantins
+before 1992.
+
+**Race.** The question does not exist in 1977, 1978, 1979, 1981 and 1983. In 1976, 1984 and 1985
+only part of the sample has it, and the others are `UNKNOWN`.
+
+**Education.** Until 1990, 9 to 11 years of schooling become 10, and 12 or more become 12. Young
+children have 0 years from 1996 to 2015, but are missing in the other years: under 10 from 1992
+to 1995, and under 5 in PNAD Contínua. Filter by age before you compare means.
+
+
+## Building the data
+
+The files come from the [IBGE site][ibge]. The build needs one folder per year, with the zip
+files of IBGE or with the older text files (`pnad1985.txt`, `pes2001.txt`, `dom2001.txt`),
+which can be compressed with gzip. [PNAD Contínua][continuous] needs one folder per year
+inside `continuous`, with the zip file of the visit and the `input_PNADC_*.txt` of that year.
+
+```sh
+python -m pnad.build files data build         # convert everything to Parquet
+PNAD_DATA=build pytest                        # compare the result with the IBGE totals
+python -m pnad.build manifest build 2026.12   # write the checksums in pnad/manifest.json
+```
+
+The record layouts are in `pnad/layouts`. `python -m pnad.build layouts data` creates them
+again from the documentation of IBGE.
+
+
+## Development
+
+`scripts/check.sh` runs the linters, the type checker and the tests. The tests that need the
+data are skipped if `PNAD_DATA` is not set.
+
+[data]: https://github.com/fabiommendes/pnad-data/releases
+[ibge]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_anual/microdados/
+[continuous]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/
+[deflators]: https://www.ipea.gov.br/portal/images/stories/PDFs/TDs/td_0897.pdf
