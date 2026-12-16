@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from pnad.build.columns import Columns
+from pnad.build.columns import Columns, Money
 from pnad.build.continuous import ContinuousPerson
 from pnad.build.layout import load_layout
 from pnad.build.person import Person
@@ -111,6 +111,8 @@ def test_state_codes_changed_over_time(year, name, code, state):
 def test_unknown_state_is_an_error():
     with pytest.raises(ValueError, match="unknown state"):
         _ = person(2015, UF=99).state
+    with pytest.raises(ValueError, match="unknown state"):
+        _ = resident(2015, UF=99).state
 
 
 @pytest.mark.parametrize(("raw", "age"), [(0, 0), (120, 120), (888, None), (999, None)])
@@ -129,6 +131,13 @@ def test_income_adds_work_and_the_other_sources():
     assert value(table, "income_social") == 400
     assert value(table, "income_capital") == 10
     assert value(table, "income") == 1690
+
+
+@pytest.mark.parametrize("table", [each for kinds in COLUMNS.values() for each in kinds.values()])
+def test_only_the_names_of_incomes_begin_with_income(table):
+    """`pnad.load` converts to constant prices the columns that have this prefix."""
+    for name in table.descriptions():
+        assert name.startswith("income") == isinstance(getattr(table, name), Money)
 
 
 def test_person_without_income_has_missing_income():

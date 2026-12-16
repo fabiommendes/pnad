@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from pnad.build.layout import Variable, load_layout, parse_dictionary, parse_sas, save_layout
+from pnad.build.layout import Field, load_layout, parse_dictionary, parse_sas, save_layout
 from pnad.build.pipeline import original_files
 
 SAS = """
@@ -30,7 +30,7 @@ VARIAVEIS  DAS  PESSOAS
 
 
 def test_sas_positions_become_zero_based():
-    assert parse_sas(SAS)["UF"] == Variable("UF", 4, 2, "UNIDADE DA FEDERACAO")
+    assert parse_sas(SAS)["UF"] == Field("UF", 4, 2, "UNIDADE DA FEDERACAO")
 
 
 def test_sas_names_are_upper_case():
@@ -38,7 +38,7 @@ def test_sas_names_are_upper_case():
 
 
 def test_sas_last_definition_of_a_name_wins():
-    assert parse_sas(SAS)["V9993"] == Variable("V9993", 11, 2, "NEW")
+    assert parse_sas(SAS)["V9993"] == Field("V9993", 11, 2, "NEW")
 
 
 def test_sas_line_that_cannot_be_parsed_is_an_error():
@@ -55,12 +55,12 @@ def test_dictionary_joins_common_variables_with_the_ones_of_the_kind(kind, names
 
 
 def test_dictionary_label_can_end_with_a_number():
-    expected = Variable("V537", 4, 7, "RENDA EM DINHEIRO 12")
+    expected = Field("V537", 4, 7, "RENDA EM DINHEIRO 12")
     assert parse_dictionary(DICTIONARY, "person")["V537"] == expected
 
 
 def test_dictionary_line_without_format():
-    assert parse_dictionary(DICTIONARY, "person")["V805"] == Variable("V805", 11, 3, "IDADE")
+    assert parse_dictionary(DICTIONARY, "person")["V805"] == Field("V805", 11, 3, "IDADE")
 
 
 def test_saved_layout_can_be_loaded(tmp_path):

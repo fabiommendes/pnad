@@ -9,15 +9,21 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from ..enums import Gender, Race, State
-from .columns import Columns, Income, Total, Values, Variable, column, recode
-from .state import CURRENT
+from ..enums import Gender, Race
+from ..surveys import YearRange
+from .columns import Columns, Income, Total, Values, Variable, column, recode, yes_no
+from .state import CURRENT, decode_states
 
-#: The questions about income from other sources changed in October 2015, so the file of that
-#: year has both sets of variables. Each person has only one of them.
-OLD_QUESTIONS = (2012, 2014)
-BOTH_QUESTIONS = 2015
-NEW_QUESTIONS = (2016, ...)
+
+def _income_question(
+    *, old: tuple[str, ...], new: tuple[str, ...]
+) -> dict[YearRange, tuple[str, ...]]:
+    """Variables of an income from other sources, in each year.
+
+    The questions changed in October 2015, so the file of that year has both sets of variables.
+    Each person has only one of them.
+    """
+    return {(2012, 2014): old, 2015: old + new, (2016, ...): new}
 
 
 class _Common(Columns):
@@ -33,7 +39,7 @@ class _Common(Columns):
     @column
     def state(self) -> Values:
         """State"""
-        return State.categorical(recode(self.raw("UF"), CURRENT, np.nan))
+        return decode_states(self.raw("UF"), CURRENT)
 
 
 class ContinuousPerson(_Common):
@@ -72,12 +78,12 @@ class ContinuousPerson(_Common):
     @column
     def is_active(self) -> Values:
         """Whether the person was working or looking for work in the reference week"""
-        return pd.array(recode(self.raw("VD4001"), {1: 1, 2: 0}, np.nan), dtype="boolean")
+        return yes_no(self.raw("VD4001"))
 
     @column
     def is_occupied(self) -> Values:
         """Whether the person was working in the reference week, if active"""
-        return pd.array(recode(self.raw("VD4002"), {1: 1, 2: 0}, np.nan), dtype="boolean")
+        return yes_no(self.raw("VD4002"))
 
     work_hours_class = Variable(
         {(..., ...): "VD4013"}, "Weekly hours in all jobs", dtype=pd.Int8Dtype()
@@ -107,47 +113,24 @@ class ContinuousPerson(_Common):
     )
     income_work = Total("Total of all the jobs", "income_work_main", "income_work_other")
 
+    # The new question joins the two kinds of pension, so there is no `income_pension`.
     income_retirement = Income(
-        {
-            OLD_QUESTIONS: ("V500111", "V500211", "V500311", "V500411"),
-            BOTH_QUESTIONS: ("V500111", "V500211", "V500311", "V500411", "V5004A2"),
-            NEW_QUESTIONS: "V5004A2",
-        },
+        _income_question(old=("V500111", "V500211", "V500311", "V500411"), new=("V5004A2",)),
         "Retirement and survivor pensions",
     )
-    income_rent = Income(
-        {
-            OLD_QUESTIONS: "V500611",
-            BOTH_QUESTIONS: ("V500611", "V5007A2"),
-            NEW_QUESTIONS: "V5007A2",
-        },
-        "Rents",
-    )
+    income_rent = Income(_income_question(old=("V500611",), new=("V5007A2",)), "Rents")
     income_investments = Income(
-        {
-            OLD_QUESTIONS: ("V501211", "V501311"),
-            BOTH_QUESTIONS: ("V501211", "V501311", "V5008A2"),
-            NEW_QUESTIONS: "V5008A2",
-        },
+        _income_question(old=("V501211", "V501311"), new=("V5008A2",)),
         "Interest, other yields and scholarships",
     )
     income_donation = Income(
-        {
-            OLD_QUESTIONS: ("V500511", "V500711"),
-            BOTH_QUESTIONS: ("V500511", "V500711", "V5006A2"),
-            NEW_QUESTIONS: "V5006A2",
-        },
-        "Alimony and donations",
+        _income_question(old=("V500511", "V500711"), new=("V5006A2",)), "Alimony and donations"
     )
     income_programs = Income(
-        {
-            OLD_QUESTIONS: ("V500811", "V500911", "V501011", "V501111"),
-            BOTH_QUESTIONS: (
-                *("V500811", "V500911", "V501011", "V501111"),
-                *("V5001A2", "V5002A2", "V5003A2", "V5005A2"),
-            ),
-            NEW_QUESTIONS: ("V5001A2", "V5002A2", "V5003A2", "V5005A2"),
-        },
+        _income_question(
+            old=("V500811", "V500911", "V501011", "V501111"),
+            new=("V5001A2", "V5002A2", "V5003A2", "V5005A2"),
+        ),
         "Social programs (BPC, Bolsa Familia and others) and unemployment insurance. "
         "Only in the continuous survey",
     )
@@ -171,5 +154,5 @@ class ContinuousHousehold(_Common):
 
 
 def households(people: pd.DataFrame) -> pd.DataFrame:
-    """Select the record of the person in charge of each household."""
+    """The raw records that describe the households: the ones of the person in charge of each."""
     return people[people["V2005"] == 1].reset_index(drop=True)

@@ -54,6 +54,17 @@ def test_year_can_be_the_only_field(server):
     assert pnad.load(2015, ["year"])["year"].tolist() == [2015, 2015]
 
 
+def test_repeated_field_is_a_repeated_column(server):
+    frame = pnad.load(2015, ["income", "income"], prices="2025-12")
+    assert list(frame) == ["income", "income"]
+    assert frame.iloc[0].tolist() == pytest.approx([pnad.deflator(2015, "2025-12")] * 2)
+
+
+@pytest.mark.parametrize("prices", [None, "2025-12"])
+def test_empty_list_of_fields_keeps_the_rows(server, prices):
+    assert pnad.load(2015, [], prices=prices).shape == (2, 0)
+
+
 def test_load_raw(server):
     assert pnad.load_raw(2015, fields=["V8005"])["V8005"].tolist() == [30, 40]
 
@@ -64,12 +75,13 @@ def test_second_load_uses_the_cache(server):
     pd.testing.assert_frame_equal(pnad.load(2015), first)
 
 
-def test_corrupted_download_is_not_kept(server):
+def test_corrupted_download_is_not_kept(server, tmp_path):
     path = server / "person-2015.parquet"
     good = path.read_bytes()
     path.write_bytes(good[:-10])
     with pytest.raises(pnad.DataNotFound, match="corrupted"):
         pnad.load(2015)
+    assert not list((tmp_path / "cache").rglob("*.p*"))
 
     path.write_bytes(good)
     assert len(pnad.load(2015)) == 2

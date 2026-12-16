@@ -17,17 +17,13 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
-from typing import Literal
 
-from ..years import Survey, file_stem
-
-Kind = Literal["person", "household"]
-KINDS: tuple[Kind, ...] = ("person", "household")
+from ..surveys import Kind, Survey, file_stem
 
 
 @dataclass(frozen=True)
-class Variable:
-    """A variable of the original file. `start` counts from zero."""
+class Field:
+    """Where a raw variable sits in the line. `start` counts from zero."""
 
     name: str
     start: int
@@ -39,7 +35,7 @@ class Variable:
         return self.start + self.size
 
 
-type Layout = dict[str, Variable]
+type Layout = dict[str, Field]
 
 
 def load_layout(year: int, kind: Kind, survey: Survey = "annual") -> Layout:
@@ -47,7 +43,7 @@ def load_layout(year: int, kind: Kind, survey: Survey = "annual") -> Layout:
     path = resources.files("pnad") / "layouts" / f"{file_stem(kind, year, survey)}.csv"
     with path.open(encoding="utf-8") as fd:
         return {
-            row["name"]: Variable(row["name"], int(row["start"]), int(row["size"]), row["label"])
+            row["name"]: Field(row["name"], int(row["start"]), int(row["size"]), row["label"])
             for row in csv.DictReader(fd)
         }
 
@@ -80,7 +76,7 @@ def parse_sas(source: str) -> Layout:
     for line in body.splitlines():
         if match := _SAS_LINE.match(line):
             found.append(
-                Variable(
+                Field(
                     match["name"].upper(),  # V4732 is in lower case from 1996 to 1999
                     int(match["start"]) - 1,
                     int(match["size"]),
@@ -126,7 +122,7 @@ def parse_dictionary(source: str, kind: Kind) -> Layout:
         for line in sections[section].splitlines():
             if match := next(filter(None, (p.match(line) for p in _DICTIONARY_LINES)), None):
                 found.append(
-                    Variable(
+                    Field(
                         f"V{match['number']}",
                         int(match["start"]) - 1,
                         int(match["size"]),
@@ -150,7 +146,7 @@ def _split_sections(text: str) -> dict[str, str]:
     return {name: text[a:b] for name, a, b in zip(starts, bounds, bounds[1:], strict=False)}
 
 
-def _index(variables: Iterable[Variable]) -> Layout:
+def _index(variables: Iterable[Field]) -> Layout:
     layout: Layout = {}
     for variable in variables:
         if (other := layout.get(variable.name)) and other.start != variable.start:

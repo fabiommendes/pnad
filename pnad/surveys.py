@@ -1,4 +1,4 @@
-"""The years in which the survey took place."""
+"""The surveys, the years in which they took place, and the names of their files."""
 
 from __future__ import annotations
 
@@ -8,6 +8,10 @@ from typing import Literal
 
 #: The yearly survey that ended in 2015, and PNAD Contínua, which replaced it.
 type Survey = Literal["annual", "continuous"]
+
+#: What each row of a file describes.
+type Kind = Literal["person", "household"]
+KINDS: tuple[Kind, ...] = ("person", "household")
 
 #: There was no survey in the census years (1980, 1991, 2000 and 2010) nor in 1994.
 ANNUAL_YEARS: tuple[int, ...] = (
@@ -41,7 +45,7 @@ def default_survey(year: int) -> Survey:
     return "annual" if year <= ANNUAL_YEARS[-1] else "continuous"
 
 
-def file_stem(kind: str, year: int, survey: Survey) -> str:
+def file_stem(kind: Kind, year: int, survey: Survey) -> str:
     """Name of the files of a survey, without prefix and extension."""
     return f"{kind}-{year}" if survey == "annual" else f"{survey}-{kind}-{year}"
 

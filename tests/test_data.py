@@ -16,7 +16,7 @@ import pytest
 import pnad
 from pnad import State
 from pnad.build.layout import load_layout
-from pnad.years import ANNUAL_YEARS, CONTINUOUS_YEARS
+from pnad.surveys import ANNUAL_YEARS, CONTINUOUS_YEARS
 
 pytestmark = pytest.mark.skipif("PNAD_DATA" not in os.environ, reason="PNAD_DATA is not set")
 

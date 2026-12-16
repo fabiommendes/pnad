@@ -13,15 +13,20 @@ import urllib.request
 from collections.abc import Iterable
 from importlib import resources
 from pathlib import Path
-from typing import Literal
 
 import pandas as pd
 import pyarrow.parquet as pq
 
 from .prices import deflator
-from .years import ANNUAL_YEARS, CONTINUOUS_YEARS, YEARS, Survey, default_survey, file_stem
-
-type Kind = Literal["person", "household"]
+from .surveys import (
+    ANNUAL_YEARS,
+    CONTINUOUS_YEARS,
+    YEARS,
+    Kind,
+    Survey,
+    default_survey,
+    file_stem,
+)
 
 URL = "https://github.com/fabiommendes/pnad/releases/download/data-{version}/{name}.parquet"
 
@@ -86,7 +91,7 @@ def load_raw(
     PNAD Contínua does not have household files, and its replicate weights are left out.
     Use `fields(kind, raw=year)` to see the names of the variables.
     """
-    stem = file_stem(kind, year, survey or default_survey(year))
+    stem = _stem(kind, year, survey)
     return _read(f"raw-{stem}", None if fields is None else list(fields))
 
 
@@ -98,7 +103,7 @@ def fields(
     If `raw` is a year, describe the original variables of that year instead.
     """
     if raw is not None:
-        stem = file_stem(kind, raw, survey or default_survey(raw))
+        stem = _stem(kind, raw, survey)
         _entry(f"raw-{stem}")
         path = resources.files(__package__) / "layouts" / f"{stem}.csv"
         with path.open(encoding="utf-8") as fd:
@@ -108,7 +113,7 @@ def fields(
     manifest = _manifest()
     columns_of = {}
     for year in YEARS:
-        stem = file_stem(kind, year, survey or default_survey(year))
+        stem = _stem(kind, year, survey)
         columns_of[year] = set(manifest["files"].get(stem, {}).get("columns", ()))
     return pd.DataFrame(
         [
@@ -128,18 +133,16 @@ def _load(
 ) -> pd.DataFrame:
     if isinstance(names, str):
         raise TypeError(f"fields must be a list of names, not the string {names!r}")
-    survey = survey or default_survey(year)
-    stem = file_stem(kind, year, survey)
+    stem = _stem(kind, year, survey)
     wanted = None if names is None else list(names)
-    stored = wanted and [name for name in wanted if name != "year"]
-    if prices is None:
-        frame = _read(stem, stored)
-    elif survey == "annual":
-        frame = _convert_incomes(_read(stem, stored), deflator(year, prices))
+    if wanted is None:
+        stored = None  # all the columns
     else:
-        factors = {q: deflator(year, prices, quarter=q) for q in range(1, 5)}
-        quarter = _read(stem, ["quarter"])["quarter"]
-        frame = _convert_incomes(_read(stem, stored), quarter.map(factors).astype(float))
+        stored = [name for name in dict.fromkeys(wanted) if name != "year"]
+
+    frame = _read(stem, stored)
+    if prices is not None:
+        _convert_incomes(frame, _price_factor(stem, year, prices, survey or default_survey(year)))
     if wanted is None:
         return frame
     if "year" in wanted:
@@ -147,10 +150,23 @@ def _load(
     return frame[wanted]
 
 
-def _convert_incomes(frame: pd.DataFrame, factor: float | pd.Series) -> pd.DataFrame:
-    for name in frame.columns[frame.columns.str.startswith("income")]:
-        frame[name] *= factor
-    return frame
+def _stem(kind: Kind, year: int, survey: Survey | None) -> str:
+    return file_stem(kind, year, survey or default_survey(year))
+
+
+def _price_factor(stem: str, year: int, prices: str, survey: Survey) -> float | pd.Series:
+    """Deflator of the file, or of each row if the interviews took the whole year."""
+    if survey == "annual":
+        return deflator(year, prices)
+    factors = {quarter: deflator(year, prices, quarter) for quarter in range(1, 5)}
+    return _read(stem, ["quarter"])["quarter"].map(factors).astype(float)
+
+
+def _convert_incomes(frame: pd.DataFrame, factor: float | pd.Series) -> None:
+    """Multiply the incomes in place. Their names, and only theirs, begin with "income"."""
+    for name in frame.columns:
+        if name.startswith("income"):
+            frame[name] *= factor
 
 
 def _read(name: str, columns: list[str] | None) -> pd.DataFrame:
@@ -211,18 +227,15 @@ def _download(url: str, path: Path, sha256: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False) as fd:
         partial = Path(fd.name)
-        try:
-            with urllib.request.urlopen(url, timeout=60) as response:
-                shutil.copyfileobj(response, fd)
-        except urllib.error.URLError as error:
-            partial.unlink()
-            raise DataNotFound(f"cannot download {url}: {error}") from error
-        except BaseException:
-            partial.unlink()
-            raise
-    with partial.open("rb") as fd:
-        digest = hashlib.file_digest(fd, "sha256").hexdigest()
-    if digest != sha256:
-        partial.unlink()
-        raise DataNotFound(f"the file downloaded from {url} is corrupted")
-    partial.replace(path)
+    try:
+        with urllib.request.urlopen(url, timeout=60) as response, partial.open("wb") as fd:
+            shutil.copyfileobj(response, fd)
+        with partial.open("rb") as fd:
+            digest = hashlib.file_digest(fd, "sha256").hexdigest()
+        if digest != sha256:
+            raise DataNotFound(f"the file downloaded from {url} is corrupted")
+        partial.replace(path)
+    except urllib.error.URLError as error:
+        raise DataNotFound(f"cannot download {url}: {error}") from error
+    finally:
+        partial.unlink(missing_ok=True)

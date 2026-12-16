@@ -12,19 +12,14 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from ..years import ANNUAL_YEARS, CONTINUOUS_YEARS, YEARS, Survey, file_stem
+from ..surveys import ANNUAL_YEARS, CONTINUOUS_YEARS, KINDS, YEARS, Kind, Survey, file_stem
 from .columns import Columns
 from .continuous import ContinuousHousehold, ContinuousPerson, households
-from .household import Household
+from .household import Household, interviewed
 from .importer import ImportReport, read_records
-from .layout import KINDS, Kind, load_layout, save_layout
+from .layout import load_layout, save_layout
 from .person import Person
-from .sources import (
-    open_continuous_records,
-    open_records,
-    read_continuous_layout,
-    read_layout,
-)
+from .sources import open_records, read_layout
 
 PACKAGE = Path(__file__).parents[1]
 COLUMNS: dict[Survey, dict[Kind, type[Columns]]] = {
@@ -55,10 +50,7 @@ def built_files() -> list[Task]:
 def build_layouts(source: Path) -> None:
     (PACKAGE / "layouts").mkdir(exist_ok=True)
     for survey, year, kind in original_files():
-        if survey == "annual":
-            layout = read_layout(source, year, kind)
-        else:
-            layout = read_continuous_layout(source, year)
+        layout = read_layout(source, year, kind, survey)
         save_layout(layout, PACKAGE / "layouts" / f"{file_stem(kind, year, survey)}.csv")
 
 
@@ -73,7 +65,10 @@ def build_files(
 
 
 def build_file(source: Path, output: Path, task: Task, reuse_raw: bool) -> str:
-    """Write the raw and the processed files of a survey, and return a summary."""
+    """Write the raw file of a survey and the processed ones that come from it.
+
+    Return a summary.
+    """
     survey, year, kind = task
     stem = file_stem(kind, year, survey)
     layout = load_layout(year, kind, survey)
@@ -82,29 +77,24 @@ def build_file(source: Path, output: Path, task: Task, reuse_raw: bool) -> str:
     if reuse_raw:
         raw = pd.read_parquet(raw_path)
     else:
-        with (
-            open_records(source, year, kind)
-            if survey == "annual"
-            else open_continuous_records(source, year)
-        ) as fd:
+        with open_records(source, year, kind, survey) as fd:
             raw, report = read_records(fd, year, kind, layout)
         write_parquet(raw, raw_path)
 
-    if kind == "household":
-        raw = raw[_interviewed(raw, year)].reset_index(drop=True)
-    frame = COLUMNS[survey][kind](year, raw, layout).to_frame()
-    write_parquet(frame, output / f"{stem}.parquet")
+    for built_kind, records in _records_by_kind(raw, task).items():
+        frame = COLUMNS[survey][built_kind](year, records, layout).to_frame()
+        write_parquet(frame, output / f"{file_stem(built_kind, year, survey)}.parquet")
+    return f"{stem}: {len(raw)} records, {_summary(report)}"
+
+
+def _records_by_kind(raw: pd.DataFrame, task: Task) -> dict[Kind, pd.DataFrame]:
+    """The raw records that give each of the processed files that come from an original one."""
+    survey, year, kind = task
     if survey == "continuous":
-        household = ContinuousHousehold(year, households(raw), layout).to_frame()
-        path = output / f"{file_stem('household', year, survey)}.parquet"
-        write_parquet(household, path)
-    return f"{stem}: {len(frame)} records, {_summary(report)}"
-
-
-def _interviewed(raw: pd.DataFrame, year: int) -> pd.Series:
-    """Households that answered. The files also list vacant houses and refusals."""
-    residents = Household.residents.name_in(year)
-    return raw[residents].fillna(0) > 0
+        return {"person": raw, "household": households(raw)}
+    if kind == "household":
+        return {"household": interviewed(raw, year)}
+    return {"person": raw}
 
 
 def _summary(report: ImportReport | None) -> str:

@@ -13,7 +13,8 @@ from itertools import islice
 import numpy as np
 import pandas as pd
 
-from .layout import Kind, Layout, Variable
+from ..surveys import Kind
+from .layout import Field, Layout
 
 CHUNK_SIZE = 50_000
 MAX_DIGITS = 15  # float64 holds these integers exactly; wider fields are text
@@ -46,10 +47,13 @@ def record_type(year: int, kind: Kind) -> tuple[str, bytes] | None:
     """
     if year >= 1992 or year == 1977:
         return None
-    if year < 1981:
+    if kind == "household":
+        code = b"1"
+    else:
         # In 1978 there is also a type 3: people who died in the past year.
-        return {1976: "V91"}.get(year, "V2"), b"2" if kind == "person" else b"1"
-    return "V100", b"3" if kind == "person" else b"1"
+        code = b"2" if year < 1981 else b"3"
+    name = "V91" if year == 1976 else "V2" if year < 1981 else "V100"
+    return name, code
 
 
 def read_records(
@@ -88,7 +92,7 @@ def _select_lines(
             yield line
 
 
-def _parse_column(chars: np.ndarray, variable: Variable, report: ImportReport) -> np.ndarray:
+def _parse_column(chars: np.ndarray, variable: Field, report: ImportReport) -> np.ndarray:
     """Parse a column as float64 with NaN, or as objects if it holds text."""
     cells = chars[:, variable.start : variable.stop]
     if variable.size > MAX_DIGITS:

@@ -6,9 +6,50 @@ import numpy as np
 import pandas as pd
 
 from ..enums import Gender, Race
-from ..years import select_by_year
-from .columns import Columns, Income, Total, Values, Variable, column, recode
+from .columns import Columns, Income, Total, Values, Variable, column, yes_no
 from .state import state_codes
+
+_RACE_ODD = {1: Race.WHITE, 3: Race.BLACK, 5: Race.BROWN, 7: Race.ASIAN}
+_RACE_EVEN = {2: Race.WHITE, 4: Race.BLACK, 6: Race.BROWN, 8: Race.ASIAN}
+
+#: Variable with the race in each year, and its codes.
+RACE = {
+    1976: ("V303", {1: Race.WHITE, 2: Race.BLACK, 3: Race.ASIAN, 4: Race.BROWN}),
+    1982: ("V6302", _RACE_ODD),
+    1984: ("V2301", _RACE_ODD),
+    1985: ("V2301", _RACE_EVEN),
+    1986: ("V2201", _RACE_EVEN),
+    (1987, 1990): ("V304", _RACE_EVEN),
+    (1992, ...): (
+        "V0404",
+        {0: Race.INDIGENOUS, 2: Race.WHITE, 4: Race.BLACK, 6: Race.ASIAN, 8: Race.BROWN},
+    ),
+}
+
+#: Variable with the gender in each year, and its codes.
+GENDER = {
+    1976: ("V2103", {1: Gender.MALE, 2: Gender.FEMALE}),
+    1977: ("V16", {1: Gender.MALE, 2: Gender.FEMALE}),
+    (1978, 1979): ("V2203", {1: Gender.MALE, 2: Gender.FEMALE}),
+    (1981, 1990): ("V303", {1: Gender.MALE, 3: Gender.FEMALE}),
+    (1992, ...): ("V0302", {2: Gender.MALE, 4: Gender.FEMALE}),
+}
+
+# In most years the code is the number of years plus one.
+_EDUCATION_RANGES = {code: code - 1 for code in range(1, 10)} | {10: 10, 11: 12}
+_EDUCATION_EXACT = {code: code - 1 for code in range(1, 17)}
+
+#: Variable with the schooling in each year, and the number of years that each code means.
+EDUCATION_YEARS = {
+    # Code 12 joins people without schooling and the few who did not answer.
+    1976: ("V2511", {code: code for code in range(1, 9)} | {9: 10, 10: 12, 12: 0}),
+    1977: ("V136", {code: code for code in range(9)} | {9: 10, 10: 12}),
+    1978: ("V2511", _EDUCATION_RANGES),
+    1979: ("V2507", _EDUCATION_RANGES),
+    (1981, 1990): ("V318", _EDUCATION_RANGES),
+    (1992, 2006): ("V4703", _EDUCATION_EXACT),
+    (2007, ...): ("V4803", _EDUCATION_EXACT),
+}
 
 
 class Sample(Columns):
@@ -20,6 +61,8 @@ class Sample(Columns):
             1977: "V187",
             1978: "V2997",
             1979: "V2999",
+            # IBGE labels the one of 1985 as revised after the census of 1991, but the total is
+            # in line with the first weights of 1984 and 1986, and not with the revised ones.
             (1981, 1989): "V9991",
             1990: "V3091",
             (1992, ...): "V4729",
@@ -60,15 +103,9 @@ class Demography(Columns):
     @column
     def gender(self) -> Values:
         """MALE or FEMALE. UNKNOWN in a few damaged records"""
-        name, male, female = {
-            1976: ("V2103", 1, 2),
-            1977: ("V16", 1, 2),
-            1978: ("V2203", 1, 2),
-            1979: ("V2203", 1, 2),
-        }.get(self.year, ("V303", 1, 3) if self.year < 1992 else ("V0302", 2, 4))
-        return Gender.categorical(
-            recode(self.raw(name), {male: Gender.MALE, female: Gender.FEMALE}, Gender.UNKNOWN)
-        )
+        codes = self.recode(GENDER, Gender.UNKNOWN)
+        assert codes is not None
+        return Gender.categorical(codes)
 
     age = Variable(
         {
@@ -85,59 +122,21 @@ class Demography(Columns):
 
     @column
     def race(self) -> Values | None:
-        """Skin colour or race, as declared. In 1976 and from 1984 to 1986 only part of
-        the sample was asked, and the others are UNKNOWN. INDIGENOUS exists since 1992
+        """Skin colour or race, as declared. In 1976, 1984 and 1985 only part of the
+        sample was asked, and the others are UNKNOWN. INDIGENOUS exists since 1992
         """
-        name = select_by_year(
-            self.year,
-            {
-                1976: "V303",
-                1982: "V6302",
-                1984: "V2301",
-                1985: "V2301",
-                1986: "V2201",
-                (1987, 1990): "V304",
-                (1992, ...): "V0404",
-            },
-        )
-        if name is None:
-            return None
-        if self.year == 1976:
-            codes = {1: Race.WHITE, 2: Race.BLACK, 3: Race.ASIAN, 4: Race.BROWN}
-        elif self.year <= 1984:
-            codes = {1: Race.WHITE, 3: Race.BLACK, 5: Race.BROWN, 7: Race.ASIAN}
-        elif self.year <= 1990:
-            codes = {2: Race.WHITE, 4: Race.BLACK, 6: Race.BROWN, 8: Race.ASIAN}
-        else:
-            codes = {
-                0: Race.INDIGENOUS,
-                2: Race.WHITE,
-                4: Race.BLACK,
-                6: Race.ASIAN,
-                8: Race.BROWN,
-            }
-        return Race.categorical(recode(self.raw(name), codes, Race.UNKNOWN))
+        codes = self.recode(RACE, Race.UNKNOWN)
+        return None if codes is None else Race.categorical(codes)
 
     @column
     def education_years(self) -> Values:
         """Completed years of schooling. Until 1990 the survey only has the ranges 9 to
         11, which becomes 10, and 12 or more, which becomes 12. From 1992 on, 15 means
-        15 or more
+        15 or more. From 1992 to 1995 it is missing for children under 10
         """
-        if self.year == 1976:
-            # Code 12 joins people without schooling and the few who did not answer.
-            codes = {i: i for i in range(1, 9)} | {9: 10, 10: 12, 12: 0}
-            name = "V2511"
-        elif self.year == 1977:
-            codes = {i: i for i in range(9)} | {9: 10, 10: 12}
-            name = "V136"
-        elif self.year <= 1990:
-            codes = {i + 1: i for i in range(9)} | {10: 10, 11: 12}
-            name = {1978: "V2511", 1979: "V2507"}.get(self.year, "V318")
-        else:
-            codes = {i + 1: i for i in range(16)}
-            name = "V4703" if self.year <= 2006 else "V4803"
-        return recode(self.raw(name), codes, np.nan).astype(np.float32)
+        years = self.recode(EDUCATION_YEARS, np.nan)
+        assert years is not None
+        return years.astype(np.float32)
 
     @column
     def number_of_children(self) -> Values | None:
@@ -186,12 +185,17 @@ class Work(Columns):
     @column
     def is_active(self) -> Values | None:
         """Whether the person was working or looking for work in the reference week"""
-        return self._yes_no({(1992, 1999): "V4704", (2002, ...): "V4704"})
+        if self.year < 1992 or self.year == 2001:
+            return None
+        return yes_no(self.raw("V4704"))
 
     @column
     def is_occupied(self) -> Values | None:
         """Whether the person was working in the reference week, if active"""
-        return self._yes_no({(1992, 1999): "V4705", (2002, 2006): "V4705", (2007, ...): "V4805"})
+        if self.year < 1992 or self.year == 2001:
+            return None
+        # IBGE changed the label of V4805 in 2013, but it still is about the reference week.
+        return yes_no(self.raw("V4705" if self.year <= 2006 else "V4805"))
 
     work_hours_class = Variable(
         {(1992, 1999): "V4707", (2002, ...): "V4707"},
@@ -200,12 +204,6 @@ class Work(Columns):
         missing=(6, 9),
         dtype=pd.Int8Dtype(),
     )
-
-    def _yes_no(self, names) -> Values | None:
-        name = select_by_year(self.year, names)
-        if name is None:
-            return None
-        return pd.array(recode(self.raw(name), {1: 1, 2: 0}, np.nan), dtype="boolean")
 
 
 class IncomeFromWork(Columns):
@@ -323,8 +321,8 @@ class IncomeFromOtherSources(Columns):
     )
     income_investments = Income(
         {1977: "V95", 1979: "V2361", (1992, ...): "V1273"},
-        "Interest and other yields. In the annual survey, from 1992 on, it includes social "
-        "programs such as Bolsa Familia",
+        "Interest and other yields. In the annual survey, from 2001 on, it includes social "
+        "programs such as Bolsa Escola and Bolsa Familia",
     )
     income_property_sales = Income(
         {1977: "V94", 1978: "V2483"}, "Sale of real estate, which IBGE counted as income"

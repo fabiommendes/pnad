@@ -19,7 +19,7 @@ import functools
 import math
 from importlib import resources
 
-from .years import ANNUAL_YEARS, YearRange, select_by_year
+from .surveys import ANNUAL_YEARS, YearRange, select_by_year
 
 type Month = tuple[int, int]
 

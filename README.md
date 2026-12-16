@@ -49,8 +49,8 @@ differ by a few percent. For a series that begins in 2012 or later, use
 pandemic disrupted the first visits of 2020 and 2021, so these years have the fifth.
 
 In PNAD Contínua, `income_retirement` includes survivor pensions, `income_programs` has the
-social programs, which the annual survey counted as `income_investments`, and people under 14
-have no data about work. The sample covers the whole country.
+social programs, which the annual survey has counted as `income_investments` since 2001, and
+people under 14 have no data about work. The sample covers the whole country.
 
 **Missing income.** `income` is missing both for people without income and for people who did
 not declare some part of it.
@@ -70,7 +70,9 @@ before 1992.
 **Race.** The question does not exist in 1977, 1978, 1979, 1981 and 1983. In 1976, 1984 and 1985
 only part of the sample has it, and the others are `UNKNOWN`.
 
-**Education.** Until 1990, 9 to 11 years of schooling become 10, and 12 or more become 12.
+**Education.** Until 1990, 9 to 11 years of schooling become 10, and 12 or more become 12. Young
+children have 0 years from 1996 to 2015, but are missing in the other years: under 10 from 1992
+to 1995, and under 5 in PNAD Contínua. Filter by age before you compare means.
 
 
 ## Building the data

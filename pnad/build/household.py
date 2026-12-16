@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 
 from .columns import Columns, Income, Values, Variable, column
 from .state import state_codes
@@ -43,3 +44,9 @@ class Household(Columns):
         "Total monthly income of the residents, in the currency of the year, as computed by IBGE",
         undeclared={(1978, 1979): 999_999},
     )
+
+
+def interviewed(raw: pd.DataFrame, year: int) -> pd.DataFrame:
+    """The raw records of households that answered. The files also list vacant houses and refusals."""
+    residents = Household.residents.name_in(year)
+    return raw[raw[residents].fillna(0) > 0].reset_index(drop=True)

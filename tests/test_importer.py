@@ -9,7 +9,7 @@ from hypothesis import strategies as st
 
 from pnad.build import importer
 from pnad.build.importer import read_records
-from pnad.build.layout import Layout, Variable
+from pnad.build.layout import Field, Layout
 
 PADDING = " " * 30  # lines shorter than 20 characters are end-of-file marks
 
@@ -17,7 +17,7 @@ PADDING = " " * 30  # lines shorter than 20 characters are end-of-file marks
 def layout_of(**sizes: int) -> Layout:
     layout, start = {}, 0
     for name, size in sizes.items():
-        layout[name] = Variable(name, start, size)
+        layout[name] = Field(name, start, size)
         start += size
     return layout
 

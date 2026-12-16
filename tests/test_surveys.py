@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from pnad.years import ANNUAL_YEARS, YEARS, default_survey, select_by_year, years
+from pnad.surveys import ANNUAL_YEARS, YEARS, default_survey, select_by_year, years
 
 
 def test_years_without_survey():

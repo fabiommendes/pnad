@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
+import numpy as np
 import pandas as pd
 
 from ..enums import State
-from ..years import select_by_year
+from ..surveys import select_by_year
 from .columns import Columns
 
 S = State
@@ -82,6 +85,7 @@ REGIONS = _SHARED | {
 
 
 def state_codes(table: Columns) -> pd.Categorical:
+    """State column of the annual survey."""
     name = select_by_year(
         table.year,
         {
@@ -95,7 +99,12 @@ def state_codes(table: Columns) -> pd.Categorical:
     )
     assert name is not None
     codes = OLD if table.year < 1981 else REGIONS if table.year < 1992 else CURRENT
-    states = pd.Series(table.raw(name)).map(codes)
+    return decode_states(table.raw(name), codes)
+
+
+def decode_states(values: np.ndarray, codes: Mapping[int, State]) -> pd.Categorical:
+    """Convert the codes of IBGE. Every record has a state, so an unknown code is an error."""
+    states = pd.Series(values).map(codes)
     if states.isna().any():
-        raise ValueError(f"unknown state codes in {table.year}")
+        raise ValueError(f"unknown state codes: {np.unique(values[states.isna()])}")
     return State.categorical(states.to_numpy())
