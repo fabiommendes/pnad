@@ -336,6 +336,81 @@ def test_household_role_of_the_continuous_survey(code, role):
 
 
 #
+# Work
+#
+@pytest.mark.parametrize(
+    ("year", "raw", "position"),
+    [
+        (1976, {"V2307": 1, "V2316": 1}, "EMPLOYEE_FORMAL"),
+        (1976, {"V2307": 4}, "EMPLOYEE_INFORMAL"),  # partners have no answer about the card
+        (1976, {"V2307": 5}, "OWN_ACCOUNT"),
+        (1976, {"V2307": 1, "V2316": 9}, "UNKNOWN"),
+        (1976, {"V2307": 0}, "UNKNOWN"),
+        (1977, {"V69": 3}, "OWN_ACCOUNT"),
+        (1977, {"V69": 8, "V103": 3}, "UNPAID"),
+        (1978, {"V2413": 3}, "EMPLOYER"),
+        (1979, {"V2306": 1, "V2317": 2, "V2305": 631}, "STATUTORY"),
+        (1979, {"V2306": 1, "V2317": 1, "V2305": 631}, "EMPLOYEE_FORMAL"),
+        (1979, {"V2306": 1, "V2317": 2, "V2304": 802}, "DOMESTIC_INFORMAL"),
+        # The code of the public health services was the one of all of them until 1979.
+        (1979, {"V2306": 1, "V2317": 2, "V2305": 621}, "EMPLOYEE_INFORMAL"),
+        (1981, {"V505": 1, "V506": 4, "V504": 621}, "STATUTORY"),
+        (1990, {"V505": 1, "V506": 2, "V503": 805}, "DOMESTIC_FORMAL"),
+        (1990, {"V505": 4, "V506": 4}, "EMPLOYEE_INFORMAL"),
+        (1990, {"V505": 0}, "UNPAID"),
+        (1992, {"V4706": 2}, "STATUTORY"),
+        (2015, {"V4706": 11}, "OWN_USE"),
+        (2015, {"V4706": 14}, "UNKNOWN"),
+        (2001, {"V8005": 30, "V9029": 1, "V9035": 1}, "STATUTORY"),
+        (2001, {"V8005": 30, "V9029": 2, "V9042": 4}, "DOMESTIC_INFORMAL"),
+        (2001, {"V8005": 30, "V9008": 3, "V9042": 2}, "EMPLOYEE_FORMAL"),
+        (2001, {"V8005": 9, "V9008": 11}, None),
+        (2001, {"V8005": 30}, None),
+        (1976, {}, None),
+        (2015, {}, None),
+    ],
+)
+def test_employment_position(year, raw, position):
+    assert value(person(year, **raw), "employment_position") == position
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ({"V4706": 1, "V9906": 2231}, "I"),
+        ({"V4706": 9, "V9906": 9999}, "UNKNOWN"),
+        ({"V4706": 14, "V9906": 2231}, "UNKNOWN"),
+        ({"V4706": 11, "V9906": 6210}, None),
+        ({"V4706": 4, "V9906": 6210}, "VIIB"),
+        ({"V4706": 13, "V9906": 6210}, "IVC"),
+        ({"V4706": 4, "V9906": 5211}, "IIIB"),
+        ({"V4706": 9, "V9906": 5211}, "IVB"),
+        ({"V4706": 10, "V9906": 5211, "V9048": 8}, "IVA"),
+        ({"V4706": 10, "V9906": 5211, "V9048": 0}, "I"),
+        ({}, None),
+    ],
+)
+def test_social_class_depends_on_the_occupation_and_on_the_position(raw, expected):
+    assert value(person(2012, **raw), "social_class") == expected
+
+
+@pytest.mark.parametrize(
+    ("raw", "position", "expected"),
+    [
+        ({"VD4009": 5, "V4010": 2341}, "EMPLOYEE_FORMAL", "II"),
+        ({"VD4009": 8, "V4010": 5221, "V4016": 2}, "EMPLOYER", "IVA"),
+        ({"VD4009": 8, "V4010": 5221, "V4016": 3}, "EMPLOYER", "I"),
+        ({"VD4009": 7, "V4010": 110}, "STATUTORY", "I"),
+        ({}, None, None),
+    ],
+)
+def test_position_and_class_of_the_continuous_survey(raw, position, expected):
+    worker = resident(2023, **raw)
+    assert value(worker, "employment_position") == position
+    assert value(worker, "social_class") == expected
+
+
+#
 # Income
 #
 def test_income_adds_work_and_the_other_sources():

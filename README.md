@@ -159,7 +159,68 @@ each code, except where `category_source` is `ibge`. The series is still not per
 - All the domestic workers until 2015 are elementary workers, including nannies and cooks.
 - The military police and the firefighters are with the armed forces, as in the groups of IBGE.
 
-The codes of 1976 and 1977 are in the variables `V2304` and `V67` of `load_raw`.
+### ISCO codes and scales
+
+`pnad.occupations` also has the code of each occupation in ISCO-08 (`isco` and `isco_name`), and
+two scales that depend on it: `isei` (ISEI-08, socio-economic status) and `siops` (SIOPS-08,
+prestige). Use them to compare people of different periods:
+
+```python
+codes = pnad.occupations(1990)
+df = pnad.load(1990, ["occupation_week", "income_work_main", "weight"])
+df["isei"] = df.occupation_week.map(codes.isei)
+```
+
+The codes of PNAD Contínua are the ones of ISCO-08, except for 6 that are not there. We
+chose the ISCO-08 code of all the other years by the name of each occupation, and `isco_source`
+tells them apart. Codes that end in zero are groups of occupations, used where the old code is too
+broad. The military police and the firefighters have the codes 5412 and 5411 of ISCO, even though
+`category` puts them with the armed forces.
+
+The scales come from [Ganzeboom and Treiman][ismf]. Cite them if you use `isei`, `siops` or
+`social_class`.
+
+
+## Position in employment and social class
+
+`employment_position` is the position in the main job of the reference week, in every year:
+
+- Employees: `EMPLOYEE_FORMAL` and `EMPLOYEE_INFORMAL` (with and without a signed work card),
+  `STATUTORY` (military and civil servants with a statute), `DOMESTIC_FORMAL` and
+  `DOMESTIC_INFORMAL`. `pnad.EmploymentPosition.EMPLOYEE` groups them.
+- Others: `EMPLOYER`, `OWN_ACCOUNT`, `UNPAID` and `OWN_USE` (production of food or construction for
+  the own household).
+
+It is missing for people who were not working. `UNKNOWN` is for workers who did not declare it.
+
+- **The statutory servants are an estimate until 1990**, when the survey did not ask about them.
+  They are the employees without a work card in activities that are mostly public. IBGE asked it
+  only in 1990, and there the rule finds 90% of them, and is right about 86% of the ones it finds.
+  Until 1979 it misses the public health services, which had no code of their own.
+- `OWN_USE` only exists from 1992 to 2015. Leave it out to compare with the other years, where
+  these people do not count as workers.
+- IBGE did not compute the position in 2001. We did it from the original questions, with a rule
+  that gives the same result as IBGE for every person in 1992, 2002 and 2015.
+
+`social_class` is the class of Erikson, Goldthorpe and Portocarero (EGP), from the occupation and
+the position. `pnad.SocialClass` has the meaning of the eleven classes, and groups for the versions
+with seven, five and three classes:
+
+```python
+df = pnad.load(2012, ["social_class", "weight"]).dropna()
+manual = [c.name for c in pnad.SocialClass.categories() if c & pnad.SocialClass.MANUAL]
+df.weight[df.social_class.isin(manual)].sum() / df.weight.sum()
+```
+
+- The survey does not ask who supervises other workers. Class `V` only has the occupations that
+  are supervisors by name, so it is too small, and changes with the codes of 1981 and 2002.
+- Employers with more than ten employees are in class `I`, but the number of employees is only
+  known from 1992 on. Before, all of them are in class `IVA`, or in the class of their occupation.
+- Unpaid workers have the class of the own-account workers, since they work in the business of the
+  family. People in `OWN_USE` have no class.
+- The rules are the ones of Ganzeboom and Treiman, with the changes described in
+  `pnad/classification.py`. The main ones put street vendors with the vendors in stalls, and
+  factory supervisors in class `V` instead of with the managers.
 
 
 ## Building the data
@@ -186,5 +247,6 @@ data are skipped if `PNAD_DATA` is not set.
 [data]: https://github.com/fabiommendes/pnad-data/releases
 [ibge]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_anual/microdados/
 [continuous]: https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/
+[ismf]: http://www.harryganzeboom.nl/ismf/index.htm
 [isco]: https://isco.ilo.org/en/isco-08
 [deflators]: https://www.ipea.gov.br/portal/images/stories/PDFs/TDs/td_0897.pdf

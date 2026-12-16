@@ -26,11 +26,12 @@ class Category(enum.IntFlag):
 
     @classmethod
     def categorical(cls, codes: np.ndarray) -> pd.Categorical:
-        """Convert an array with the values of the members to their names."""
+        """Convert an array with the values of the members to their names. NaN is missing."""
         positions = {int(member): i for i, member in enumerate(cls.categories())}
         unique, inverse = np.unique(codes, return_inverse=True)
+        found = [-1 if np.isnan(code) else positions[int(code)] for code in unique]
         return pd.Categorical.from_codes(
-            np.array([positions[int(code)] for code in unique], dtype=np.int8)[inverse],
+            np.array(found, dtype=np.int8)[inverse],
             dtype=cls.dtype(),
         )
 
@@ -93,6 +94,71 @@ class HouseholdRole(Category):
     RELATIVE = HEAD | SPOUSE | CHILD | OTHER_RELATIVE
     #: The people whose income IBGE adds to the income of the household.
     COUNTED = RELATIVE | NON_RELATIVE
+
+
+class EmploymentPosition(Category):
+    """Relation of a worker to the job. "Formal" employees have a signed work card."""
+
+    UNKNOWN = 0b0
+    EMPLOYEE_FORMAL = 0b1
+    EMPLOYEE_INFORMAL = 0b10
+    #: Military and civil servants with a statute of their own, who have no work card.
+    STATUTORY = 0b100
+    DOMESTIC_FORMAL = 0b1000
+    DOMESTIC_INFORMAL = 0b10000
+    EMPLOYER = 0b100000
+    OWN_ACCOUNT = 0b1000000
+    UNPAID = 0b10000000
+    #: Production of food, or construction, for the own household.
+    OWN_USE = 0b100000000
+
+    DOMESTIC = DOMESTIC_FORMAL | DOMESTIC_INFORMAL
+    EMPLOYEE = EMPLOYEE_FORMAL | EMPLOYEE_INFORMAL | STATUTORY | DOMESTIC
+    SELF_EMPLOYED = EMPLOYER | OWN_ACCOUNT
+    KNOWN = EMPLOYEE | SELF_EMPLOYED | UNPAID | OWN_USE
+
+
+class SocialClass(Category):
+    """Classes of Erikson, Goldthorpe and Portocarero (EGP), and the usual ways to group them.
+
+    - Seven classes: `SERVICE`, `ROUTINE`, `PETTY_BOURGEOISIE`, `IVC`, `SKILLED`, `VIIA`, `VIIB`.
+    - Five classes: `WHITE_COLLAR`, `PETTY_BOURGEOISIE`, `FARM`, `SKILLED`, `VIIA`.
+    - Three classes: `NON_MANUAL`, `FARM`, `MANUAL`.
+    """
+
+    UNKNOWN = 0b0
+    #: Higher managers and professionals, and large employers.
+    I = 0b1
+    #: Lower managers and professionals, and technicians.
+    II = 0b10
+    #: Routine non-manual workers in administration.
+    IIIA = 0b100
+    #: Routine non-manual workers in sales and services.
+    IIIB = 0b1000
+    #: Small employers.
+    IVA = 0b10000
+    #: Self-employed workers without employees.
+    IVB = 0b100000
+    #: Farmers.
+    IVC = 0b1000000
+    #: Supervisors of manual workers, and lower technicians.
+    V = 0b10000000
+    #: Skilled manual workers.
+    VI = 0b100000000
+    #: Semi-skilled and unskilled manual workers.
+    VIIA = 0b1000000000
+    #: Agricultural workers.
+    VIIB = 0b10000000000
+
+    SERVICE = I | II
+    ROUTINE = IIIA | IIIB
+    WHITE_COLLAR = SERVICE | ROUTINE
+    PETTY_BOURGEOISIE = IVA | IVB
+    SKILLED = V | VI
+    NON_MANUAL = WHITE_COLLAR | PETTY_BOURGEOISIE
+    MANUAL = SKILLED | VIIA
+    FARM = IVC | VIIB
+    KNOWN = NON_MANUAL | MANUAL | FARM
 
 
 class State(Category):
@@ -206,6 +272,32 @@ CATEGORIES: dict[type[Category], tuple[Category, ...]] = {
         HouseholdRole.DOMESTIC_WORKER,
         HouseholdRole.WORKER_RELATIVE,
         HouseholdRole.NON_RESIDENT,
+    ),
+    EmploymentPosition: (
+        EmploymentPosition.UNKNOWN,
+        EmploymentPosition.EMPLOYEE_FORMAL,
+        EmploymentPosition.EMPLOYEE_INFORMAL,
+        EmploymentPosition.STATUTORY,
+        EmploymentPosition.DOMESTIC_FORMAL,
+        EmploymentPosition.DOMESTIC_INFORMAL,
+        EmploymentPosition.EMPLOYER,
+        EmploymentPosition.OWN_ACCOUNT,
+        EmploymentPosition.UNPAID,
+        EmploymentPosition.OWN_USE,
+    ),
+    SocialClass: (
+        SocialClass.UNKNOWN,
+        SocialClass.I,
+        SocialClass.II,
+        SocialClass.IIIA,
+        SocialClass.IIIB,
+        SocialClass.IVA,
+        SocialClass.IVB,
+        SocialClass.IVC,
+        SocialClass.V,
+        SocialClass.VI,
+        SocialClass.VIIA,
+        SocialClass.VIIB,
     ),
     State: tuple(STATE_NAMES),
 }

@@ -14,8 +14,9 @@ import pyarrow.parquet as pq
 import pytest
 
 import pnad
-from pnad import State
+from pnad import EmploymentPosition, State
 from pnad.build.layout import load_layout
+from pnad.build.person import Person
 from pnad.surveys import ANNUAL_YEARS, CONTINUOUS_YEARS
 
 pytestmark = pytest.mark.skipif("PNAD_DATA" not in os.environ, reason="PNAD_DATA is not set")
@@ -340,12 +341,9 @@ SURVEYS = [(y, "annual") for y in ANNUAL_YEARS] + [(y, "continuous") for y in CO
 
 @pytest.mark.parametrize(("year", "survey"), SURVEYS)
 def test_every_occupation_code_has_a_name(year, survey):
-    if year <= 1977:
-        columns = pnad.load_raw(year, fields=["V2304" if year == 1976 else "V67"])
-    else:
-        stem = f"person-{year}" if survey == "annual" else f"continuous-person-{year}"
-        names = [n for n in pq.read_schema(path_of(stem)).names if n.startswith("occupation_")]
-        columns = pnad.load(year, names, survey=survey)
+    stem = f"person-{year}" if survey == "annual" else f"continuous-person-{year}"
+    names = [n for n in pq.read_schema(path_of(stem)).names if n.startswith("occupation_")]
+    columns = pnad.load(year, names, survey=survey)
     codes = pnad.occupations(year, survey=survey).index
     for name, column in columns.items():
         unknown = column.dropna()[lambda values: ~values.isin(codes)]
@@ -364,8 +362,7 @@ def category_shares(year: int, survey: str) -> pd.Series:
 
 def test_categories_of_the_occupations_are_continuous():
     """A code in the wrong category, or a wrong classification for a year, makes a jump."""
-    years = [year for year in ANNUAL_YEARS if year >= 1978]
-    shares = pd.DataFrame({year: category_shares(year, "annual") for year in years}).T
+    shares = pd.DataFrame({year: category_shares(year, "annual") for year in ANNUAL_YEARS}).T
     jumps = shares.diff().abs().max(axis=1)
     new_codes = [1981, 1992, 2002]
     assert jumps.drop(new_codes).max() < 3
@@ -376,3 +373,57 @@ def test_categories_of_the_occupations_are_continuous():
 def test_both_surveys_have_similar_categories_of_occupations(year):
     difference = category_shares(year, "annual") - category_shares(year, "continuous")
     assert difference.abs().max() < 5
+
+
+@pytest.mark.parametrize(("year", "survey"), SURVEYS)
+def test_everyone_with_an_occupation_has_a_position(year, survey):
+    columns = ["occupation_week", "employment_position", "social_class"]
+    df = pnad.load(year, [*columns, "age"], survey=survey)
+    if year == 2001:  # the only year with the position of the children
+        df = df[df["age"] >= 10]
+    position = df["employment_position"]
+    assert position.isna().equals(df["occupation_week"].isna())
+    assert (position == "UNKNOWN").mean() < 1e-3
+    assert df["social_class"].isna().equals(position.isna() | (position == "OWN_USE"))
+
+
+@pytest.mark.parametrize("year", [1992, 2002, 2015])
+def test_position_computed_for_2001_is_the_one_of_ibge_in_other_years(year):
+    names = ["V4706", "V8005", "V9008", "V9029", "V9034", "V9035", "V9042"]
+    person = Person(year, pnad.load_raw(year, fields=names), load_layout(year, "person"))
+    computed = EmploymentPosition.categorical(person._position_in_2001())
+    assert pd.Series(computed).equals(pd.Series(person.employment_position))
+
+
+def test_estimate_of_the_statutory_servants_agrees_with_the_answers_of_1990():
+    """Only 1990 asked it before 1992, in V2601."""
+    estimate = pnad.load(1990, ["employment_position"])["employment_position"] == "STATUTORY"
+    answer = pnad.load_raw(1990, fields=["V2601"])["V2601"].eq(1).fillna(False)
+    assert (estimate & answer).sum() / estimate.sum() > 0.85
+    assert (estimate & answer).sum() / answer.sum() > 0.89
+
+
+def class_shares(column: str, year: int, survey: str) -> pd.Series:
+    """Percentage of the workers in each category, except the ones for their own use."""
+    names = ["employment_position", "social_class", "age", "weight"]
+    df = pnad.load(year, names, survey=survey)  # type: ignore[arg-type]
+    df = df[(df["age"] >= 14) & (df["employment_position"] != "OWN_USE")]
+    weight = df["weight"].groupby(df[column], observed=False).sum()
+    return 100 * weight / weight.sum()
+
+
+@pytest.mark.parametrize("column", ["employment_position", "social_class"])
+def test_positions_and_classes_are_continuous(column):
+    shares = pd.DataFrame({year: class_shares(column, year, "annual") for year in ANNUAL_YEARS}).T
+    jumps = shares.diff().abs().max(axis=1)
+    new_questions = [1981, 1992, 2002]
+    # Informal jobs grew 3 points in the recession of 1983, and formal ones 4 from 2009 to 2011.
+    assert jumps.drop(new_questions).max() < 4.5
+    assert jumps[new_questions].max() < 6
+
+
+@pytest.mark.parametrize("column", ["employment_position", "social_class"])
+@pytest.mark.parametrize("year", [2012, 2013, 2014, 2015])
+def test_both_surveys_have_similar_positions_and_classes(year, column):
+    difference = class_shares(column, year, "annual") - class_shares(column, year, "continuous")
+    assert difference.abs().max() < 2

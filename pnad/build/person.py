@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from typing import NamedTuple
+
 import numpy as np
 import pandas as pd
 
-from ..enums import Gender, HouseholdRole, Race
+from ..enums import EmploymentPosition, Gender, HouseholdRole, Race
 from ..surveys import select_by_year
-from .columns import Columns, Income, Total, Values, Variable, column, yes_no
+from .columns import Columns, Income, Total, Values, Variable, column, recode, yes_no
+from .employment import social_class
 from .identity import HouseholdIdentity
 from .state import state_codes
 
@@ -119,6 +122,108 @@ EDUCATION_YEARS = {
     (1981, 1990): ("V318", _EDUCATION_RANGES),
     (1992, 2006): ("V4703", _EDUCATION_EXACT),
     (2007, ...): ("V4803", _EDUCATION_EXACT),
+}
+
+_P = EmploymentPosition
+
+#: Codes of V4706, which IBGE computes since 1992.
+_POSITION = {
+    1: _P.EMPLOYEE_FORMAL,
+    2: _P.STATUTORY,  # military
+    3: _P.STATUTORY,
+    4: _P.EMPLOYEE_INFORMAL,
+    6: _P.DOMESTIC_FORMAL,
+    7: _P.DOMESTIC_INFORMAL,
+    9: _P.OWN_ACCOUNT,
+    10: _P.EMPLOYER,
+    11: _P.OWN_USE,
+    12: _P.OWN_USE,
+    13: _P.UNPAID,
+}
+#: Codes of V9008 and V9029, the position in agricultural and in other activities.
+_POSITION_FARM = {
+    **dict.fromkeys((1, 2, 3, 4), _P.EMPLOYEE),
+    **dict.fromkeys((5, 6, 7), _P.OWN_ACCOUNT),
+    **dict.fromkeys((8, 9, 10), _P.EMPLOYER),
+    **dict.fromkeys((11, 12), _P.UNPAID),
+    13: _P.OWN_USE,
+    **dict.fromkeys((88, 99), _P.UNKNOWN),
+}
+_POSITION_NOT_FARM = {
+    1: _P.EMPLOYEE,
+    2: _P.DOMESTIC,
+    3: _P.OWN_ACCOUNT,
+    4: _P.EMPLOYER,
+    5: _P.UNPAID,
+    6: _P.UNPAID,
+    7: _P.OWN_USE,
+    9: _P.UNKNOWN,
+}
+
+
+class OldPosition(NamedTuple):
+    """Variables and codes about the position in employment in a year before 1992."""
+
+    position: str
+    kinds: dict[int, EmploymentPosition]
+    card: str
+    with_card: int
+    without_card: tuple[int, ...]
+    occupation: str
+    domestic: int
+    activity: str
+    #: Activities where most of the employees without a work card are statutory servants.
+    public: tuple[int, ...]
+
+
+# Social security, scientific institutes, public schools, legislature, courts, federal and state
+# government, military and police. Most of the employees without a card in the municipal government
+# were not statutory servants in 1990, the only year that asked it, so it is not here. The public
+# health services only have a code of their own from 1981 on.
+_PUBLIC_1976 = (612, 614, 631, 711, 712, 713, 714, *range(721, 730))
+_PUBLIC_1981 = (611, 614, 621, 631, 711, 712, 713, 714, *range(721, 728))
+
+_KINDS_1978 = {1: _P.EMPLOYEE, 2: _P.OWN_ACCOUNT, 3: _P.EMPLOYER, 4: _P.UNPAID}
+
+POSITION_UNTIL_1990 = {
+    1976: OldPosition(
+        "V2307",
+        {
+            **dict.fromkeys((1, 4), _P.EMPLOYEE),
+            **dict.fromkeys((2, 3, 5), _P.OWN_ACCOUNT),
+            **dict.fromkeys((6, 7), _P.EMPLOYER),
+            **dict.fromkeys((8, 9), _P.UNPAID),
+        },
+        *("V2316", 1, (2,), "V2304", 802, "V2305", _PUBLIC_1976),
+    ),
+    1977: OldPosition(
+        "V69",
+        {
+            **dict.fromkeys((1, 2), _P.EMPLOYEE),
+            **dict.fromkeys((3, 5, 6), _P.OWN_ACCOUNT),
+            **dict.fromkeys((4, 7), _P.EMPLOYER),
+            8: _P.UNPAID,
+        },
+        *("V103", 1, (2, 3), "V67", 802, "V68", _PUBLIC_1976),
+    ),
+    1978: OldPosition(
+        *("V2413", _KINDS_1978),
+        *("V2422", 1, (2, 3), "V2411", 802, "V2412", _PUBLIC_1976),
+    ),
+    1979: OldPosition(
+        *("V2306", _KINDS_1978),
+        *("V2317", 1, (2, 3), "V2304", 802, "V2305", _PUBLIC_1976),
+    ),
+    (1981, 1990): OldPosition(
+        "V505",
+        {
+            0: _P.UNPAID,
+            **dict.fromkeys((1, 2, 3, 4), _P.EMPLOYEE),
+            **dict.fromkeys((5, 6), _P.OWN_ACCOUNT),
+            **dict.fromkeys((7, 8), _P.EMPLOYER),
+        },
+        *("V506", 2, (4,), "V503", 805, "V504", _PUBLIC_1981),
+    ),
 }
 
 
@@ -243,6 +348,8 @@ class Work(Columns):
 
     occupation_week = Variable(
         {
+            1976: "V2304",
+            1977: "V67",
             1978: "V2411",
             1979: "V2304",
             (1981, 1990): "V503",
@@ -270,6 +377,92 @@ class Work(Columns):
     occupation_father = Variable(
         {1996: "V1293"}, "Code of the occupation of the father", dtype=pd.Int32Dtype()
     )
+
+    @column
+    def employment_position(self) -> Values | None:
+        """Position in the main job of the reference week: employee with or without a work card,
+        statutory servant, employer, own account and others. Missing for people who were not
+        working. The statutory servants are an estimate until 1990
+        """
+        if self.year <= 1990:
+            codes = self._position_until_1990()
+        elif self.year == 2001:
+            codes = self._position_in_2001()
+        else:
+            values = self.raw("V4706")
+            codes = recode(values, _POSITION, _P.UNKNOWN)
+            codes[np.isnan(values)] = np.nan
+        return EmploymentPosition.categorical(codes)
+
+    def _position_until_1990(self) -> np.ndarray:
+        """Find the domestic workers by occupation, and the statutory servants by activity."""
+        names = select_by_year(self.year, POSITION_UNTIL_1990)
+        assert names is not None
+        kind = recode(self.raw(names.position), names.kinds, _P.UNKNOWN)
+        kind[np.isnan(self.raw(names.position))] = np.nan
+
+        employee = kind == _P.EMPLOYEE
+        card = self.raw(names.card)
+        # The question was only for some of the employees in 1976. The others are partners,
+        # who never had a card in the other years.
+        without_card = np.isin(card, names.without_card) | np.isnan(card)
+        domestic = self.raw(names.occupation) == names.domestic
+        public = np.isin(self.raw(names.activity), names.public)
+        return np.select(
+            [
+                ~employee,
+                domestic & (card == names.with_card),
+                domestic & without_card,
+                card == names.with_card,
+                without_card & public,
+                without_card,
+            ],
+            [
+                kind,
+                _P.DOMESTIC_FORMAL,
+                _P.DOMESTIC_INFORMAL,
+                _P.EMPLOYEE_FORMAL,
+                _P.STATUTORY,
+                _P.EMPLOYEE_INFORMAL,
+            ],
+            _P.UNKNOWN,
+        )
+
+    def _position_in_2001(self) -> np.ndarray:
+        """Compute what IBGE has in V4706 in the other years, from the original questions."""
+        farm = recode(self.raw("V9008"), _POSITION_FARM, np.nan)
+        other = recode(self.raw("V9029"), _POSITION_NOT_FARM, np.nan)
+        kind = np.where(np.isnan(farm), other, farm)
+        card = self.raw("V9042")
+        statutory = (self.raw("V9034") == 2) | (self.raw("V9035") == 1)
+        codes = np.select(
+            [
+                ~np.isin(kind, (_P.EMPLOYEE, _P.DOMESTIC)),
+                (kind == _P.EMPLOYEE) & statutory,
+                card == 2,
+                card == 4,
+            ],
+            [
+                kind,
+                _P.STATUTORY,
+                np.where(kind == _P.DOMESTIC, _P.DOMESTIC_FORMAL, _P.EMPLOYEE_FORMAL),
+                np.where(kind == _P.DOMESTIC, _P.DOMESTIC_INFORMAL, _P.EMPLOYEE_INFORMAL),
+            ],
+            _P.UNKNOWN,
+        )
+        # The variable of the other years is only for people of 10 years or more.
+        return np.where(self.raw("V8005") < 10, np.nan, codes)
+
+    @column
+    def social_class(self) -> Values | None:
+        """EGP class, from the main occupation in the reference week and the position in it.
+        Missing for people who were not working or only produced for their own use. Employers with
+        more than ten employees are in class I from 1992 on, and in class IVA before
+        """
+        large = self.raw("V9048") == 0 if self.year >= 1992 else None
+        return social_class(
+            self.year, "annual", self.occupation_week, self.employment_position, large
+        )
 
     @column
     def is_active(self) -> Values | None:
