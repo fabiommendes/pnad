@@ -111,6 +111,7 @@ homes.merge(total, on="household_id").head(3)
   IBGE does not add their incomes to the income of the household. The example above leaves
   them out, and the result is the `income` of `load_household` in practically all the
   households where IBGE computed it. It leaves it missing when someone did not declare an income.
+  The exception is 1978, where 5% of the households have a different total, and we do not know why.
 - The other roles are `HEAD` (the person in charge, also called the reference person),
   `SPOUSE` (of any sex), `CHILD` (includes stepchildren), `OTHER_RELATIVE` (grandchildren,
   parents and in-laws too), `NON_RELATIVE` (lodgers who share expenses and other people who
