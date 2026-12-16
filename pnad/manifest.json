@@ -1,15 +1,15 @@
 {
- "version": "2026.12.1",
+ "version": "2026.12.2",
  "descriptions": {
   "person": {
    "income_retirement": "Retirement pensions. Includes survivor pensions in 1976 and in the continuous survey",
    "income_pension": "Survivor pensions",
    "income_permanence_bonus": "Bonus for people who could retire but keep working",
    "income_rent": "Rents",
-   "income_investments": "Interest and other yields. In the annual survey, from 2001 on, it includes social programs such as Bolsa Escola and Bolsa Familia",
+   "income_investments": "Interest and other yields. From 2001 to 2015 the annual survey does not separate them from social programs, and they are in `income_other`",
    "income_property_sales": "Sale of real estate, which IBGE counted as income",
    "income_donation": "Donations and allowances from people of other households",
-   "income_other": "Income that does not fit the other columns",
+   "income_other": "Income that does not fit the other columns. From 2001 on, social programs such as Bolsa Escola and Bolsa Familia, together with interest and other yields",
    "income_social": "Total of pensions and of the permanence bonus",
    "income_capital": "Total of rents, investments and property sales",
    "income_misc": "Total of donations and other income",
@@ -1883,16 +1883,16 @@
    ]
   },
   "person-2001": {
-   "sha256": "5f5c566039b4aa1d252e4ed5423d29cc59575e313ed69d664415958fc463c026",
-   "size": 2943206,
+   "sha256": "cbae66ddad8228835c95b9a99ae24227026559913dce0826bdb9ab46481613f1",
+   "size": 2942823,
    "rows": 378837,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -1922,16 +1922,16 @@
    ]
   },
   "person-2002": {
-   "sha256": "7900403d46e78a53a2c16f5fb2172e27211c3551a1480cb8b3bf28292bf284cd",
-   "size": 3291256,
+   "sha256": "c2f75f7f9117b5856407a954839f482b2fdf2550a47a70f5101261ad4d89edbc",
+   "size": 3290374,
    "rows": 385431,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -1964,16 +1964,16 @@
    ]
   },
   "person-2003": {
-   "sha256": "716eacf69d02521a0c1b8f16d2f5b1fc242540b081b56316b0dfd80f163207e2",
-   "size": 3342827,
+   "sha256": "bcf974b380ee24be349d693d0ac46b4d879912764c93795689bd25317286e710",
+   "size": 3342312,
    "rows": 384834,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2006,16 +2006,16 @@
    ]
   },
   "person-2004": {
-   "sha256": "521e38c221b1b63c3c2bf4bf875241a08716301d138689654ad498bf50356f20",
-   "size": 3902726,
+   "sha256": "f55987c62a09c1a894f473c135b14218f9a92a463977cfd2e68bd5be4d63374f",
+   "size": 3902448,
    "rows": 399354,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2049,16 +2049,16 @@
    ]
   },
   "person-2005": {
-   "sha256": "b929952fcf6171521f2b181e90138a855aeed2e34fb4253fd1aaaded15ce605c",
-   "size": 3941610,
+   "sha256": "941ab493b81df95f57f773df8671d4cf3dbbe3729100d3f536b7ac230bdad88f",
+   "size": 3941583,
    "rows": 408148,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2092,16 +2092,16 @@
    ]
   },
   "person-2006": {
-   "sha256": "155b36876e2fb49ae267ec666075afb8e9a6b3668b9bcceb06b41e90e836b9de",
-   "size": 4068086,
+   "sha256": "20f7ba7aa842093367bf4a422a82888d8fd856a97f856e8d4267b22facd8c762",
+   "size": 4067621,
    "rows": 410241,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2135,16 +2135,16 @@
    ]
   },
   "person-2007": {
-   "sha256": "7df7fb70023cb09243556229edd8b45d18b29c2105e34558aaa8088b1d407225",
-   "size": 4349067,
+   "sha256": "c9ea21f03fa1e5659081d91d8d97f571beba9b7bb0c1c534666a2baab441824a",
+   "size": 4348876,
    "rows": 399964,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2179,16 +2179,16 @@
    ]
   },
   "person-2008": {
-   "sha256": "02474432908150a5c8034ec4f1e2f7f125de7fb5eaa87a2d988df20cbdf9514c",
-   "size": 4435775,
+   "sha256": "3bfc422ddad530254d63689695bda84a03137dfae161c086beabd40e9e948fde",
+   "size": 4436251,
    "rows": 391868,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2223,16 +2223,16 @@
    ]
   },
   "person-2009": {
-   "sha256": "f588a7f816a19221f954a4e9845ae074dcb71587fb49d83000886b91cf50fbb1",
-   "size": 4584681,
+   "sha256": "db662e584f249259d12940b418bbf5fdcdbf8e081036586e6344bae5dd3a49a5",
+   "size": 4584798,
    "rows": 399387,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2267,16 +2267,16 @@
    ]
   },
   "person-2011": {
-   "sha256": "83dd3247c9785979a74db1698262ba5772aad0d775654e3a8c17c71b44edbdb9",
-   "size": 4045143,
+   "sha256": "c8f35a5cc3fdbcd4291cffb5d78a22e4870748563f2a27eedef0ecf6ecd0af3d",
+   "size": 4044267,
    "rows": 358919,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2311,16 +2311,16 @@
    ]
   },
   "person-2012": {
-   "sha256": "dcbe71092ebbc92c289489814f6262b94981edb396ce5d6f1055f5e1e5bf6312",
-   "size": 4154145,
+   "sha256": "d57a43f58a86e395084db700b34e725124ebe1733735ed2e0fb5b94dd61c2e31",
+   "size": 4153321,
    "rows": 362451,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2355,16 +2355,16 @@
    ]
   },
   "person-2013": {
-   "sha256": "0f1b0122e9d5fc6204d87e656d9c6a56e307f821b6d17e20e8941d93bf440c08",
-   "size": 4151120,
+   "sha256": "76481fa9ee62c4b3b28b0ced8e4ca8e16682c255fdaa3f48e53021fdb90c1826",
+   "size": 4151569,
    "rows": 362555,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2399,16 +2399,16 @@
    ]
   },
   "person-2014": {
-   "sha256": "150df86149476c1bf2c9f171cb3b8aeedb58c94b6746fa4883e6b4e52f108d6a",
-   "size": 4274826,
+   "sha256": "37c196e3a294f1b1adb696c1fbbb79e95baf248d35a5cfae592d3d240d4a7fdb",
+   "size": 4274263,
    "rows": 362627,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",
@@ -2443,16 +2443,16 @@
    ]
   },
   "person-2015": {
-   "sha256": "19c018c1d3d466ad1dd2634368de6127743a507619a49788fe8d95abeec52358",
-   "size": 4157380,
+   "sha256": "6ba28092e49807ffafe0b476ff27aa274d9149c3e16a47e59fb5c699845f2e27",
+   "size": 4156395,
    "rows": 356904,
    "columns": [
     "income_retirement",
     "income_pension",
     "income_permanence_bonus",
     "income_rent",
-    "income_investments",
     "income_donation",
+    "income_other",
     "income_social",
     "income_capital",
     "income_misc",

@@ -48,9 +48,13 @@ differ by a few percent. For a series that begins in 2012 or later, use
 `survey="continuous"` in all the years. The files have the first visit to each household. The
 pandemic disrupted the first visits of 2020 and 2021, so these years have the fifth.
 
-In PNAD Contínua, `income_retirement` includes survivor pensions, `income_programs` has the
-social programs, which the annual survey has counted as `income_investments` since 2001, and
-people under 14 have no data about work. The sample covers the whole country.
+In PNAD Contínua, `income_retirement` includes survivor pensions, and people under 14 have no
+data about work. The sample covers the whole country.
+
+**Social programs.** PNAD Contínua has them in `income_programs`. From 2001 to 2015 the annual
+survey asked about them together with interest and other yields, so both are in `income_other`,
+and `income_capital` has only rents. Until 1999, `income_investments` has the interest and
+other yields.
 
 **Missing income.** `income` is missing both for people without income and for people who did
 not declare some part of it.

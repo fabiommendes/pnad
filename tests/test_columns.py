@@ -129,7 +129,8 @@ def test_income_adds_work_and_the_other_sources():
     assert value(table, "income_work_main") == 1050
     assert value(table, "income_work") == 1280
     assert value(table, "income_social") == 400
-    assert value(table, "income_capital") == 10
+    assert value(table, "income_capital") == 7
+    assert value(table, "income_misc") == 3
     assert value(table, "income") == 1690
 
 
@@ -160,6 +161,14 @@ def test_undeclared_part_makes_the_total_undeclared():
 @pytest.mark.parametrize("name", ["V94", "V95"])
 def test_property_sales_and_investments_of_1977_count_as_capital(name):
     assert value(person(1977, V93=5, **{name: 10}), "income_capital") == 15
+
+
+def test_social_programs_are_not_investments():
+    """V1273 had only investments until 1999, and social programs too from 2001 on."""
+    assert value(person(1999, V1273=136), "income_investments") == 136
+    assert person(1999).income_other is None
+    assert value(person(2001, V1273=15), "income_other") == 15
+    assert person(2001).income_investments is None
 
 
 def test_secondary_job_of_1978():

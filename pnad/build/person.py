@@ -320,9 +320,9 @@ class IncomeFromOtherSources(Columns):
         "Rents",
     )
     income_investments = Income(
-        {1977: "V95", 1979: "V2361", (1992, ...): "V1273"},
-        "Interest and other yields. In the annual survey, from 2001 on, it includes social "
-        "programs such as Bolsa Escola and Bolsa Familia",
+        {1977: "V95", 1979: "V2361", (1992, 1999): "V1273"},
+        "Interest and other yields. From 2001 to 2015 the annual survey does not separate them "
+        "from social programs, and they are in `income_other`",
     )
     income_property_sales = Income(
         {1977: "V94", 1978: "V2483"}, "Sale of real estate, which IBGE counted as income"
@@ -338,8 +338,17 @@ class IncomeFromOtherSources(Columns):
         "Donations and allowances from people of other households",
     )
     income_other = Income(
-        {1976: "V2366", 1977: "V96", 1979: "V2364", (1981, 1990): "V582"},
-        "Income that does not fit the other columns",
+        {
+            1976: "V2366",
+            1977: "V96",
+            1979: "V2364",
+            (1981, 1990): "V582",
+            # The same variable held only investments until 1999. In 2001 IBGE began to count
+            # in it the social programs, which soon became most of the records.
+            (2001, ...): "V1273",
+        },
+        "Income that does not fit the other columns. From 2001 on, social programs such as Bolsa "
+        "Escola and Bolsa Familia, together with interest and other yields",
     )
 
     income_social = Total(
