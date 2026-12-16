@@ -144,6 +144,146 @@ def test_income_of_households_is_the_income_of_their_people(year):
 
 
 #
+# Households
+#
+#: The person and household files of each survey. 1977 has no household file.
+PAIRS = [
+    *[(f"person-{y}", f"household-{y}") for y in ANNUAL_YEARS if y != 1977],
+    *[(f"continuous-person-{y}", f"continuous-household-{y}") for y in CONTINUOUS_YEARS],
+]
+ROLES_THAT_IBGE_LEAVES_OUT = ["BOARDER", "DOMESTIC_WORKER", "WORKER_RELATIVE", "NON_RESIDENT"]
+
+
+YEARS_WITH_ROLES = [*ANNUAL_YEARS, *CONTINUOUS_YEARS]
+PAIR_IDS = [person.removeprefix("person-") for person, _ in PAIRS]
+
+
+@pytest.mark.parametrize(("person_name", "household_name"), PAIRS, ids=PAIR_IDS)
+def test_households_are_unique_and_have_the_number_of_residents(person_name, household_name):
+    people = pd.read_parquet(path_of(person_name), columns=["household_id"])["household_id"]
+    household = pd.read_parquet(path_of(household_name), columns=["household_id", "residents"])
+
+    assert people.dtype == household["household_id"].dtype == "int64"
+    assert household["household_id"].is_unique
+    counted = household["household_id"].map(people.value_counts())
+    # In 2007, two households have one more person in the file than IBGE counted.
+    assert (counted.dropna() == household["residents"][counted.notna()]).mean() > 0.9999
+
+
+@pytest.mark.parametrize(
+    ("person_name", "household_name"),
+    [pair for pair in PAIRS if pair[0] not in ("person-1976", "person-1978")],
+    ids=[p.removeprefix("person-") for p, _ in PAIRS if p not in ("person-1976", "person-1978")],
+)
+def test_every_person_has_a_household_from_1981_on(person_name, household_name):
+    people = pd.read_parquet(path_of(person_name), columns=["household_id"])["household_id"]
+    household = pd.read_parquet(path_of(household_name), columns=["household_id"])
+    assert people.isin(household["household_id"]).all()
+
+
+def test_the_household_file_of_1978_lacks_a_few_households():
+    """IBGE left 705 households out of the file, so 2,981 people have no record."""
+    people = pd.read_parquet(path_of("person-1978"), columns=["household_id"])["household_id"]
+    household = pd.read_parquet(path_of("household-1978"), columns=["household_id"])
+    assert (~people.isin(household["household_id"])).sum() == 2981
+    assert people[~people.isin(household["household_id"])].nunique() == 705
+
+
+@pytest.mark.parametrize("year", YEARS_WITH_ROLES)
+def test_households_have_one_head(year):
+    """The ones that do not are the households of 1977 and 1978 where only visitors were."""
+    name = f"person-{year}" if year in ANNUAL_YEARS else f"continuous-person-{year}"
+    people = pd.read_parquet(path_of(name), columns=["household_id", "household_role"])
+    heads = (people["household_role"] == "HEAD").groupby(people["household_id"]).sum()
+    assert (heads == 1).mean() > 0.995
+    assert heads.max() == 1
+    assert (people["household_role"] == "UNKNOWN").mean() < 1e-3
+
+
+def role_shares(name: str) -> pd.Series:
+    roles = pd.read_parquet(path_of(name), columns=["household_role"])["household_role"]
+    return roles.value_counts(normalize=True).reindex(roles.cat.categories, fill_value=0)
+
+
+@pytest.mark.parametrize(
+    ("years", "name"),
+    [
+        ([y for y in ANNUAL_YEARS if y >= 1977], "person-{}"),
+        (list(CONTINUOUS_YEARS), "continuous-person-{}"),
+    ],
+    ids=["annual", "continuous"],
+)
+def test_shares_of_the_roles_do_not_jump_between_neighbouring_years(years, name):
+    """The share of each role changes slowly. A wrong mapping of a year makes a jump.
+
+    The share of 1976 is left out: the other relatives are 5% of the people, and 8% in 1977.
+    IBGE does not explain it. The visitors of the seventies are left out as well.
+    """
+    shares = pd.DataFrame({year: role_shares(name.format(year)) for year in years}).T
+    shares = shares.drop(columns="NON_RESIDENT")
+    assert (shares.diff().abs().dropna().max() < 0.015).all()
+
+
+@pytest.mark.parametrize("year", YEARS_WITH_ROLES)
+def test_shares_of_the_roles_are_plausible(year):
+    name = f"person-{year}" if year in ANNUAL_YEARS else f"continuous-person-{year}"
+    share = role_shares(name)
+
+    assert 0.20 < share["HEAD"] < 0.38
+    assert 0.15 < share["SPOUSE"] < 0.22
+    assert 0.30 < share["CHILD"] < 0.55
+    assert 0.04 < share["OTHER_RELATIVE"] < 0.12
+    assert 0.003 < share["NON_RELATIVE"] < 0.015
+    assert share[["BOARDER", "DOMESTIC_WORKER", "WORKER_RELATIVE"]].sum() < 0.02
+    assert (share["NON_RESIDENT"] > 0) == (year <= 1979 and year in ANNUAL_YEARS)
+
+
+def share_of_households_with_the_income_of_ibge(
+    person_name: str, household_name: str, leave_out: list[str]
+) -> float:
+    """Households where our total of the income of the people is the one of IBGE.
+
+    IBGE leaves the total missing if some person did not declare an income, so only
+    households that have it are compared.
+    """
+    people = pd.read_parquet(
+        path_of(person_name), columns=["household_id", "household_role", "income"]
+    )
+    household = pd.read_parquet(path_of(household_name), columns=["household_id", "income"])
+    household = household[household["income"].notna()].set_index("household_id")["income"]
+
+    income = people["income"].where(~people["household_role"].isin(leave_out)).fillna(0)
+    total = income.groupby(people["household_id"]).sum().reindex(household.index)
+    return float(((total - household).abs() < 1).mean())
+
+
+#: Minimum share of households. IBGE leaves out of the household income the people under 10
+#: in 2001, and the reason for the households of 1978 is unknown.
+INCOME_OF_HOUSEHOLDS = {
+    **{(p, h): 0.99 for p, h in PAIRS},
+    ("person-1978", "household-1978"): 0.94,
+}
+
+
+@pytest.mark.parametrize(
+    ("person_name", "household_name"),
+    [pair for pair in PAIRS if pair[0] != "person-1976"],
+    ids=[p.removeprefix("person-") for p, _ in PAIRS if p != "person-1976"],
+)
+def test_income_of_households_is_the_total_of_the_roles_that_ibge_counts(
+    person_name, household_name
+):
+    """The sum of the incomes of the people, without the roles that IBGE leaves out, is the
+    household income that IBGE computed. The year 1976 has no household income.
+    """
+    pair = (person_name, household_name)
+    counted = share_of_households_with_the_income_of_ibge(*pair, ROLES_THAT_IBGE_LEAVES_OUT)
+    everybody = share_of_households_with_the_income_of_ibge(*pair, [])
+    assert counted > INCOME_OF_HOUSEHOLDS[pair]
+    assert counted > everybody
+
+
+#
 # PNAD Contínua
 #
 @pytest.mark.parametrize("year", CONTINUOUS_YEARS)

@@ -5,8 +5,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from ..enums import Gender, Race
+from ..enums import Gender, HouseholdRole, Race
+from ..surveys import select_by_year
 from .columns import Columns, Income, Total, Values, Variable, column, yes_no
+from .identity import HouseholdIdentity
 from .state import state_codes
 
 _RACE_ODD = {1: Race.WHITE, 3: Race.BLACK, 5: Race.BROWN, 7: Race.ASIAN}
@@ -34,6 +36,74 @@ GENDER = {
     (1981, 1990): ("V303", {1: Gender.MALE, 3: Gender.FEMALE}),
     (1992, ...): ("V0302", {2: Gender.MALE, 4: Gender.FEMALE}),
 }
+
+_R = HouseholdRole
+
+# 1977 and 1978 have the same codes, and the other years have fewer.
+_ROLE_1977 = {
+    1: _R.HEAD,
+    2: _R.SPOUSE,
+    **dict.fromkeys((3, 4), _R.CHILD),
+    **dict.fromkeys(range(5, 14), _R.OTHER_RELATIVE),
+    14: _R.NON_RELATIVE,
+    15: _R.BOARDER,
+    16: _R.DOMESTIC_WORKER,
+    **dict.fromkeys((17, 18, 19), _R.WORKER_RELATIVE),
+    20: _R.HEAD,  # alone in a collective household
+    **dict.fromkeys(range(21, 40), _R.NON_RESIDENT),
+}
+_ROLE_ANNUAL = {
+    1: _R.HEAD,
+    2: _R.SPOUSE,
+    3: _R.CHILD,
+    4: _R.OTHER_RELATIVE,
+    5: _R.NON_RELATIVE,
+    6: _R.BOARDER,
+    7: _R.DOMESTIC_WORKER,
+    8: _R.WORKER_RELATIVE,
+}
+
+#: Variable with the relation to the person in charge of the household in each year, and its
+#: codes. From 1981 on, the variable is the condition in the household, and not in the family.
+HOUSEHOLD_ROLE = {
+    1976: (
+        "V2107",
+        {
+            1: _R.HEAD,
+            2: _R.SPOUSE,
+            3: _R.CHILD,
+            **dict.fromkeys((4, 5), _R.OTHER_RELATIVE),
+            6: _R.NON_RELATIVE,
+            7: _R.BOARDER,
+            8: _R.DOMESTIC_WORKER,
+            9: _R.HEAD,  # alone in a collective household
+        },
+    ),
+    1977: ("V18", _ROLE_1977),
+    1978: ("V2205", _ROLE_1977),
+    1979: (
+        "V2205",
+        {
+            1: _R.HEAD,
+            2: _R.SPOUSE,
+            **dict.fromkeys((3, 4), _R.CHILD),
+            **dict.fromkeys(range(5, 9), _R.OTHER_RELATIVE),
+            9: _R.NON_RELATIVE,
+            10: _R.BOARDER,
+            11: _R.DOMESTIC_WORKER,
+            12: _R.WORKER_RELATIVE,
+            13: _R.HEAD,  # alone in a collective household
+            **dict.fromkeys(range(21, 33), _R.NON_RESIDENT),
+        },
+    ),
+    (1981, 1990): ("V305", _ROLE_ANNUAL),
+    (1992, ...): ("V0401", _ROLE_ANNUAL),
+}
+
+#: Variable of the years that have people who were present but do not live in the household,
+#: with the code of these people. The code of the relation does not tell them apart.
+NON_RESIDENT = {1976: "V2104", 1977: "V17", (1978, 1979): "V2204"}
+_NON_RESIDENT_CODE = 3
 
 # In most years the code is the number of years plus one.
 _EDUCATION_RANGES = {code: code - 1 for code in range(1, 10)} | {10: 10, 11: 12}
@@ -95,6 +165,25 @@ class Sample(Columns):
     def state(self) -> Values:
         """State of residence. Before 1981, MT includes MS. Before 1992, GO includes TO"""
         return state_codes(self)
+
+
+class Membership(HouseholdIdentity):
+    """The household of the person, and the relation to the person in charge of it."""
+
+    @column
+    def household_role(self) -> Values:
+        """Relation to the person in charge of the household, with the same categories in every
+        year. The condition in the household, and not in the family. BOARDER, DOMESTIC_WORKER
+        and WORKER_RELATIVE live in the household, but IBGE leaves them out of its income. Until
+        1979, NON_RESIDENT are the people who were there at the interview but do not live there.
+        Someone alone in a collective household, such as a hotel, is HEAD
+        """
+        codes = self.recode(HOUSEHOLD_ROLE, _R.UNKNOWN)
+        assert codes is not None
+        presence = select_by_year(self.year, NON_RESIDENT)
+        if presence is not None:
+            codes = np.where(self.raw(presence) == _NON_RESIDENT_CODE, _R.NON_RESIDENT, codes)
+        return HouseholdRole.categorical(codes)
 
 
 class Demography(Columns):
@@ -368,7 +457,7 @@ class IncomeFromOtherSources(Columns):
     income_misc = Total("Total of donations and other income", "income_donation", "income_other")
 
 
-class Person(Sample, Demography, Work, IncomeFromWork, IncomeFromOtherSources):
+class Person(Sample, Demography, Work, IncomeFromWork, IncomeFromOtherSources, Membership):
     """Columns of the person files."""
 
     income = Total(

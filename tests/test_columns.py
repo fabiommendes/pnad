@@ -6,7 +6,8 @@ import pandas as pd
 import pytest
 
 from pnad.build.columns import Columns, Money
-from pnad.build.continuous import ContinuousPerson
+from pnad.build.continuous import ContinuousHousehold, ContinuousPerson, households
+from pnad.build.household import Household
 from pnad.build.layout import load_layout
 from pnad.build.person import Person
 from pnad.build.pipeline import COLUMNS, original_files
@@ -20,6 +21,14 @@ def person(year: int, **values: int) -> Person:
     assert values.keys() <= layout.keys()
     frame = pd.DataFrame({name: [values.get(name, pd.NA)] for name in layout}, dtype="Int64")
     return Person(year, frame, layout)
+
+
+def household(year: int, **values: int) -> Household:
+    """A household record with the given raw variables. The others are blank."""
+    layout = load_layout(year, "household")
+    assert values.keys() <= layout.keys()
+    frame = pd.DataFrame({name: [values.get(name, pd.NA)] for name in layout}, dtype="Int64")
+    return Household(year, frame, layout)
 
 
 def value(table: Columns, column: str):
@@ -118,6 +127,212 @@ def test_unknown_state_is_an_error():
 @pytest.mark.parametrize(("raw", "age"), [(0, 0), (120, 120), (888, None), (999, None)])
 def test_impossible_ages_are_missing(raw, age):
     assert value(person(1983, V805=raw), "age") == age
+
+
+#
+# Household
+#
+@pytest.mark.parametrize(
+    ("year", "raw", "household_id"),
+    [
+        (1976, {"V1": 1_234_567_800}, 12_345_678),
+        (1977, {"V3": 1_234_567_812}, 12_345_678),
+        (1979, {"V1": 1_234_567_899}, 12_345_678),
+        (1981, {"V101": 7_654_321}, 7_654_321),
+        (1983, {"V102": 123_456, "V103": 7}, 12_345_607),
+        (1985, {"V101": 123_456_789}, 123_456_789),
+        (1990, {"V102": 123_456, "V103": 7}, 123_456_007),
+        (1993, {"UF": 11, "CONTROL": 123_456, "V0103": 7}, 11_123_456_007),
+        (1995, {"UF": 11, "CONTROLE": 123_456, "V0103": 7}, 11_123_456_007),
+        (1998, {"UF": 11, "V0102": 1, "V0103": 7}, 11_000_001_007),
+        (2012, {"V0102": 11_000_040, "V0103": 8}, 11_000_040_008),
+    ],
+)
+def test_household_id_joins_the_variables_with_the_sizes_of_the_file(year, raw, household_id):
+    assert value(person(year, **raw), "household_id") == household_id
+
+
+@pytest.mark.parametrize(
+    ("year", "in_person", "in_household"),
+    [
+        (1976, {"V1": 1_234_567_800}, {"V1": 1_234_567_800}),
+        (1995, {"UF": 11, "CONTROLE": 5, "V0103": 8}, {"UF": 11, "CONTROL": 5, "V0103": 8}),
+        (2012, {"V0102": 11_000_040, "V0103": 8}, {"V0102": 11_000_040, "V0103": 8}),
+    ],
+)
+def test_household_id_is_the_same_in_the_household_file(year, in_person, in_household):
+    assert value(person(year, **in_person), "household_id") == value(
+        household(year, **in_household), "household_id"
+    )
+
+
+def test_household_id_does_not_collide_when_a_variable_is_short():
+    first = person(1990, V102=12, V103=345)
+    second = person(1990, V102=123, V103=45)
+    assert value(first, "household_id") != value(second, "household_id")
+
+
+def test_household_id_needs_every_variable():
+    with pytest.raises(ValueError, match="V103"):
+        _ = person(1990, V102=123).household_id
+
+
+def test_household_id_does_not_depend_on_the_order_of_the_rows():
+    layout = load_layout(1990, "person")
+    numbers = {"V102": [5, 7, 5], "V103": [1, 2, 1]}
+    frame = pd.DataFrame({n: numbers.get(n, [pd.NA] * 3) for n in layout}, dtype="Int64")
+    forward = pd.Series(Person(1990, frame, layout).household_id)
+    backward = pd.Series(Person(1990, frame.iloc[::-1].reset_index(drop=True), layout).household_id)
+    assert list(forward) == list(backward[::-1])
+    assert forward[0] == forward[2] != forward[1]
+
+
+def test_household_id_is_an_integer():
+    assert pd.Series(person(1990, V102=1, V103=1).household_id).dtype == "int64"
+
+
+def test_continuous_household_id_is_the_same_for_people_and_for_the_household():
+    layout = load_layout(2020, "person", "continuous")
+    raw = {"UPA": 110_000_016, "V1008": 3, "V1014": 12, "V2005": 1}
+    frame = pd.DataFrame({name: [raw.get(name, pd.NA)] for name in layout}, dtype="Int64")
+    both = [
+        ContinuousPerson(2020, frame, layout),
+        ContinuousHousehold(2020, households(frame), layout),
+    ]
+    assert [value(table, "household_id") for table in both] == [1_100_000_160_312] * 2
+
+
+@pytest.mark.parametrize(
+    ("year", "name", "roles"),
+    [
+        (
+            1976,
+            "V2107",
+            {
+                1: "HEAD",
+                2: "SPOUSE",
+                3: "CHILD",
+                4: "OTHER_RELATIVE",
+                5: "OTHER_RELATIVE",
+                6: "NON_RELATIVE",
+                7: "BOARDER",
+                8: "DOMESTIC_WORKER",
+                9: "HEAD",
+                0: "UNKNOWN",
+            },
+        ),
+        (
+            1977,
+            "V18",
+            {
+                1: "HEAD",
+                2: "SPOUSE",
+                3: "CHILD",
+                4: "CHILD",
+                5: "OTHER_RELATIVE",
+                6: "OTHER_RELATIVE",
+                13: "OTHER_RELATIVE",
+                14: "NON_RELATIVE",
+                15: "BOARDER",
+                16: "DOMESTIC_WORKER",
+                17: "WORKER_RELATIVE",
+                19: "WORKER_RELATIVE",
+                20: "HEAD",
+                21: "NON_RESIDENT",
+                35: "NON_RESIDENT",
+                39: "NON_RESIDENT",
+            },
+        ),
+        (
+            1978,
+            "V2205",
+            {
+                3: "CHILD",
+                4: "CHILD",
+                8: "OTHER_RELATIVE",
+                14: "NON_RELATIVE",
+                15: "BOARDER",
+                16: "DOMESTIC_WORKER",
+                17: "WORKER_RELATIVE",
+                18: "WORKER_RELATIVE",
+                20: "HEAD",
+                34: "NON_RESIDENT",
+            },
+        ),
+        (
+            1979,
+            "V2205",
+            {
+                1: "HEAD",
+                2: "SPOUSE",
+                3: "CHILD",
+                4: "CHILD",
+                5: "OTHER_RELATIVE",
+                8: "OTHER_RELATIVE",
+                9: "NON_RELATIVE",
+                10: "BOARDER",
+                11: "DOMESTIC_WORKER",
+                12: "WORKER_RELATIVE",
+                13: "HEAD",
+                32: "NON_RESIDENT",
+            },
+        ),
+        (1981, "V305", {1: "HEAD", 3: "CHILD", 4: "OTHER_RELATIVE", 5: "NON_RELATIVE"}),
+        (1990, "V305", {2: "SPOUSE", 6: "BOARDER", 7: "DOMESTIC_WORKER", 8: "WORKER_RELATIVE"}),
+        (1992, "V0401", {1: "HEAD", 2: "SPOUSE", 3: "CHILD", 9: "UNKNOWN"}),
+        (
+            2015,
+            "V0401",
+            {4: "OTHER_RELATIVE", 5: "NON_RELATIVE", 6: "BOARDER", 8: "WORKER_RELATIVE"},
+        ),
+    ],
+)
+def test_household_role_codes_changed_over_time(year, name, roles):
+    found = {code: value(person(year, **{name: code}), "household_role") for code in roles}
+    assert found == roles
+
+
+def test_household_role_is_the_condition_in_the_household_and_not_in_the_family():
+    assert value(person(2012, V0401=6, V0402=1), "household_role") == "BOARDER"
+
+
+@pytest.mark.parametrize(
+    ("year", "presence", "role"),
+    [(1976, "V2104", "V2107"), (1977, "V17", "V18"), (1978, "V2204", "V2205")],
+)
+def test_visitors_of_the_seventies_are_not_residents(year, presence, role):
+    assert value(
+        person(year, **{presence: 3, role: 15 if year == 1978 else 7}), "household_role"
+    ) == ("NON_RESIDENT")
+    assert value(person(year, **{presence: 2, role: 1}), "household_role") == "HEAD"
+
+
+def test_household_role_is_unknown_when_blank():
+    assert value(person(2012), "household_role") == "UNKNOWN"
+
+
+@pytest.mark.parametrize(
+    ("code", "role"),
+    [
+        (1, "HEAD"),
+        (2, "SPOUSE"),
+        (3, "SPOUSE"),  # same sex
+        (4, "CHILD"),
+        (5, "CHILD"),
+        (6, "CHILD"),
+        (7, "OTHER_RELATIVE"),
+        (10, "OTHER_RELATIVE"),
+        (14, "OTHER_RELATIVE"),
+        (15, "NON_RELATIVE"),
+        (16, "NON_RELATIVE"),
+        (17, "BOARDER"),
+        (18, "DOMESTIC_WORKER"),
+        (19, "WORKER_RELATIVE"),
+        (20, "UNKNOWN"),
+    ],
+)
+def test_household_role_of_the_continuous_survey(code, role):
+    assert value(resident(2023, V2005=code), "household_role") == role
 
 
 #

@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from ..enums import Gender, Race
+from ..enums import Gender, HouseholdRole, Race
 from ..surveys import YearRange
 from .columns import Columns, Income, Total, Values, Variable, column, recode, yes_no
 from .state import CURRENT, decode_states
@@ -28,6 +28,14 @@ def _income_question(
 
 class _Common(Columns):
     """Columns of people and of households."""
+
+    @column
+    def household_id(self) -> Values:
+        """Number of the household, the same in the person and in the household files. It is only
+        unique within a year and a survey: to follow years together, group by year and
+        household_id
+        """
+        return self.raw_id(("UPA", "V1008", "V1014"))
 
     weight = Variable({(..., ...): "V1032"}, "Number of people or households it represents")
     quarter = Variable(
@@ -50,6 +58,24 @@ class ContinuousPerson(_Common):
         """MALE or FEMALE"""
         codes = {1: Gender.MALE, 2: Gender.FEMALE}
         return Gender.categorical(recode(self.raw("V2007"), codes, Gender.UNKNOWN))
+
+    @column
+    def household_role(self) -> Values:
+        """Relation to the person in charge of the household. BOARDER, DOMESTIC_WORKER and
+        WORKER_RELATIVE live in the household, but IBGE leaves them out of its income
+        """
+        R = HouseholdRole
+        codes = {
+            1: R.HEAD,
+            **dict.fromkeys((2, 3), R.SPOUSE),  # 3 is the same sex
+            **dict.fromkeys((4, 5, 6), R.CHILD),  # of both, of the head only, stepchild
+            **dict.fromkeys(range(7, 15), R.OTHER_RELATIVE),
+            **dict.fromkeys((15, 16), R.NON_RELATIVE),  # agregado, convivente
+            17: R.BOARDER,
+            18: R.DOMESTIC_WORKER,
+            19: R.WORKER_RELATIVE,
+        }
+        return R.categorical(recode(self.raw("V2005"), codes, R.UNKNOWN))
 
     age = Variable({(..., ...): "V2009"}, "Age in years", maximum=130, dtype=np.float32)
 

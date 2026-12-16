@@ -65,6 +65,36 @@ class Race(Category):
     NON_WHITE = KNOWN & (~WHITE)
 
 
+class HouseholdRole(Category):
+    """Relation of a person to the person in charge of the household."""
+
+    UNKNOWN = 0b0
+    HEAD = 0b1
+    SPOUSE = 0b10
+    CHILD = 0b100
+    OTHER_RELATIVE = 0b1000
+    NON_RELATIVE = 0b10000
+    BOARDER = 0b100000
+    DOMESTIC_WORKER = 0b1000000
+    WORKER_RELATIVE = 0b10000000
+    NON_RESIDENT = 0b100000000
+
+    KNOWN = (
+        HEAD
+        | SPOUSE
+        | CHILD
+        | OTHER_RELATIVE
+        | NON_RELATIVE
+        | BOARDER
+        | DOMESTIC_WORKER
+        | WORKER_RELATIVE
+        | NON_RESIDENT
+    )
+    RELATIVE = HEAD | SPOUSE | CHILD | OTHER_RELATIVE
+    #: The people whose income IBGE adds to the income of the household.
+    COUNTED = RELATIVE | NON_RELATIVE
+
+
 class State(Category):
     UNKNOWN = 0b0
 
@@ -165,5 +195,17 @@ STATE_NAMES = {
 CATEGORIES: dict[type[Category], tuple[Category, ...]] = {
     Gender: (Gender.UNKNOWN, Gender.MALE, Gender.FEMALE),
     Race: (Race.UNKNOWN, Race.ASIAN, Race.BLACK, Race.BROWN, Race.INDIGENOUS, Race.WHITE),
+    HouseholdRole: (
+        HouseholdRole.UNKNOWN,
+        HouseholdRole.HEAD,
+        HouseholdRole.SPOUSE,
+        HouseholdRole.CHILD,
+        HouseholdRole.OTHER_RELATIVE,
+        HouseholdRole.NON_RELATIVE,
+        HouseholdRole.BOARDER,
+        HouseholdRole.DOMESTIC_WORKER,
+        HouseholdRole.WORKER_RELATIVE,
+        HouseholdRole.NON_RESIDENT,
+    ),
     State: tuple(STATE_NAMES),
 }
