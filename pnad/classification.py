@@ -82,11 +82,11 @@ def occupations(year: int, *, survey: Survey | None = None) -> pd.DataFrame:
       because their groups have more than one level.
     - `category_source`: "ibge" if the category is the group that IBGE gives to the code, or
       "pnad" if it is a choice of this package.
-    - `isco`: code of ISCO-08, as a text with four digits. The ones that end in zero are groups
-      of occupations. Missing for ill-defined occupations.
+    - `isco`: code of ISCO-08, as a text with four digits. It is a group of occupations, such as
+      8300, where the code of IBGE is too broad. Missing for ill-defined occupations.
     - `isco_name`: name of the ISCO-08 code, in English.
     - `isco_source`: "ibge" if the code of IBGE is the one of ISCO-08, or "pnad" if we chose it.
-    - `isei`: International Socio-Economic Index (ISEI-08), from 12 to 89.
+    - `isei`: International Socio-Economic Index (ISEI-08), from 11 to 89.
     - `siops`: Standard International Occupational Prestige Scale (SIOPS-08).
 
     Args:
