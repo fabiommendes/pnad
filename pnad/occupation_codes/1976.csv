@@ -7,18 +7,18 @@ code,name,description,group,source,isco,isco_source
 23,Geologos,,2,pnad,2114,pnad
 25,Agrimensores e topógrafos,,2,pnad,2165,pnad
 26,Desenhistas cartógrafos,,3,pnad,3118,pnad
-27,Outras ocupações auxiliares da engenharia,,3,pnad,3119,pnad
+27,Outras ocupações auxiliares da engenharia,,3,pnad,3112,pnad
 31,Agronomos,,2,pnad,2132,pnad
 32,Farmacologistas,,2,pnad,2131,pnad
 33,Biologistas,,2,pnad,2131,pnad
-34,"Outras ocupações auxiliares de da agronomia, biologia e farmacologia",,3,pnad,3140,pnad
+34,"Outras ocupações auxiliares de da agronomia, biologia e farmacologia",,3,pnad,3141,pnad
 41,Medicos,,2,pnad,2210,pnad
 42,Dentistas,,2,pnad,2261,pnad
 43,Veterinarios,,2,pnad,2250,pnad
 44,Farmaceuticos,,2,pnad,2262,pnad
 45,Parteiros diplomados,,2,pnad,2222,pnad
 46,Enfermeiros diplomados,,2,pnad,2221,pnad
-47,Outros especialistas em medicina não especificados,,2,pnad,2269,pnad
+47,Outros especialistas em medicina não especificados,,2,pnad,2260,pnad
 51,Enfermeiros não diplomados,,3,pnad,3221,pnad
 52,Ortopedistas,,3,pnad,3214,pnad
 53,Optometristas,,3,pnad,3254,pnad
@@ -46,7 +46,7 @@ code,name,description,group,source,isco,isco_source
 102,Professor de ensino de 2º grau,,2,pnad,2330,pnad
 103,Professor de ensino de 1º grau,,2,pnad,2341,pnad
 104,Professor de ensino não especificado,,2,pnad,2300,pnad
-121,Escritores e jornalistas,,2,pnad,2640,pnad
+121,Escritores e jornalistas,,2,pnad,2642,pnad
 122,Publicitarios,,2,pnad,2431,pnad
 131,Escultores e pintores,,2,pnad,2651,pnad
 132,Decoradores e cenografos,,3,pnad,3432,pnad
@@ -60,17 +60,17 @@ code,name,description,group,source,isco,isco_source
 151,Religiosos,,2,pnad,2636,pnad
 161,Assistentes sociais,,2,pnad,2635,pnad
 162,Sociologos,,2,pnad,2632,pnad
-163,Bibliotecarios e museologos,,2,pnad,2620,pnad
-164,Outras ocupações cientificas não discriminadas,,2,pnad,2000,pnad
+163,Bibliotecarios e museologos,,2,pnad,2622,pnad
+164,Outras ocupações cientificas não discriminadas,,2,pnad,2630,pnad
 201,Agricultores e pecuaristas,,6,pnad,6130,pnad
-202,Avicultor e criador de pequenos animais,,6,pnad,6120,pnad
+202,Avicultor e criador de pequenos animais,,6,pnad,6122,pnad
 203,Industriais,,1,pnad,1321,pnad
 204,Comerciantes,,5,pnad,5221,pnad
 205,Hoteleiros e donos de pensão,,5,pnad,5152,pnad
 206,Empresarios nos transportes,,1,pnad,1324,pnad
 207,Outros empresarios,,1,pnad,1439,pnad
 211,Membros do poder legislativo,,1,pnad,1111,pnad
-212,"Ministros de estado, governadores, prefeitos e administradores de",,1,pnad,1112,pnad
+212,"Ministros de estado, governadores, prefeitos e administradores de",,1,pnad,1111,pnad
 213,Membros do corpo diplomatico,,1,pnad,1112,pnad
 214,Diretores e chefes do serviço publico,,1,pnad,1112,pnad
 221,"Administrador e diretor de empresa agropecuaria, florestais, extrativas",,1,pnad,1311,pnad
@@ -80,8 +80,8 @@ code,name,description,group,source,isco,isco_source
 225,Administrador e diretor de empresa de comercio de valores e companhia,,1,pnad,1346,pnad
 226,Administrador e diretor de empresa de comercio,,1,pnad,1420,pnad
 227,Administrador e diretor de empresa de transporte e comunicação,,1,pnad,1324,pnad
-228,Administrador e diretor de empresa de serviço e hospedagem,,1,pnad,1410,pnad
-229,Outros administradores e diretores de empresas privadas,,1,pnad,1219,pnad
+228,Administrador e diretor de empresa de serviço e hospedagem,,1,pnad,1400,pnad
+229,Outros administradores e diretores de empresas privadas,,1,pnad,1120,pnad
 231,Chefe de seção e encarregado da administração de empresas privadas,,3,pnad,3341,pnad
 232,Chefe de seção e encarregado da contabilidade e finança de empresa,,3,pnad,3341,pnad
 233,Chefe de seção e encarregado do serviço de compra e venda de empresas,,3,pnad,3341,pnad
@@ -102,7 +102,7 @@ code,name,description,group,source,isco,isco_source
 313,Trabalhadores de pecuaria,,9,pnad,9212,pnad
 314,Trabalhadores de cultura,,9,pnad,9211,pnad
 321,Caçadores,,6,pnad,6224,pnad
-322,Pescadores,,6,pnad,6220,pnad
+322,Pescadores,,6,pnad,6222,pnad
 331,Madeireiros e lenhadores,,6,pnad,6210,pnad
 332,Carvoeiros (fabricantes),,6,pnad,6210,pnad
 333,Seringueiros,,6,pnad,6210,pnad
@@ -120,7 +120,7 @@ code,name,description,group,source,isco,isco_source
 406,Trabalhadores de tratamento termico de metais,,8,pnad,8121,pnad
 407,Trefiladores e estiradores de metais,,8,pnad,8121,pnad
 408,"Galvanizadores, recobridores e decapadores de metais",,8,pnad,8122,pnad
-410,"Ferreiros, serralheiros e forjadores",,7,pnad,7221,pnad
+410,"Ferreiros, serralheiros e forjadores",,7,pnad,7214,pnad
 411,"Ferramenteiros, ajustadores especializados em ferramentas matrizes,",,7,pnad,7222,pnad
 412,Operadores de maquinas e ferramentas,,7,pnad,7223,pnad
 413,Polidores de metais e afiadores de ferramentas,,7,pnad,7224,pnad
@@ -180,7 +180,7 @@ code,name,description,group,source,isco,isco_source
 492,Gravadores de vidros,,7,pnad,7316,pnad
 493,Pintores e decoradores de vidro e ceramica,,7,pnad,7316,pnad
 494,Oleiros,,7,pnad,7314,pnad
-500,Trabalhadores da fabricação de produtos de borracha e plastico,,8,pnad,8140,pnad
+500,Trabalhadores da fabricação de produtos de borracha e plastico,,8,pnad,8142,pnad
 501,Borracheiro,,7,pnad,7231,pnad
 502,Trabalhadores da fabricação e vulcanização de pneumaticos,,8,pnad,8141,pnad
 510,Confeccionadores de produtos de papel e papelão,,8,pnad,8143,pnad
@@ -191,7 +191,7 @@ code,name,description,group,source,isco,isco_source
 524,Fotogravadores,,7,pnad,7321,pnad
 525,Encadernadores e cartonadores,,7,pnad,7323,pnad
 526,Outras ocupações da industria grafica,,7,pnad,7320,pnad
-530,Mestre e contramestres (exclusive mestres-de-obras),,3,pnad,3123,pnad
+530,Mestre e contramestres (exclusive mestres-de-obras),,3,pnad,3122,pnad
 531,Armadores de concreto,,7,pnad,7114,pnad
 532,Pedreiros,,7,pnad,7112,pnad
 533,Serventes de pedreiros,,9,pnad,9313,pnad
@@ -244,27 +244,27 @@ code,name,description,group,source,isco,isco_source
 730,Agentes de estrada de ferro,,4,pnad,4323,pnad
 731,Condutores e chefes de trem,,5,pnad,5112,pnad
 732,Maquinistas de trem,,8,pnad,8311,pnad
-733,Foguistas de trem,,8,pnad,8312,pnad
+733,Foguistas de trem,,8,pnad,8311,pnad
 734,Guarda-freios,,8,pnad,8312,pnad
 735,Manobreiros e sinaleiros,,8,pnad,8312,pnad
 740,Agentes e vendedores de passagens rodoviarias,,5,pnad,5230,pnad
-741,Motoristas,,8,pnad,8322,pnad
+741,Motoristas,,8,pnad,8300,pnad
 742,Trocadores,,5,pnad,5112,pnad
 743,Carroceiros e tropeiros,,9,pnad,9332,pnad
 744,Agencia de venda de passagens rodoviarias,,5,pnad,5230,pnad
-745,Motoristas,,8,pnad,8322,pnad
+745,Motoristas,,8,pnad,8300,pnad
 746,Trocadores,,5,pnad,5112,pnad
 747,Carroceiros e tropeiros,,9,pnad,9332,pnad
 750,Recepcionistas nos transportes,,4,pnad,4226,pnad
 751,Inspetores e despachantes nos transportes,,4,pnad,4323,pnad
 752,Trabalhadores de conservação de rodovias,,9,pnad,9312,pnad
 753,Trabalhadores de conservação de ferrovias,,9,pnad,9312,pnad
-760,Agentes postais e telegraficos,,4,pnad,4211,pnad
+760,Agentes postais e telegraficos,,4,pnad,4412,pnad
 761,Postalistas,,4,pnad,4412,pnad
 762,Telegrafistas e radiotelegrafistas,,3,pnad,3522,pnad
 763,Telefonistas,,4,pnad,4223,pnad
 764,Carteiros,,4,pnad,4412,pnad
-765,Guarda-fios,,7,pnad,7413,pnad
+765,Guarda-fios,,7,pnad,7422,pnad
 800,Cozinheiros,,5,pnad,5120,pnad
 801,Garçons,,5,pnad,5131,pnad
 802,Empregados domesticos,,9,pnad,9111,pnad
@@ -285,11 +285,11 @@ code,name,description,group,source,isco,isco_source
 908,Guardas-vigias de organizações particulares,,5,pnad,5414,pnad
 950,Capatazes,,3,pnad,3120,pnad
 951,"Porteiros, vigias e serventes",,9,pnad,9112,pnad
-952,Ascensoristas,,5,pnad,5153,pnad
+952,Ascensoristas,,5,pnad,5169,pnad
 953,Guardas-sanitarios,,3,pnad,3257,pnad
 954,Inspetores e fiscais,,3,pnad,3359,pnad
 955,Lixeiros,,9,pnad,9611,pnad
-956,Guardadores de automoveis,,9,pnad,9629,pnad
+956,Guardadores de automoveis,,9,pnad,9510,pnad
 957,"Trabalhadores braçais, sem especificação",,9,pnad,9300,pnad
 958,Biscateiros,,9,pnad,9622,pnad
 959,Outras ocupações mal definidas,,,,,

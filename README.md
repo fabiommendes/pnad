@@ -172,10 +172,12 @@ df["isei"] = df.occupation_week.map(codes.isei)
 ```
 
 The codes of PNAD Contínua are the ones of ISCO-08, except for 6 that are not there. We
-chose the ISCO-08 code of all the other years by the name of each occupation, and `isco_source`
-tells them apart. Codes that end in zero are groups of occupations, used where the old code is too
-broad. The military police and the firefighters have the codes 5412 and 5411 of ISCO, even though
-`category` puts them with the armed forces.
+chose the ISCO-08 code of all the other years by the name and the description of each occupation,
+and `isco_source` tells them apart. Four language models classified these occupations separately and
+then saw the votes of each other. A person decided the cases in which fewer than three agreed. Codes
+that end in zero are groups of occupations, used where the old code is too broad. The military
+police and the firefighters have the codes 5412 and 5411 of ISCO, even though `category` puts them
+with the armed forces.
 
 The scales come from [Ganzeboom and Treiman][ismf]. Cite them if you use `isei`, `siops` or
 `social_class`.
