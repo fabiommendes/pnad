@@ -22,8 +22,12 @@ with the human is in Portuguese (pt-BR).
   and which original variable holds each one in each year. `continuous.py` does the same for
   PNAD Contínua.
 - `pnad/prices.py`: conversion of the incomes to constant prices, with the INPC in `inpc.csv`.
-- `pnad/classification.py`: names and ISCO-08 groups of the occupation codes, in
+- `pnad/classification.py`: names, ISCO-08 groups and ISCO-08 codes of the occupation codes, in
   `pnad/occupation_codes/`. The files are edited by hand, and the user approved the groups.
+  `isco08.csv` has the scales and the EGP class of each ISCO-08 code. The social class in the
+  built files depends on them, so build the data again after a change.
+- `dev/rfc/`: designs that are still open to review. `isco-votes.csv` has the votes behind the
+  ISCO-08 codes.
 - `pnad/layouts/`: position of each variable in the original files, generated.
 
 ## Rules

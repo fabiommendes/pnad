@@ -1,5 +1,5 @@
 {
- "version": "2026.12.4",
+ "version": "2026.12.5",
  "descriptions": {
   "person": {
    "household_id": "Number of the household, the same in the person and in the household files. It is only unique within a year and a survey: to follow years together, group by year and household_id",
@@ -31,6 +31,8 @@
    "occupation_previous": "Code of the last occupation, for people who left their job",
    "occupation_first": "Code of the first occupation",
    "occupation_father": "Code of the occupation of the father",
+   "employment_position": "Position in the main job of the reference week: employee with or without a work card, statutory servant, employer, own account and others. Missing for people who were not working. The statutory servants are an estimate until 1990",
+   "social_class": "EGP class, from the main occupation in the reference week and the position in it. Missing for people who were not working or only produced for their own use. Employers with more than ten employees are in class I from 1992 on, and in class IVA before",
    "is_active": "Whether the person was working or looking for work in the reference week",
    "is_occupied": "Whether the person was working in the reference week, if active",
    "work_hours_class": "Weekly hours in all jobs: 1 (up to 14), 2 (15 to 39), 3 (40 to 44), 4 (45 to 48), 5 (49 or more)",
@@ -244,8 +246,8 @@
    ]
   },
   "continuous-person-2012": {
-   "sha256": "83f7fe6e3a98ac58671e3538c111257e45dfa9e422ee2ee2a937e8538925799d",
-   "size": 6582914,
+   "sha256": "320eb88b2199c4af9928bdb99ddac473d3148de188797aec8fbb020819267dd9",
+   "size": 6859172,
    "rows": 446445,
    "columns": [
     "household_id",
@@ -259,6 +261,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -285,8 +289,8 @@
    ]
   },
   "continuous-person-2013": {
-   "sha256": "2713d3356a8936580ca8d5c5e10582fc6b307038a9ea3ef67145c45ddf88ceaf",
-   "size": 6777769,
+   "sha256": "41313c4d3e014239e7f39aa541f4c61cee68a7d264cb2964c82924c46db72313",
+   "size": 7063676,
    "rows": 461033,
    "columns": [
     "household_id",
@@ -300,6 +304,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -326,8 +332,8 @@
    ]
   },
   "continuous-person-2014": {
-   "sha256": "b929d649430e8cb5eb189b942c74c7e2e440920672cbe86a03783b804fdb4085",
-   "size": 6870465,
+   "sha256": "6c646702ef975a2e37a19459afdad7da96d1d2ae568c14d15db10046150f635c",
+   "size": 7159149,
    "rows": 465038,
    "columns": [
     "household_id",
@@ -341,6 +347,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -367,8 +375,8 @@
    ]
   },
   "continuous-person-2015": {
-   "sha256": "bd9ff35e0a32506bffb5321e3ac39970054d56078a151ae70ca63185427f44c6",
-   "size": 6868967,
+   "sha256": "e1c72127a91ff317d2c41277f6a8cb1bf1f9fd20ea7ba4bc7ca60d0cd236d3e3",
+   "size": 7153146,
    "rows": 459273,
    "columns": [
     "household_id",
@@ -382,6 +390,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -408,8 +418,8 @@
    ]
   },
   "continuous-person-2016": {
-   "sha256": "42325684f3b4822c42320fba712066b754f956fa2159f053c7224835448e570b",
-   "size": 6764987,
+   "sha256": "6b5a19c23f588469e5ba005bac88093fe4e31762997b7279ac5ad938d9068da1",
+   "size": 7045341,
    "rows": 459718,
    "columns": [
     "household_id",
@@ -423,6 +433,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -449,8 +461,8 @@
    ]
   },
   "continuous-person-2017": {
-   "sha256": "f61d2dc07f91e45a37783f68a7b181677400a99c5b252c4f10c85c30ddcfd7ab",
-   "size": 6794267,
+   "sha256": "a786ac2f71ab8b64961e5b1c81f2e80c7ee466914712e70fc0452048389d106c",
+   "size": 7073319,
    "rows": 457992,
    "columns": [
     "household_id",
@@ -464,6 +476,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -490,8 +504,8 @@
    ]
   },
   "continuous-person-2018": {
-   "sha256": "29683a9a07f72489b57e365c304ba5231b06ef86347e52fde4970c01b992d5eb",
-   "size": 6835126,
+   "sha256": "35580d47ec374d68f69dc5838fa54d8c489aff878a67a9cd11c9bc0d0d5e36d3",
+   "size": 7111411,
    "rows": 452654,
    "columns": [
     "household_id",
@@ -505,6 +519,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -531,8 +547,8 @@
    ]
   },
   "continuous-person-2019": {
-   "sha256": "7d2c9400341128921963f87de19b989242a4c6a44a27903f2a3c11ea354d6c37",
-   "size": 6712362,
+   "sha256": "65150b03469631b6f24a24eefbbc669dd9c8676552bc1cfc78500f8273b77df6",
+   "size": 6985197,
    "rows": 443790,
    "columns": [
     "household_id",
@@ -546,6 +562,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -572,8 +590,8 @@
    ]
   },
   "continuous-person-2020": {
-   "sha256": "ba5e88882038ffefa3d0cfb4f17f4bb60a8985d90d29ca5bd384b8776d4fe7fa",
-   "size": 5427718,
+   "sha256": "bdaa67668985bafcef2bf3aca0fc48555b028279fcc0506f9a78d77a50deb39b",
+   "size": 5636803,
    "rows": 355436,
    "columns": [
     "household_id",
@@ -587,6 +605,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -613,8 +633,8 @@
    ]
   },
   "continuous-person-2021": {
-   "sha256": "4687a19e801a0240bd1d0780c652492e8c9dec04c29b5d3d8d5e54ad14609c85",
-   "size": 5066094,
+   "sha256": "69d0e3dcfd76d458c1963ef9fe3850d52998340a38af2cf02becdefaa2d5d906",
+   "size": 5265260,
    "rows": 335100,
    "columns": [
     "household_id",
@@ -628,6 +648,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -654,8 +676,8 @@
    ]
   },
   "continuous-person-2022": {
-   "sha256": "0162b8c63e51ef83b3d84c378009cd6ee6f7025554169b712e1d36fcdb328341",
-   "size": 5838534,
+   "sha256": "f7947820469ee4dc67367d0f37127c4b1499fce5fbdb0c13ea38f0f0dc54624c",
+   "size": 6072389,
    "rows": 376821,
    "columns": [
     "household_id",
@@ -669,6 +691,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -695,8 +719,8 @@
    ]
   },
   "continuous-person-2023": {
-   "sha256": "84fcb93b2dfdf843c1fcd825b4d21385337e01cd22a0b64fbbc93c4ce053c8b4",
-   "size": 5990733,
+   "sha256": "35d1c54916b554d5befa182b6bf8e8c1bf962151c71bbe1da12824d0154aa23a",
+   "size": 6228960,
    "rows": 383049,
    "columns": [
     "household_id",
@@ -710,6 +734,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -736,8 +762,8 @@
    ]
   },
   "continuous-person-2024": {
-   "sha256": "3278192ffa0834a990c5bbc57601ef46380668897ecd41585531b0923fa4d835",
-   "size": 6047490,
+   "sha256": "a94d5b73abb9e7e16765184577b4b5d482a7a5a39b940d6788027d7303a96434",
+   "size": 6288332,
    "rows": 381815,
    "columns": [
     "household_id",
@@ -751,6 +777,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -777,8 +805,8 @@
    ]
   },
   "continuous-person-2025": {
-   "sha256": "52ee4f19757e482466f5930e687e6948c5283546879478b2f6f7b8d2f7ec5109",
-   "size": 6393005,
+   "sha256": "a9fa382ad78ea283ff1e7b49ddd8c660f8820a1ba9c2618d2574416bef295323",
+   "size": 6652807,
    "rows": 408364,
    "columns": [
     "household_id",
@@ -792,6 +820,8 @@
     "education_years",
     "occupation_week",
     "occupation_secondary",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -1225,8 +1255,8 @@
    ]
   },
   "person-1976": {
-   "sha256": "c9035d39164d178833d8c7bb5a2f2d2b194395c63ed88fa56c384cfa4939c2ab",
-   "size": 2649644,
+   "sha256": "f7257b45b8a60e0e46cf0f01b99d6d50bcd0320021d8f876a27e428f8c3ae05d",
+   "size": 3037478,
    "rows": 393869,
    "columns": [
     "household_id",
@@ -1245,6 +1275,9 @@
     "income_work_main",
     "income_work_other",
     "income_work",
+    "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1255,8 +1288,8 @@
    ]
   },
   "person-1977": {
-   "sha256": "7815fa584c4970326f66239c803c7e1abe291a97e70eb2b1f9613f3618cc782e",
-   "size": 3939273,
+   "sha256": "90a7bf22e975f0c5c2e8e23acd57c2c3095a49de84e56568eab1f6408e81c84f",
+   "size": 4431009,
    "rows": 498679,
    "columns": [
     "household_id",
@@ -1279,6 +1312,9 @@
     "income_work_main",
     "income_work_other",
     "income_work",
+    "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "education_years",
@@ -1289,8 +1325,8 @@
    ]
   },
   "person-1978": {
-   "sha256": "45aa3863a61d5bee4e57b93d2690cd892bfd7ee385d2b2b7c8d04cc7bee6bb35",
-   "size": 4878727,
+   "sha256": "adea24023b58a276a8a5dc1f0095019d099c03abaa8f58e230181febe0afb074",
+   "size": 5167584,
    "rows": 534109,
    "columns": [
     "household_id",
@@ -1314,6 +1350,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "education_years",
@@ -1325,8 +1363,8 @@
    ]
   },
   "person-1979": {
-   "sha256": "8c0671aeb9c34187d62e29f8ff8984ed777f244385e2948ea92852b3fb119e33",
-   "size": 4003879,
+   "sha256": "cbb84b19495a11ec0e45c209b46515447decb84f42f3827abc876993a26f480a",
+   "size": 4241384,
    "rows": 437564,
    "columns": [
     "household_id",
@@ -1348,6 +1386,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "education_years",
@@ -1359,8 +1399,8 @@
    ]
   },
   "person-1981": {
-   "sha256": "56da5ba3440cfa93e3bf209394d8a4dc58325416ac26fc2ef6e0c9305ae7d3c4",
-   "size": 4108323,
+   "sha256": "3e50bd9e42c08159d49ec54e989c556694064ed0d1c4879211ef45eb04399801",
+   "size": 4369949,
    "rows": 482611,
    "columns": [
     "household_id",
@@ -1381,6 +1421,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "education_years",
@@ -1392,8 +1434,8 @@
    ]
   },
   "person-1982": {
-   "sha256": "f0e927b0ef60f002edd7e2a2494fdd6c9788f3d3558dffa004ad8c475124b910",
-   "size": 4638147,
+   "sha256": "07f69575fcdf5723e3ea2baaf08523e58b8ed02a90651987d7024b60d8a49219",
+   "size": 4921072,
    "rows": 507030,
    "columns": [
     "household_id",
@@ -1414,6 +1456,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1426,8 +1470,8 @@
    ]
   },
   "person-1983": {
-   "sha256": "a99b0acf3e1f07cc07afd055f25455251f5705e0865d7af585b939c0e64903d0",
-   "size": 4929968,
+   "sha256": "c14397d64a33154dc93a798eafbcc4e928413a10e25629de0499232d1a801077",
+   "size": 5212364,
    "rows": 512016,
    "columns": [
     "household_id",
@@ -1448,6 +1492,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "education_years",
@@ -1459,8 +1505,8 @@
    ]
   },
   "person-1984": {
-   "sha256": "0f582158548a718fa96249bbb5d9bed7b461388f1ca511aab721a5373121f181",
-   "size": 5196026,
+   "sha256": "91436f947add073d3c4600081d2019f008a2f981617bf0847fbcf81c336a9fe9",
+   "size": 5482640,
    "rows": 514866,
    "columns": [
     "household_id",
@@ -1481,6 +1527,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1494,8 +1542,8 @@
    ]
   },
   "person-1985": {
-   "sha256": "fcd2d8d153ac58dcf588644e0b4b51b41531bc02912fbbf50cdaca31a5cdbe85",
-   "size": 5039446,
+   "sha256": "4621f19455d40a92e02a9d904f2509fc0a6f368ffed833cce3e12947ea80ae13",
+   "size": 5335470,
    "rows": 523632,
    "columns": [
     "household_id",
@@ -1516,6 +1564,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1527,8 +1577,8 @@
    ]
   },
   "person-1986": {
-   "sha256": "6723f38f2952d355d72d7c52a83494e51a92d7005abb36d11873bc573da0890e",
-   "size": 2395561,
+   "sha256": "039814f641425122093adaf148584037e7331ac9faf8fc996b4414102d1b3146",
+   "size": 2562051,
    "rows": 289783,
    "columns": [
     "household_id",
@@ -1549,6 +1599,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1561,8 +1613,8 @@
    ]
   },
   "person-1987": {
-   "sha256": "9eff6b2a1cf60ddd47153b98d6e314702ae98fe2fba00130ccb557e413d01c4b",
-   "size": 2691687,
+   "sha256": "55c0b8c32ef6f16edc1c04d7d0e25d55eb5c27eb7d00b34082a03e3dd894b69f",
+   "size": 2866000,
    "rows": 299704,
    "columns": [
     "household_id",
@@ -1583,6 +1635,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1595,8 +1649,8 @@
    ]
   },
   "person-1988": {
-   "sha256": "f761d277ee5f4742521b5ddfa6f53ce7ee5cb68c75cedc34c48aed77a684c2e6",
-   "size": 2837884,
+   "sha256": "d958e0df551634dc0d4cd97c3cb2acc2ad86090904155d47a5e8f59577e8c304",
+   "size": 3011999,
    "rows": 298368,
    "columns": [
     "household_id",
@@ -1617,6 +1671,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1629,8 +1685,8 @@
    ]
   },
   "person-1989": {
-   "sha256": "41235bc68713e17098b9551b73df7231572c57c222d5d6d20deb4459a991ff60",
-   "size": 2648698,
+   "sha256": "f0aba4859143e0d51e9576cc213b2028e02bcf520ea9f02a529f458ac566d913",
+   "size": 2826953,
    "rows": 301312,
    "columns": [
     "household_id",
@@ -1651,6 +1707,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1663,8 +1721,8 @@
    ]
   },
   "person-1990": {
-   "sha256": "baf1f3917ea809312aaa319927a695ac261bd0b5f74a8864feb41ee4ffce88e9",
-   "size": 2898646,
+   "sha256": "ef9c0402a6a9da11a37b72ae4a8f67f4ad6b3128c304fdfa8b7ac144f71b0d63",
+   "size": 3080874,
    "rows": 306493,
    "columns": [
     "household_id",
@@ -1685,6 +1743,8 @@
     "income_work_other",
     "income_work",
     "occupation_week",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -1697,8 +1757,8 @@
    ]
   },
   "person-1992": {
-   "sha256": "460edaf0c7e95358a547d592f2bb4a921f577c92e5ee82d41ad04608b1ce5b1c",
-   "size": 3594234,
+   "sha256": "c1ee8dcbde70fc8e3e7e4abc124feaf7031b131b14dd1f4ce4deeb560ff41a91",
+   "size": 3790850,
    "rows": 317355,
    "columns": [
     "household_id",
@@ -1725,6 +1785,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -1740,8 +1802,8 @@
    ]
   },
   "person-1993": {
-   "sha256": "af4e2817e1f8ee05eb5c30241bddc0bdd26baea0dc598e2966e35e9339a60ade",
-   "size": 3608634,
+   "sha256": "3417e1f7eb998f05e20fcc07fae6599ffe71fc51850003da59c76ad01b1c6fb5",
+   "size": 3808439,
    "rows": 322205,
    "columns": [
     "household_id",
@@ -1768,6 +1830,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -1783,8 +1847,8 @@
    ]
   },
   "person-1995": {
-   "sha256": "f186155ce83188d3be3bedd16a23be7e5d108397bf4c4e83290d4ec1aad2a40c",
-   "size": 3307430,
+   "sha256": "e3bfb510692e885315642d64256121cb26b3338cd178889b325f3fa75e36bd58",
+   "size": 3517466,
    "rows": 334263,
    "columns": [
     "household_id",
@@ -1811,6 +1875,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -1826,8 +1892,8 @@
    ]
   },
   "person-1996": {
-   "sha256": "842bf8b06f44c0b718000dcc93c4815ea13f6b5f0ad3bef3d7802fdad4bfa19e",
-   "size": 3526273,
+   "sha256": "123ff670cc3bb0b061d1469735ebcfbe4a135006a9f9f960704008567b419773",
+   "size": 3730516,
    "rows": 331263,
    "columns": [
     "household_id",
@@ -1856,6 +1922,8 @@
     "occupation_previous",
     "occupation_first",
     "occupation_father",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -1872,8 +1940,8 @@
    ]
   },
   "person-1997": {
-   "sha256": "3894977528e1a746d10f94554f807d11f362f88d73b4e02d2abb9804e287f44a",
-   "size": 3500290,
+   "sha256": "23f914422da832e9e68a88a0f77e9f319f8338f0c1150e74e86fadfcdcc47836",
+   "size": 3714544,
    "rows": 346269,
    "columns": [
     "household_id",
@@ -1900,6 +1968,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -1916,8 +1986,8 @@
    ]
   },
   "person-1998": {
-   "sha256": "daba77f9035a482a79a46e6c0838d670347a5d36962c94e4c2168eee282284de",
-   "size": 3508476,
+   "sha256": "20e307cd63fb3c0a872f0b7006ed87a1329e87ddeabee3caa5cc8a20946a70ee",
+   "size": 3721412,
    "rows": 344975,
    "columns": [
     "household_id",
@@ -1944,6 +2014,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -1960,8 +2032,8 @@
    ]
   },
   "person-1999": {
-   "sha256": "6164f2a03a6e3ba83b7987cf9ee9f74b2a9c037f235113b1b4e56465fb5eda1b",
-   "size": 3622036,
+   "sha256": "baa74c0a0dcff57935afba6201bf5650fad56b83c90ae0e95729e03284a14de8",
+   "size": 3840969,
    "rows": 352393,
    "columns": [
     "household_id",
@@ -1988,6 +2060,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2004,8 +2078,8 @@
    ]
   },
   "person-2001": {
-   "sha256": "9274a72a558cc29930889ab1111adaad027f336dcaf22b4dbd664d4a01b36408",
-   "size": 3647993,
+   "sha256": "42cd24fdca5149bad180cd140e7bb26c3e866eabf17df50b611412c1ee095e67",
+   "size": 3883422,
    "rows": 378837,
    "columns": [
     "household_id",
@@ -2032,6 +2106,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "gender",
     "age",
     "race",
@@ -2045,8 +2121,8 @@
    ]
   },
   "person-2002": {
-   "sha256": "02e91e357d4de56c0c184c62af74d9a40f77830f6d47e2cb987699b12ff3b1ce",
-   "size": 4010662,
+   "sha256": "788285f16c8545810c0cab6f1df17820426a07a8ebe0cf176195f42371a4311c",
+   "size": 4252303,
    "rows": 385431,
    "columns": [
     "household_id",
@@ -2073,6 +2149,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2089,8 +2167,8 @@
    ]
   },
   "person-2003": {
-   "sha256": "28e59884a5371d201520e69401ae170367bf06ac0e04b02fcb1090c4f42ba292",
-   "size": 4070212,
+   "sha256": "0b1c950e4e16af02bb1cad9e2ed9240da991b55c0e08942cb122e6a3f57169c1",
+   "size": 4311324,
    "rows": 384834,
    "columns": [
     "household_id",
@@ -2117,6 +2195,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2133,8 +2213,8 @@
    ]
   },
   "person-2004": {
-   "sha256": "7151f57b4579254189b5a3bb89cb8050081ec9db97f6b75b4684ba68d7b14e3f",
-   "size": 4669888,
+   "sha256": "3206f1e9513f8b856de3d8eacc2cb6b3cd86c42ccbc43f64c9e880409c73187e",
+   "size": 4923246,
    "rows": 399354,
    "columns": [
     "household_id",
@@ -2161,6 +2241,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2178,8 +2260,8 @@
    ]
   },
   "person-2005": {
-   "sha256": "25027594829355cddf9ab5dfc182deee45547c3600a3475c769ba92bdd2d64d0",
-   "size": 4733423,
+   "sha256": "5518394417c6e5edbc9c094fd83598a70cc527ab6db0507fa088efc6908fb9ae",
+   "size": 4994907,
    "rows": 408148,
    "columns": [
     "household_id",
@@ -2206,6 +2288,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2223,8 +2307,8 @@
    ]
   },
   "person-2006": {
-   "sha256": "0e40736aa1abf3e2a4950ac99836461dbbc08d3a0644a59bb1b6c2b7ec341422",
-   "size": 4898327,
+   "sha256": "47401a2aebbf3fc33a2814510408d7c34dce4ad59fa5441c1421588fbbe1ab08",
+   "size": 5162489,
    "rows": 410241,
    "columns": [
     "household_id",
@@ -2251,6 +2335,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2268,8 +2354,8 @@
    ]
   },
   "person-2007": {
-   "sha256": "635b17d6975535a01ddc391e00c0dcc1c9edf12c3f633694423214cbe7aed411",
-   "size": 5158962,
+   "sha256": "c2694e00ce25ec94b1b703f7def7a544ccee68a3d0081c7c6608568c36a9f9d0",
+   "size": 5416871,
    "rows": 399964,
    "columns": [
     "household_id",
@@ -2296,6 +2382,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2314,8 +2402,8 @@
    ]
   },
   "person-2008": {
-   "sha256": "07de8e476f217857a2cf39bd61a96c4efa7aaf84e6b69bc187713462147498ad",
-   "size": 5214729,
+   "sha256": "f73e40b68aff3f44f51becd43f5999fe72df7bf5c4ee3c821f7c481f79589dd9",
+   "size": 5470622,
    "rows": 391868,
    "columns": [
     "household_id",
@@ -2342,6 +2430,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2360,8 +2450,8 @@
    ]
   },
   "person-2009": {
-   "sha256": "a3504debf5bc5f45b583d8d46114ffa897a23a703edc8c21ebac53b9f3dea273",
-   "size": 5386972,
+   "sha256": "2ab235c1f16042d9059c51a44204a1cdc98d84fa19b151510d0a766e5039f8e3",
+   "size": 5647667,
    "rows": 399387,
    "columns": [
     "household_id",
@@ -2388,6 +2478,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2406,8 +2498,8 @@
    ]
   },
   "person-2011": {
-   "sha256": "a608a03117092a60f21a41d8cd1e4ad00da36b8a05612cbd293b633c141db021",
-   "size": 4776993,
+   "sha256": "bb9b23c97711276cb781169a7c4406179c7a0b31f3cc2d7b5fd5d88216314eb8",
+   "size": 5008335,
    "rows": 358919,
    "columns": [
     "household_id",
@@ -2434,6 +2526,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2452,8 +2546,8 @@
    ]
   },
   "person-2012": {
-   "sha256": "e4bb063c560b52582bf05c61a129a42aff1df26b80863599bc1a80c8e414cf97",
-   "size": 4902619,
+   "sha256": "c8ff9d73f82dbdafd1651ab6f03ae2f6a324fe03a28deab38abd316e1cf86652",
+   "size": 5137719,
    "rows": 362451,
    "columns": [
     "household_id",
@@ -2480,6 +2574,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2498,8 +2594,8 @@
    ]
   },
   "person-2013": {
-   "sha256": "481de9c44994f0ac28edb5015c6de36d2d83f2d9083f95d6504582090248193b",
-   "size": 4906830,
+   "sha256": "ad64e48ec2f8ea9e66fb7a0c2282d2e37cca68af1a08e88c41f1eaa1e42d9638",
+   "size": 5140650,
    "rows": 362555,
    "columns": [
     "household_id",
@@ -2526,6 +2622,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2544,8 +2642,8 @@
    ]
   },
   "person-2014": {
-   "sha256": "1814be4ab8d381a573ada7ddcc37e072cfaa30a0144c4c931f25ab51f09b4e76",
-   "size": 5038513,
+   "sha256": "79b22611c060498aad55adc75517e8bd8bd244862bc03969f558cf2cdf06bcee",
+   "size": 5275706,
    "rows": 362627,
    "columns": [
     "household_id",
@@ -2572,6 +2670,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",
@@ -2590,8 +2690,8 @@
    ]
   },
   "person-2015": {
-   "sha256": "193cdc5b2351e3f2a90b15de896bb28731f73897103d436978d865c234e305a6",
-   "size": 4907815,
+   "sha256": "337e053d7815e35bd92441623d57a5dfb95ecee6b7b62986a453281ea2f3a662",
+   "size": 5134665,
    "rows": 356904,
    "columns": [
     "household_id",
@@ -2618,6 +2718,8 @@
     "occupation_year",
     "occupation_secondary",
     "occupation_previous",
+    "employment_position",
+    "social_class",
     "is_active",
     "is_occupied",
     "work_hours_class",

@@ -1,436 +1,436 @@
-code,name,description,group,source
-0,Ocupações maldefinidas,,,
-110,Oficiais das forças armadas,,0,ibge
-210,Graduados e praças das forças armadas,,0,ibge
-411,Oficiais de polícia militar,,0,ibge
-412,Graduados e praças da polícia militar,,0,ibge
-511,Oficiais de bombeiro militar,,0,ibge
-512,Graduados e praças do corpo de bombeiros,,0,ibge
-1111,Legisladores,,1,ibge
-1112,Dirigentes superiores da administração pública,,1,ibge
-1113,Chefes de pequenas populações,,1,ibge
-1114,Dirigentes de organizações que apresentam um interesse especial,,1,ibge
-1120,Diretores gerais e gerentes gerais,,1,ibge
-1211,Dirigentes financeiros,,1,ibge
-1212,Dirigentes de recursos humanos,,1,ibge
-1213,Dirigentes de políticas e planejamento,,1,ibge
-1219,Dirigentes de administração e de serviços não classificados anteriormente,,1,ibge
-1221,Dirigentes de vendas e comercialização,,1,ibge
-1222,Dirigentes de publicidade e relações públicas,,1,ibge
-1223,Dirigentes de pesquisa e desenvolvimento,,1,ibge
-1311,Dirigentes de produção agropecuária e silvicultura,,1,ibge
-1312,Dirigentes de produção da aquicultura e pesca,,1,ibge
-1321,Dirigentes de indústria de transformação,,1,ibge
-1322,Dirigentes de explorações de mineração,,1,ibge
-1323,Dirigentes de empresas de construção,,1,ibge
-1324,"Dirigentes de empresas de abastecimento, distribuição e afins",,1,ibge
-1330,Dirigentes de serviços de tecnologia da informação e comunicações,,1,ibge
-1341,Dirigentes de serviços de cuidados infantis,,1,ibge
-1342,Dirigentes de serviços de saúde,,1,ibge
-1343,Dirigentes de serviços de cuidado a pessoas idosas,,1,ibge
-1344,Dirigentes de serviços de bem-estar social,,1,ibge
-1345,Dirigentes de serviços de educação,,1,ibge
-1346,"Gerentes de sucursais de bancos, de serviços financeiros e de seguros",,1,ibge
-1349,Dirigentes e gerentes de serviços profissionais não classificados anteriormente,,1,ibge
-1411,Gerentes de hotéis,,1,ibge
-1412,Gerentes de restaurantes,,1,ibge
-1420,Gerentes de comércios atacadistas e varejistas,,1,ibge
-1431,"Gerentes de centros esportivos, de diversão e culturais",,1,ibge
-1439,Gerentes de serviços não classificados anteriormente,,1,ibge
-2111,Físicos e astrônomos,,2,ibge
-2112,Meteorologistas,,2,ibge
-2113,Químicos,,2,ibge
-2114,Geólogos e geofísicos,,2,ibge
-2120,"Matemáticos, atuários e estatísticos",,2,ibge
-2131,"Biólogos, botânicos, zoólogos e afins",,2,ibge
-2132,Agrônomos e afins,,2,ibge
-2133,Profissionais da proteção do meio ambiente,,2,ibge
-2141,Engenheiros industriais e de produção,,2,ibge
-2142,Engenheiros civis,,2,ibge
-2143,Engenheiros de meio ambiente,,2,ibge
-2144,Engenheiros mecânicos,,2,ibge
-2145,Engenheiros químicos,,2,ibge
-2146,"Engenheiros de minas, metalúrgicos e afins",,2,ibge
-2149,Engenheiros não classificados anteriormente,,2,ibge
-2151,Engenheiros eletricistas,,2,ibge
-2152,Engenheiros eletrônicos,,2,ibge
-2153,Engenheiros em telecomunicações,,2,ibge
-2161,Arquitetos de edificações,,2,ibge
-2162,Arquitetos paisagistas,,2,ibge
-2163,Desenhistas de produtos e vestuário,,2,ibge
-2164,Urbanistas e engenheiros de trânsito,,2,ibge
-2165,Cartógrafos e agrimensores,,2,ibge
-2166,Desenhistas gráficos e de multimídia,,2,ibge
-2211,Médicos gerais,,2,ibge
-2212,Médicos especialistas,,2,ibge
-2221,Profissionais de enfermagem,,2,ibge
-2222,Profissionais de partos,,2,ibge
-2230,Profissionais da medicina tradicional e alternativa,,2,ibge
-2240,Paramédicos,,2,ibge
-2250,Veterinários,,2,ibge
-2261,Dentistas,,2,ibge
-2262,Farmacêuticos,,2,ibge
-2263,Profissionais da saúde e da higiene laboral e ambiental,,2,ibge
-2264,Fisioterapeutas,,2,ibge
-2265,Dietistas e nutricionistas,,2,ibge
-2266,Fonoaudiólogos e logopedistas,,2,ibge
-2267,Optometristas,,2,ibge
-2269,Profissionais da saúde não classificados anteriormente,,2,ibge
-2310,Professores de universidades e do ensino superior,,2,ibge
-2320,Professores de formação profissional,,2,ibge
-2330,Professores do ensino médio,,2,ibge
-2341,Professores do ensino fundamental,,2,ibge
-2342,Professores do ensino pré-escolar,,2,ibge
-2351,Especialistas em métodos pedagógicos,,2,ibge
-2352,Educadores para necessidades especiais,,2,ibge
-2353,Outros professores de idiomas,,2,ibge
-2354,Outros professores de música,,2,ibge
-2355,Outros professores de artes,,2,ibge
-2356,Instrutores em tecnologias da informação,,2,ibge
-2359,Profissionais de ensino não classificados anteriormente,,2,ibge
-2411,Contadores,,2,ibge
-2412,Assessores financeiros e em investimentos,,2,ibge
-2413,Analistas financeiros,,2,ibge
-2421,Analistas de gestão e administração,,2,ibge
-2422,Especialistas em políticas de administração,,2,ibge
-2423,Especialistas em políticas e serviços de pessoal e afins,,2,ibge
-2424,Especialistas em formação de pessoal,,2,ibge
-2431,Profissionais da publicidade e da comercialização,,2,ibge
-2432,Profissionais de relações públicas,,2,ibge
-2433,Profissionais de vendas técnicas e médicas (exclusive tic),,2,ibge
-2434,Profissionais de vendas de tecnologia da informação e comunicações,,2,ibge
-2511,Analistas de sistemas,,2,ibge
-2512,Desenvolvedores de programas e aplicativos (software),,2,ibge
-2513,Desenvolvedores de páginas de internet (web) e multimídia,,2,ibge
-2514,Programadores de aplicações,,2,ibge
-2519,Desenvolvedores e analistas de programas e aplicativos (software) e multimídia não classificados anteriormente,,2,ibge
-2521,Desenhistas e administradores de bases de dados,,2,ibge
-2522,Administradores de sistemas,,2,ibge
-2523,Profissionais em rede de computadores,,2,ibge
-2529,Especialistas em base de dados e em redes de computadores não classificados anteriormente,,2,ibge
-2611,Advogados e juristas,,2,ibge
-2612,Juízes,,2,ibge
-2619,Profissionais em direito não classificados anteriormente,,2,ibge
-2621,Arquivologistas e curadores de museus,,2,ibge
-2622,"Bibliotecários, documentaristas e afins",,2,ibge
-2631,Economistas,,2,ibge
-2632,"Sociólogos, antropólogos e afins",,2,ibge
-2633,"Filósofos, historiadores e especialistas em ciência política",,2,ibge
-2634,Psicólogos,,2,ibge
-2635,Assistentes sociais,,2,ibge
-2636,"Ministros de cultos religiosos, missionários e afins",,2,ibge
-2641,Escritores,,2,ibge
-2642,Jornalistas,,2,ibge
-2643,"Tradutores, intérpretes e linguistas",,2,ibge
-2651,Artistas plásticos,,2,ibge
-2652,"Músicos, cantores e compositores",,2,ibge
-2653,Bailarinos e coreógrafos,,2,ibge
-2654,"Diretores de cinema, de teatro e afins",,2,ibge
-2655,Atores,,2,ibge
-2656,"Locutores de rádio, televisão e outros meios de comunicação",,2,ibge
-2659,Artistas criativos e interpretativos não classificados anteriormente,,2,ibge
-3111,Técnicos em ciências físicas e químicas,,3,ibge
-3112,Técnicos em engenharia civil,,3,ibge
-3113,Eletrotécnicos,,3,ibge
-3114,Técnicos em eletrônica,,3,ibge
-3115,Técnicos em engenharia mecânica,,3,ibge
-3116,Técnicos em química industrial,,3,ibge
-3117,Técnicos em engenharia de minas e metalurgia,,3,ibge
-3118,Desenhistas e projetistas técnicos,,3,ibge
-3119,Técnicos em ciências físicas e da engenharia não classificados anteriormente,,3,ibge
-3121,Supervisores da mineração,,3,ibge
-3122,Supervisores de indústrias de transformação,,3,ibge
-3123,Supervisores da construção,,3,ibge
-3131,Operadores de instalações de produção de energia,,3,ibge
-3132,"Operadores de incineradores, instalações de tratamento de água e afins",,3,ibge
-3133,Controladores de instalações de processamento de produtos químicos,,3,ibge
-3134,Operadores de instalações de refino de petróleo e gás natural,,3,ibge
-3135,Controladores de processos de produção de metais,,3,ibge
-3139,Técnicos em controle de processos não classificados anteriormente,,3,ibge
-3141,Técnicos e profissionais de nível médio em ciências biológicas (exclusive da medicina),,3,ibge
-3142,Técnicos agropecuários,,3,ibge
-3143,Técnicos florestais,,3,ibge
-3151,Oficiais maquinistas em navegação,,3,ibge
-3152,"Capitães, oficiais de coberta e práticos",,3,ibge
-3153,Pilotos de aviação e afins,,3,ibge
-3154,Controladores de tráfego aéreo,,3,ibge
-3155,Técnicos em segurança aeronáutica,,3,ibge
-3211,Técnicos em aparelhos de diagnóstico e tratamento médico,,3,ibge
-3212,Técnicos de laboratórios médicos,,3,ibge
-3213,Técnicos e assistentes farmacêuticos,,3,ibge
-3214,Técnicos de próteses médicas e dentárias,,3,ibge
-3221,Profissionais de nível médio de enfermagem,,3,ibge
-3222,Profissionais de nível médio de partos,,3,ibge
-3230,Profissionais de nível médio de medicina tradicional e alternativa,,3,ibge
-3240,Técnicos e assistentes veterinários,,3,ibge
-3251,Dentistas auxiliares e ajudantes de odontologia,,3,ibge
-3252,Técnicos em documentação sanitária,,3,ibge
-3253,Trabalhadores comunitários da saúde,,3,ibge
-3254,Técnicos em optometria e ópticos,,3,ibge
-3255,Técnicos e assistentes fisioterapeutas,,3,ibge
-3256,assistentes de medicina,,3,ibge
-3257,"Inspetores de saúde laboral, ambiental e afins",,3,ibge
-3258,Ajudantes de ambulâncias,,3,ibge
-3259,Profissionais de nível médio da saúde não classificados anteriormente,,3,ibge
-3311,"Agentes e corretores de bolsa, câmbio e outros serviços financeiros",,3,ibge
-3312,Agentes de empréstimos e financiamento,,3,ibge
-3313,Contabilistas e guarda livros,,3,ibge
-3314,"Profissionais de nível médio de serviços estatísticos, matemáticos e afins",,3,ibge
-3315,Avaliadores,,3,ibge
-3321,Agentes de seguros,,3,ibge
-3322,Representantes comerciais,,3,ibge
-3323,Agentes de compras,,3,ibge
-3324,Corretores de comercialização,,3,ibge
-3331,Despachantes aduaneiros,,3,ibge
-3332,Organizadores de conferências e eventos,,3,ibge
-3333,Agentes de emprego e agenciadores de mão de obra,,3,ibge
-3334,Agentes imobiliários,,3,ibge
-3339,Agentes de serviços comerciais não classificados anteriormente,,3,ibge
-3341,Supervisores de secretaria,,3,ibge
-3342,Secretários jurídicos,,3,ibge
-3343,Secretários executivos e administrativos,,3,ibge
-3344,Secretários de medicina,,3,ibge
-3351,Agentes aduaneiros e inspetores de fronteiras,,3,ibge
-3352,Agentes da administração tributária,,3,ibge
-3353,Agentes de serviços de seguridade social,,3,ibge
-3354,Agentes de serviços de expedição de licenças e permissões,,3,ibge
-3355,Inspetores de polícia e detetives,,3,ibge
-3359,Agentes da administração pública para aplicação da lei e afins não classificados anteriormente,,3,ibge
-3411,Profissionais de nível médio do direito e serviços legais e afins,,3,ibge
-3412,Trabalhadores e assistentes sociais de nível médio,,3,ibge
-3413,Auxiliares leigos de religião,,3,ibge
-3421,Atletas e esportistas,,3,ibge
-3422,"Treinadores, instrutores e árbitros de atividades esportivas",,3,ibge
-3423,Instrutores de educação física e atividades recreativas,,3,ibge
-3431,Fotógrafos,,3,ibge
-3432,Desenhistas e decoradores de interiores,,3,ibge
-3433,"Técnicos em galerias de arte, museus e bibliotecas",,3,ibge
-3434,Chefes de cozinha,,3,ibge
-3435,Outros profissionais de nível médio em atividades culturais e artísticas,,3,ibge
-3511,Técnicos em operações de tecnologia da informação e das comunicações,,3,ibge
-3512,Técnicos em assistência ao usuário de tecnologia da informação e das comunicações,,3,ibge
-3513,Técnicos de redes e sistemas de computadores,,3,ibge
-3514,Técnicos da web,,3,ibge
-3521,Técnicos de radiodifusão e gravação audiovisual,,3,ibge
-3522,Técnicos de engenharia de telecomunicações,,3,ibge
-4110,Escriturários gerais,,4,ibge
-4120,Secretários (geral),,4,ibge
-4131,Operadores de máquinas de processamento de texto e mecanógrafos,,4,ibge
-4132,Operadores de entrada de dados,,4,ibge
-4211,Caixas de banco e afins,,4,ibge
-4212,Coletores de apostas e de jogos,,4,ibge
-4213,Trabalhadores em escritórios de empréstimos e penhor,,4,ibge
-4214,Cobradores e afins,,4,ibge
-4221,Trabalhadores de agências de viagem,,4,ibge
-4222,Trabalhadores de centrais de atendimento,,4,ibge
-4223,Telefonistas,,4,ibge
-4224,Recepcionistas de hotéis,,4,ibge
-4225,Trabalhadores dos serviços de informações,,4,ibge
-4226,Recepcionistas em geral,,4,ibge
-4227,Entrevistadores de pesquisas de mercado,,4,ibge
-4229,Trabalhadores de serviços de informação ao cliente não classificados anteriormente,,4,ibge
-4311,Trabalhadores de contabilidade e cálculo de custos,,4,ibge
-4312,"Trabalhadores de serviços estatísticos, financeiros e de seguros",,4,ibge
-4313,Trabalhadores encarregados de folha de pagamento,,4,ibge
-4321,Trabalhadores de controle de abastecimento e estoques,,4,ibge
-4322,Trabalhadores de serviços de apoio à produção,,4,ibge
-4323,Trabalhadores de serviços de transporte,,4,ibge
-4411,Trabalhadores de bibliotecas,,4,ibge
-4412,Trabalhadores de serviços de correios,,4,ibge
-4413,"Codificadores de dados, revisores de provas de impressão e afins",,4,ibge
-4414,Outros escreventes,,4,ibge
-4415,Trabalhadores de arquivos,,4,ibge
-4416,Trabalhadores do serviço de pessoal,,4,ibge
-4419,Trabalhadores de apoio administrativo não classificados anteriormente,,4,ibge
-5111,Auxiliares de serviço de bordo,,5,ibge
-5112,Fiscais e cobradores de transportes públicos,,5,ibge
-5113,Guias de turismo,,5,ibge
-5120,Cozinheiros,,5,ibge
-5131,Garçons,,5,ibge
-5132,atendentes de bar,,5,ibge
-5141,Cabeleireiros,,5,ibge
-5142,Especialistas em tratamento de beleza e afins,,5,ibge
-5151,"Supervisores de manutenção e limpeza de edifícios em escritórios, hotéis e estabelecimentos",,5,ibge
-5152,Governantas e mordomos domésticos,,5,ibge
-5153,Porteiros e zeladores,,5,ibge
-5161,"Astrólogos, adivinhos e afins",,5,ibge
-5162,Acompanhantes e criados particulares,,5,ibge
-5163,Trabalhadores de funerárias e embalsamadores,,5,ibge
-5164,Cuidadores de animais,,5,ibge
-5165,Instrutores de autoescola,,5,ibge
-5168,Trabalhadores do sexo,,5,ibge
-5169,Trabalhadores de serviços pessoais não classificados anteriormente,,5,ibge
-5211,Vendedores de quiosques e postos de mercados,,5,ibge
-5212,Vendedores ambulantes de serviços de alimentação,,5,ibge
-5221,Comerciantes de lojas,,5,ibge
-5222,Supervisores de lojas,,5,ibge
-5223,Balconistas e vendedores de lojas,,5,ibge
-5230,Caixas e expedidores de bilhetes,,5,ibge
-5241,"Modelos de moda, arte e publicidade",,5,ibge
-5242,Demonstradores de lojas,,5,ibge
-5243,Vendedores a domicilio,,5,ibge
-5244,Vendedores por telefone,,5,ibge
-5245,Frentistas de posto de gasolina,,5,ibge
-5246,Balconistas dos serviços de alimentação,,5,ibge
-5249,Vendedores não classificados anteriormente,,5,ibge
-5311,Cuidadores de crianças,,5,ibge
-5312,Ajudantes de professores,,5,ibge
-5321,Trabalhadores de cuidados pessoais em instituições,,5,ibge
-5322,Trabalhadores de cuidados pessoais a domicílios,,5,ibge
-5329,Trabalhadores de cuidados pessoais nos serviços de saúde não classificados anteriormente,,5,ibge
-5411,Bombeiros,,5,ibge
-5412,Policiais,,5,ibge
-5413,Guardiões de presídios,,5,ibge
-5414,Guardas de segurança,,5,ibge
-5419,Trabalhadores dos serviços de proteção e segurança não classificados anteriormente,,5,ibge
-6111,"Agricultores e trabalhadores qualificados em atividades da agricultura (exclusive hortas, viveiros e jardins)",,6,ibge
-6112,"Agricultores e trabalhadores qualificados no cultivo de hortas, viveiros e jardins",,6,ibge
-6114,Agricultores e trabalhadores qualificados de cultivos mistos,,6,ibge
-6121,Criadores de gado e trabalhadores qualificados da criação de gado,,6,ibge
-6122,Avicultores e trabalhadores qualificados da avicultura,,6,ibge
-6123,"Apicultores, sericicultores e trabalhadores qualificados da apicultura e sericicultura",,6,ibge
-6129,Outros criadores e trabalhadores qualificados da pecuária não classificados anteriormente,,6,ibge
-6130,Produtores e trabalhadores qualificados de exploração agropecuária mista,,6,ibge
-6210,Trabalhadores florestais qualificados e afins,,6,ibge
-6221,Trabalhadores da aquicultura,,6,ibge
-6224,Caçadores,,6,ibge
-6225,Pescadores,,6,ibge
-7111,Construtores de casas,,7,ibge
-7112,Pedreiros,,7,ibge
-7113,"Canteiros, cortadores e gravadores de pedras",,7,ibge
-7114,Trabalhadores em cimento e concreto armado,,7,ibge
-7115,Carpinteiros,,7,ibge
-7119,Outros trabalhadores qualificados e operários da construção não classificados anteriormente,,7,ibge
-7121,Telhadores,,7,ibge
-7122,"Aplicadores de revestimentos cerâmicos, pastilhas, pedras e madeiras",,7,ibge
-7123,Gesseiros,,7,ibge
-7124,Instaladores de material isolante térmico e acústico,,7,ibge
-7125,Vidraceiros,,7,ibge
-7126,Bombeiros e encanadores,,7,ibge
-7127,Mecânicos-instaladores de sistemas de refrigeração e climatização,,7,ibge
-7131,Pintores e empapeladores,,7,ibge
-7132,Lustradores,,7,ibge
-7133,Limpadores de fachadas,,7,ibge
-7211,Moldadores de metal e macheiros,,7,ibge
-7212,Soldadores e oxicortadores,,7,ibge
-7213,Chapistas e caldeireiros,,7,ibge
-7214,Montadores de estruturas metálicas,,7,ibge
-7215,Aparelhadores e emendadores de cabos,,7,ibge
-7221,Ferreiros e forjadores,,7,ibge
-7222,Ferramenteiros e afins,,7,ibge
-7223,Reguladores e operadores de máquinas-ferramentas,,7,ibge
-7224,Polidores de metais e afiadores de ferramentas,,7,ibge
-7231,Mecânicos e reparadores de veículos a motor,,7,ibge
-7232,Mecânicos e reparadores de motores de avião,,7,ibge
-7233,Mecânicos e reparadores de máquinas agrícolas e industriais,,7,ibge
-7234,Reparadores de bicicletas e afins,,7,ibge
-7311,Mecânicos e reparadores de instrumentos de precisão,,7,ibge
-7312,Confeccionadores e afinadores de instrumentos musicais,,7,ibge
-7313,"Joalheiros e lapidadores de gemas, artesãos de metais preciosos e semipreciosos",,7,ibge
-7314,Ceramistas e afins (preparação e fabricação),,7,ibge
-7315,"Cortadores, polidores, jateadores e gravadores de vidros e afins",,7,ibge
-7316,"Redatores de cartazes, pintores decorativos e gravadores",,7,ibge
-7317,"Artesãos de pedra, madeira, vime e materiais semelhantes",,7,ibge
-7318,"Artesãos de tecidos, couros e materiais semelhantes",,7,ibge
-7319,Artesãos não classificados anteriormente,,7,ibge
-7321,Trabalhadores da pré-impressão gráfica,,7,ibge
-7322,Impressores,,7,ibge
-7323,Encadernadores e afins,,7,ibge
-7411,Eletricistas de obras e afins,,7,ibge
-7412,Mecânicos e ajustadores eletricistas,,7,ibge
-7413,Instaladores e reparadores de linhas elétricas,,7,ibge
-7421,Mecânicos e reparadores em eletrônica,,7,ibge
-7422,Instaladores e reparadores em tecnologias da informação e comunicações,,7,ibge
-7511,Magarefes e afins,,7,ibge
-7512,"Padeiros, confeiteiros e afins",,7,ibge
-7513,Trabalhadores da pasteurização do leite e fabricação de laticínios e afins,,7,ibge
-7514,"Trabalhadores da conservação de frutas, legumes e similares",,7,ibge
-7515,Trabalhadores da degustação e classificação de alimentos e bebidas,,7,ibge
-7516,Trabalhadores qualificados da preparação do fumo e seus produtos,,7,ibge
-7521,Trabalhadores de tratamento e preparação da madeira,,7,ibge
-7522,Marceneiros e afins,,7,ibge
-7523,Operadores de máquinas de lavrar madeira,,7,ibge
-7531,"Alfaiates, modistas, chapeleiros e peleteiros",,7,ibge
-7532,Trabalhadores qualificados da preparação da confecção de roupas,,7,ibge
-7533,"Costureiros, bordadeiros e afins",,7,ibge
-7534,"Tapeceiros, colchoeiros e afins",,7,ibge
-7535,Trabalhadores qualificados do tratamento de couros e peles,,7,ibge
-7536,Sapateiros e afins,,7,ibge
-7541,Trabalhadores subaquáticos,,7,ibge
-7542,Dinamitadores e detonadores,,7,ibge
-7543,Classificadores e provadores de produtos (exceto de bebidas e alimentos),,7,ibge
-7544,Fumigadores e outros controladores de pragas e ervas daninhas,,7,ibge
-7549,Outros trabalhadores qualificados e operários da indústria e do artesanato não classificados anteriormente,,7,ibge
-8111,Mineiros e operadores de máquinas e de instalações em minas e pedreiras,,8,ibge
-8112,Operadores de instalações de processamento de minerais e rochas,,8,ibge
-8113,Perfuradores e sondadores de poços e afins,,8,ibge
-8114,"Operadores de máquinas para fabricar cimento, pedras e outros produtos minerais",,8,ibge
-8121,Operadores de instalações de processamento de metais,,8,ibge
-8122,"Operadores de máquinas polidoras, galvanizadoras e recobridoras de metais",,8,ibge
-8131,Operadores de instalações e máquinas de produtos químicos,,8,ibge
-8132,Operadores de máquinas para fabricar produtos fotográficos,,8,ibge
-8141,Operadores de máquinas para fabricar produtos de borracha,,8,ibge
-8142,Operadores de máquinas para fabricar produtos de material plástico,,8,ibge
-8143,Operadores de máquinas para fabricar produtos de papel,,8,ibge
-8151,"Operadores de máquinas de preparação de fibras, fiação e bobinamento de fios",,8,ibge
-8152,Operadores de teares e outras máquinas de tecelagem,,8,ibge
-8153,Operadores de máquinas de costura,,8,ibge
-8154,"Operadores de máquinas de branqueamento, tingimento e limpeza de tecidos",,8,ibge
-8155,Operadores de máquinas de processamento de couros e peles,,8,ibge
-8156,Operadores de máquinas para fabricação de calçados e afins,,8,ibge
-8157,"Operadores de máquinas de lavar, tingir e passar roupas",,8,ibge
-8159,Operadores de máquinas para fabricar produtos têxteis e artigos de couro e pele não classificados anteriormente,,8,ibge
-8160,Operadores de máquinas para elaborar alimentos e produtos afins,,8,ibge
-8171,Operadores de instalações para a preparação de pasta de papel e papel,,8,ibge
-8172,Operadores de instalações para processamento de madeira,,8,ibge
-8181,Operadores de instalações de vidraria e cerâmica,,8,ibge
-8182,Operadores de máquinas de vapor e caldeiras,,8,ibge
-8183,"Operadores de máquinas de embalagem, engarrafamento e etiquetagem",,8,ibge
-8189,Operadores de máquinas e de instalações fixas não classificados anteriormente,,8,ibge
-8211,Mecânicos montadores de maquinaria mecânica,,8,ibge
-8212,Montadores de equipamentos elétricos e eletrônicos,,8,ibge
-8219,Montadores não classificados anteriormente,,8,ibge
-8311,Maquinistas de locomotivas,,8,ibge
-8312,Guarda-freios e agentes de manobras,,8,ibge
-8321,Condutores de motocicletas,,8,ibge
-8322,"Condutores de automóveis, taxis e caminhonetes",,8,ibge
-8331,Condutores de ônibus e bondes,,8,ibge
-8332,Condutores de caminhões pesados,,8,ibge
-8341,Operadores de máquinas agrícolas e florestais móveis,,8,ibge
-8342,Operadores de máquinas de movimentação de terras e afins,,8,ibge
-8343,"Operadores de guindastes, gruas, aparatos de elevação e afins",,8,ibge
-8344,Operadores de empilhadeiras,,8,ibge
-8350,Marinheiros de coberta e afins,,8,ibge
-9111,Trabalhadores dos serviços domésticos em geral,,9,ibge
-9112,"Trabalhadores de limpeza de interior de edifícios, escritórios, hotéis e outros estabelecimentos",,9,ibge
-9121,Lavadeiros de roupas e passadeiros manuais,,9,ibge
-9122,Lavadores de veículos,,9,ibge
-9123,Limpadores de janelas,,9,ibge
-9129,Outros trabalhadores de limpeza,,9,ibge
-9211,Trabalhadores elementares da agricultura,,9,ibge
-9212,Trabalhadores elementares da pecuária,,9,ibge
-9213,Trabalhadores elementares da agropecuária,,9,ibge
-9214,Trabalhadores elementares da jardinagem e horticultura,,9,ibge
-9215,Trabalhadores florestais elementares,,9,ibge
-9216,Trabalhadores elementares da pesca e aquicultura,,9,ibge
-9311,Trabalhadores elementares de minas e pedreiras,,9,ibge
-9312,"Trabalhadores elementares de obras públicas e da manutenção de estradas, represas e similares",,9,ibge
-9313,Trabalhadores elementares da construção de edifícios,,9,ibge
-9321,empacotadores manuais,,9,ibge
-9329,Trabalhadores elementares da indústria de transformação não classificados anteriormente,,9,ibge
-9331,Condutores de veículos acionados a pedal ou a braços,,9,ibge
-9332,Condutores de veículos e máquinas de tração animal,,9,ibge
-9333,Carregadores,,9,ibge
-9334,Repositores de prateleiras,,9,ibge
-9411,Preparadores de comidas rápidas,,9,ibge
-9412,Ajudantes de cozinha,,9,ibge
-9510,Trabalhadores ambulantes dos serviços e afins,,9,ibge
-9520,Vendedores ambulantes (exclusive de serviços de alimentação),,9,ibge
-9611,Coletores de lixo e material reciclável,,9,ibge
-9612,Classificadores de resíduos,,9,ibge
-9613,Varredores e afins,,9,ibge
-9621,"Mensageiros, carregadores de bagagens e entregadores de encomendas",,9,ibge
-9622,Pessoas que realizam várias tarefas,,9,ibge
-9623,Coletores de dinheiro em máquinas automáticas de venda e leitores de medidores,,9,ibge
-9624,Carregadores de água e coletores de lenha,,9,ibge
-9629,Outras ocupações elementares não classificadas anteriormente,,9,ibge
+code,name,description,group,source,isco,isco_source
+0,Ocupações maldefinidas,,,,,
+110,Oficiais das forças armadas,,0,ibge,0110,ibge
+210,Graduados e praças das forças armadas,,0,ibge,0210,ibge
+411,Oficiais de polícia militar,,0,ibge,5412,pnad
+412,Graduados e praças da polícia militar,,0,ibge,5412,pnad
+511,Oficiais de bombeiro militar,,0,ibge,5411,pnad
+512,Graduados e praças do corpo de bombeiros,,0,ibge,5411,pnad
+1111,Legisladores,,1,ibge,1111,ibge
+1112,Dirigentes superiores da administração pública,,1,ibge,1112,ibge
+1113,Chefes de pequenas populações,,1,ibge,1113,ibge
+1114,Dirigentes de organizações que apresentam um interesse especial,,1,ibge,1114,ibge
+1120,Diretores gerais e gerentes gerais,,1,ibge,1120,ibge
+1211,Dirigentes financeiros,,1,ibge,1211,ibge
+1212,Dirigentes de recursos humanos,,1,ibge,1212,ibge
+1213,Dirigentes de políticas e planejamento,,1,ibge,1213,ibge
+1219,Dirigentes de administração e de serviços não classificados anteriormente,,1,ibge,1219,ibge
+1221,Dirigentes de vendas e comercialização,,1,ibge,1221,ibge
+1222,Dirigentes de publicidade e relações públicas,,1,ibge,1222,ibge
+1223,Dirigentes de pesquisa e desenvolvimento,,1,ibge,1223,ibge
+1311,Dirigentes de produção agropecuária e silvicultura,,1,ibge,1311,ibge
+1312,Dirigentes de produção da aquicultura e pesca,,1,ibge,1312,ibge
+1321,Dirigentes de indústria de transformação,,1,ibge,1321,ibge
+1322,Dirigentes de explorações de mineração,,1,ibge,1322,ibge
+1323,Dirigentes de empresas de construção,,1,ibge,1323,ibge
+1324,"Dirigentes de empresas de abastecimento, distribuição e afins",,1,ibge,1324,ibge
+1330,Dirigentes de serviços de tecnologia da informação e comunicações,,1,ibge,1330,ibge
+1341,Dirigentes de serviços de cuidados infantis,,1,ibge,1341,ibge
+1342,Dirigentes de serviços de saúde,,1,ibge,1342,ibge
+1343,Dirigentes de serviços de cuidado a pessoas idosas,,1,ibge,1343,ibge
+1344,Dirigentes de serviços de bem-estar social,,1,ibge,1344,ibge
+1345,Dirigentes de serviços de educação,,1,ibge,1345,ibge
+1346,"Gerentes de sucursais de bancos, de serviços financeiros e de seguros",,1,ibge,1346,ibge
+1349,Dirigentes e gerentes de serviços profissionais não classificados anteriormente,,1,ibge,1349,ibge
+1411,Gerentes de hotéis,,1,ibge,1411,ibge
+1412,Gerentes de restaurantes,,1,ibge,1412,ibge
+1420,Gerentes de comércios atacadistas e varejistas,,1,ibge,1420,ibge
+1431,"Gerentes de centros esportivos, de diversão e culturais",,1,ibge,1431,ibge
+1439,Gerentes de serviços não classificados anteriormente,,1,ibge,1439,ibge
+2111,Físicos e astrônomos,,2,ibge,2111,ibge
+2112,Meteorologistas,,2,ibge,2112,ibge
+2113,Químicos,,2,ibge,2113,ibge
+2114,Geólogos e geofísicos,,2,ibge,2114,ibge
+2120,"Matemáticos, atuários e estatísticos",,2,ibge,2120,ibge
+2131,"Biólogos, botânicos, zoólogos e afins",,2,ibge,2131,ibge
+2132,Agrônomos e afins,,2,ibge,2132,ibge
+2133,Profissionais da proteção do meio ambiente,,2,ibge,2133,ibge
+2141,Engenheiros industriais e de produção,,2,ibge,2141,ibge
+2142,Engenheiros civis,,2,ibge,2142,ibge
+2143,Engenheiros de meio ambiente,,2,ibge,2143,ibge
+2144,Engenheiros mecânicos,,2,ibge,2144,ibge
+2145,Engenheiros químicos,,2,ibge,2145,ibge
+2146,"Engenheiros de minas, metalúrgicos e afins",,2,ibge,2146,ibge
+2149,Engenheiros não classificados anteriormente,,2,ibge,2149,ibge
+2151,Engenheiros eletricistas,,2,ibge,2151,ibge
+2152,Engenheiros eletrônicos,,2,ibge,2152,ibge
+2153,Engenheiros em telecomunicações,,2,ibge,2153,ibge
+2161,Arquitetos de edificações,,2,ibge,2161,ibge
+2162,Arquitetos paisagistas,,2,ibge,2162,ibge
+2163,Desenhistas de produtos e vestuário,,2,ibge,2163,ibge
+2164,Urbanistas e engenheiros de trânsito,,2,ibge,2164,ibge
+2165,Cartógrafos e agrimensores,,2,ibge,2165,ibge
+2166,Desenhistas gráficos e de multimídia,,2,ibge,2166,ibge
+2211,Médicos gerais,,2,ibge,2211,ibge
+2212,Médicos especialistas,,2,ibge,2212,ibge
+2221,Profissionais de enfermagem,,2,ibge,2221,ibge
+2222,Profissionais de partos,,2,ibge,2222,ibge
+2230,Profissionais da medicina tradicional e alternativa,,2,ibge,2230,ibge
+2240,Paramédicos,,2,ibge,2240,ibge
+2250,Veterinários,,2,ibge,2250,ibge
+2261,Dentistas,,2,ibge,2261,ibge
+2262,Farmacêuticos,,2,ibge,2262,ibge
+2263,Profissionais da saúde e da higiene laboral e ambiental,,2,ibge,2263,ibge
+2264,Fisioterapeutas,,2,ibge,2264,ibge
+2265,Dietistas e nutricionistas,,2,ibge,2265,ibge
+2266,Fonoaudiólogos e logopedistas,,2,ibge,2266,ibge
+2267,Optometristas,,2,ibge,2267,ibge
+2269,Profissionais da saúde não classificados anteriormente,,2,ibge,2269,ibge
+2310,Professores de universidades e do ensino superior,,2,ibge,2310,ibge
+2320,Professores de formação profissional,,2,ibge,2320,ibge
+2330,Professores do ensino médio,,2,ibge,2330,ibge
+2341,Professores do ensino fundamental,,2,ibge,2341,ibge
+2342,Professores do ensino pré-escolar,,2,ibge,2342,ibge
+2351,Especialistas em métodos pedagógicos,,2,ibge,2351,ibge
+2352,Educadores para necessidades especiais,,2,ibge,2352,ibge
+2353,Outros professores de idiomas,,2,ibge,2353,ibge
+2354,Outros professores de música,,2,ibge,2354,ibge
+2355,Outros professores de artes,,2,ibge,2355,ibge
+2356,Instrutores em tecnologias da informação,,2,ibge,2356,ibge
+2359,Profissionais de ensino não classificados anteriormente,,2,ibge,2359,ibge
+2411,Contadores,,2,ibge,2411,ibge
+2412,Assessores financeiros e em investimentos,,2,ibge,2412,ibge
+2413,Analistas financeiros,,2,ibge,2413,ibge
+2421,Analistas de gestão e administração,,2,ibge,2421,ibge
+2422,Especialistas em políticas de administração,,2,ibge,2422,ibge
+2423,Especialistas em políticas e serviços de pessoal e afins,,2,ibge,2423,ibge
+2424,Especialistas em formação de pessoal,,2,ibge,2424,ibge
+2431,Profissionais da publicidade e da comercialização,,2,ibge,2431,ibge
+2432,Profissionais de relações públicas,,2,ibge,2432,ibge
+2433,Profissionais de vendas técnicas e médicas (exclusive tic),,2,ibge,2433,ibge
+2434,Profissionais de vendas de tecnologia da informação e comunicações,,2,ibge,2434,ibge
+2511,Analistas de sistemas,,2,ibge,2511,ibge
+2512,Desenvolvedores de programas e aplicativos (software),,2,ibge,2512,ibge
+2513,Desenvolvedores de páginas de internet (web) e multimídia,,2,ibge,2513,ibge
+2514,Programadores de aplicações,,2,ibge,2514,ibge
+2519,Desenvolvedores e analistas de programas e aplicativos (software) e multimídia não classificados anteriormente,,2,ibge,2519,ibge
+2521,Desenhistas e administradores de bases de dados,,2,ibge,2521,ibge
+2522,Administradores de sistemas,,2,ibge,2522,ibge
+2523,Profissionais em rede de computadores,,2,ibge,2523,ibge
+2529,Especialistas em base de dados e em redes de computadores não classificados anteriormente,,2,ibge,2529,ibge
+2611,Advogados e juristas,,2,ibge,2611,ibge
+2612,Juízes,,2,ibge,2612,ibge
+2619,Profissionais em direito não classificados anteriormente,,2,ibge,2619,ibge
+2621,Arquivologistas e curadores de museus,,2,ibge,2621,ibge
+2622,"Bibliotecários, documentaristas e afins",,2,ibge,2622,ibge
+2631,Economistas,,2,ibge,2631,ibge
+2632,"Sociólogos, antropólogos e afins",,2,ibge,2632,ibge
+2633,"Filósofos, historiadores e especialistas em ciência política",,2,ibge,2633,ibge
+2634,Psicólogos,,2,ibge,2634,ibge
+2635,Assistentes sociais,,2,ibge,2635,ibge
+2636,"Ministros de cultos religiosos, missionários e afins",,2,ibge,2636,ibge
+2641,Escritores,,2,ibge,2641,ibge
+2642,Jornalistas,,2,ibge,2642,ibge
+2643,"Tradutores, intérpretes e linguistas",,2,ibge,2643,ibge
+2651,Artistas plásticos,,2,ibge,2651,ibge
+2652,"Músicos, cantores e compositores",,2,ibge,2652,ibge
+2653,Bailarinos e coreógrafos,,2,ibge,2653,ibge
+2654,"Diretores de cinema, de teatro e afins",,2,ibge,2654,ibge
+2655,Atores,,2,ibge,2655,ibge
+2656,"Locutores de rádio, televisão e outros meios de comunicação",,2,ibge,2656,ibge
+2659,Artistas criativos e interpretativos não classificados anteriormente,,2,ibge,2659,ibge
+3111,Técnicos em ciências físicas e químicas,,3,ibge,3111,ibge
+3112,Técnicos em engenharia civil,,3,ibge,3112,ibge
+3113,Eletrotécnicos,,3,ibge,3113,ibge
+3114,Técnicos em eletrônica,,3,ibge,3114,ibge
+3115,Técnicos em engenharia mecânica,,3,ibge,3115,ibge
+3116,Técnicos em química industrial,,3,ibge,3116,ibge
+3117,Técnicos em engenharia de minas e metalurgia,,3,ibge,3117,ibge
+3118,Desenhistas e projetistas técnicos,,3,ibge,3118,ibge
+3119,Técnicos em ciências físicas e da engenharia não classificados anteriormente,,3,ibge,3119,ibge
+3121,Supervisores da mineração,,3,ibge,3121,ibge
+3122,Supervisores de indústrias de transformação,,3,ibge,3122,ibge
+3123,Supervisores da construção,,3,ibge,3123,ibge
+3131,Operadores de instalações de produção de energia,,3,ibge,3131,ibge
+3132,"Operadores de incineradores, instalações de tratamento de água e afins",,3,ibge,3132,ibge
+3133,Controladores de instalações de processamento de produtos químicos,,3,ibge,3133,ibge
+3134,Operadores de instalações de refino de petróleo e gás natural,,3,ibge,3134,ibge
+3135,Controladores de processos de produção de metais,,3,ibge,3135,ibge
+3139,Técnicos em controle de processos não classificados anteriormente,,3,ibge,3139,ibge
+3141,Técnicos e profissionais de nível médio em ciências biológicas (exclusive da medicina),,3,ibge,3141,ibge
+3142,Técnicos agropecuários,,3,ibge,3142,ibge
+3143,Técnicos florestais,,3,ibge,3143,ibge
+3151,Oficiais maquinistas em navegação,,3,ibge,3151,ibge
+3152,"Capitães, oficiais de coberta e práticos",,3,ibge,3152,ibge
+3153,Pilotos de aviação e afins,,3,ibge,3153,ibge
+3154,Controladores de tráfego aéreo,,3,ibge,3154,ibge
+3155,Técnicos em segurança aeronáutica,,3,ibge,3155,ibge
+3211,Técnicos em aparelhos de diagnóstico e tratamento médico,,3,ibge,3211,ibge
+3212,Técnicos de laboratórios médicos,,3,ibge,3212,ibge
+3213,Técnicos e assistentes farmacêuticos,,3,ibge,3213,ibge
+3214,Técnicos de próteses médicas e dentárias,,3,ibge,3214,ibge
+3221,Profissionais de nível médio de enfermagem,,3,ibge,3221,ibge
+3222,Profissionais de nível médio de partos,,3,ibge,3222,ibge
+3230,Profissionais de nível médio de medicina tradicional e alternativa,,3,ibge,3230,ibge
+3240,Técnicos e assistentes veterinários,,3,ibge,3240,ibge
+3251,Dentistas auxiliares e ajudantes de odontologia,,3,ibge,3251,ibge
+3252,Técnicos em documentação sanitária,,3,ibge,3252,ibge
+3253,Trabalhadores comunitários da saúde,,3,ibge,3253,ibge
+3254,Técnicos em optometria e ópticos,,3,ibge,3254,ibge
+3255,Técnicos e assistentes fisioterapeutas,,3,ibge,3255,ibge
+3256,assistentes de medicina,,3,ibge,3256,ibge
+3257,"Inspetores de saúde laboral, ambiental e afins",,3,ibge,3257,ibge
+3258,Ajudantes de ambulâncias,,3,ibge,3258,ibge
+3259,Profissionais de nível médio da saúde não classificados anteriormente,,3,ibge,3259,ibge
+3311,"Agentes e corretores de bolsa, câmbio e outros serviços financeiros",,3,ibge,3311,ibge
+3312,Agentes de empréstimos e financiamento,,3,ibge,3312,ibge
+3313,Contabilistas e guarda livros,,3,ibge,3313,ibge
+3314,"Profissionais de nível médio de serviços estatísticos, matemáticos e afins",,3,ibge,3314,ibge
+3315,Avaliadores,,3,ibge,3315,ibge
+3321,Agentes de seguros,,3,ibge,3321,ibge
+3322,Representantes comerciais,,3,ibge,3322,ibge
+3323,Agentes de compras,,3,ibge,3323,ibge
+3324,Corretores de comercialização,,3,ibge,3324,ibge
+3331,Despachantes aduaneiros,,3,ibge,3331,ibge
+3332,Organizadores de conferências e eventos,,3,ibge,3332,ibge
+3333,Agentes de emprego e agenciadores de mão de obra,,3,ibge,3333,ibge
+3334,Agentes imobiliários,,3,ibge,3334,ibge
+3339,Agentes de serviços comerciais não classificados anteriormente,,3,ibge,3339,ibge
+3341,Supervisores de secretaria,,3,ibge,3341,ibge
+3342,Secretários jurídicos,,3,ibge,3342,ibge
+3343,Secretários executivos e administrativos,,3,ibge,3343,ibge
+3344,Secretários de medicina,,3,ibge,3344,ibge
+3351,Agentes aduaneiros e inspetores de fronteiras,,3,ibge,3351,ibge
+3352,Agentes da administração tributária,,3,ibge,3352,ibge
+3353,Agentes de serviços de seguridade social,,3,ibge,3353,ibge
+3354,Agentes de serviços de expedição de licenças e permissões,,3,ibge,3354,ibge
+3355,Inspetores de polícia e detetives,,3,ibge,3355,ibge
+3359,Agentes da administração pública para aplicação da lei e afins não classificados anteriormente,,3,ibge,3359,ibge
+3411,Profissionais de nível médio do direito e serviços legais e afins,,3,ibge,3411,ibge
+3412,Trabalhadores e assistentes sociais de nível médio,,3,ibge,3412,ibge
+3413,Auxiliares leigos de religião,,3,ibge,3413,ibge
+3421,Atletas e esportistas,,3,ibge,3421,ibge
+3422,"Treinadores, instrutores e árbitros de atividades esportivas",,3,ibge,3422,ibge
+3423,Instrutores de educação física e atividades recreativas,,3,ibge,3423,ibge
+3431,Fotógrafos,,3,ibge,3431,ibge
+3432,Desenhistas e decoradores de interiores,,3,ibge,3432,ibge
+3433,"Técnicos em galerias de arte, museus e bibliotecas",,3,ibge,3433,ibge
+3434,Chefes de cozinha,,3,ibge,3434,ibge
+3435,Outros profissionais de nível médio em atividades culturais e artísticas,,3,ibge,3435,ibge
+3511,Técnicos em operações de tecnologia da informação e das comunicações,,3,ibge,3511,ibge
+3512,Técnicos em assistência ao usuário de tecnologia da informação e das comunicações,,3,ibge,3512,ibge
+3513,Técnicos de redes e sistemas de computadores,,3,ibge,3513,ibge
+3514,Técnicos da web,,3,ibge,3514,ibge
+3521,Técnicos de radiodifusão e gravação audiovisual,,3,ibge,3521,ibge
+3522,Técnicos de engenharia de telecomunicações,,3,ibge,3522,ibge
+4110,Escriturários gerais,,4,ibge,4110,ibge
+4120,Secretários (geral),,4,ibge,4120,ibge
+4131,Operadores de máquinas de processamento de texto e mecanógrafos,,4,ibge,4131,ibge
+4132,Operadores de entrada de dados,,4,ibge,4132,ibge
+4211,Caixas de banco e afins,,4,ibge,4211,ibge
+4212,Coletores de apostas e de jogos,,4,ibge,4212,ibge
+4213,Trabalhadores em escritórios de empréstimos e penhor,,4,ibge,4213,ibge
+4214,Cobradores e afins,,4,ibge,4214,ibge
+4221,Trabalhadores de agências de viagem,,4,ibge,4221,ibge
+4222,Trabalhadores de centrais de atendimento,,4,ibge,4222,ibge
+4223,Telefonistas,,4,ibge,4223,ibge
+4224,Recepcionistas de hotéis,,4,ibge,4224,ibge
+4225,Trabalhadores dos serviços de informações,,4,ibge,4225,ibge
+4226,Recepcionistas em geral,,4,ibge,4226,ibge
+4227,Entrevistadores de pesquisas de mercado,,4,ibge,4227,ibge
+4229,Trabalhadores de serviços de informação ao cliente não classificados anteriormente,,4,ibge,4229,ibge
+4311,Trabalhadores de contabilidade e cálculo de custos,,4,ibge,4311,ibge
+4312,"Trabalhadores de serviços estatísticos, financeiros e de seguros",,4,ibge,4312,ibge
+4313,Trabalhadores encarregados de folha de pagamento,,4,ibge,4313,ibge
+4321,Trabalhadores de controle de abastecimento e estoques,,4,ibge,4321,ibge
+4322,Trabalhadores de serviços de apoio à produção,,4,ibge,4322,ibge
+4323,Trabalhadores de serviços de transporte,,4,ibge,4323,ibge
+4411,Trabalhadores de bibliotecas,,4,ibge,4411,ibge
+4412,Trabalhadores de serviços de correios,,4,ibge,4412,ibge
+4413,"Codificadores de dados, revisores de provas de impressão e afins",,4,ibge,4413,ibge
+4414,Outros escreventes,,4,ibge,4414,ibge
+4415,Trabalhadores de arquivos,,4,ibge,4415,ibge
+4416,Trabalhadores do serviço de pessoal,,4,ibge,4416,ibge
+4419,Trabalhadores de apoio administrativo não classificados anteriormente,,4,ibge,4419,ibge
+5111,Auxiliares de serviço de bordo,,5,ibge,5111,ibge
+5112,Fiscais e cobradores de transportes públicos,,5,ibge,5112,ibge
+5113,Guias de turismo,,5,ibge,5113,ibge
+5120,Cozinheiros,,5,ibge,5120,ibge
+5131,Garçons,,5,ibge,5131,ibge
+5132,atendentes de bar,,5,ibge,5132,ibge
+5141,Cabeleireiros,,5,ibge,5141,ibge
+5142,Especialistas em tratamento de beleza e afins,,5,ibge,5142,ibge
+5151,"Supervisores de manutenção e limpeza de edifícios em escritórios, hotéis e estabelecimentos",,5,ibge,5151,ibge
+5152,Governantas e mordomos domésticos,,5,ibge,5152,ibge
+5153,Porteiros e zeladores,,5,ibge,5153,ibge
+5161,"Astrólogos, adivinhos e afins",,5,ibge,5161,ibge
+5162,Acompanhantes e criados particulares,,5,ibge,5162,ibge
+5163,Trabalhadores de funerárias e embalsamadores,,5,ibge,5163,ibge
+5164,Cuidadores de animais,,5,ibge,5164,ibge
+5165,Instrutores de autoescola,,5,ibge,5165,ibge
+5168,Trabalhadores do sexo,,5,ibge,5169,pnad
+5169,Trabalhadores de serviços pessoais não classificados anteriormente,,5,ibge,5169,ibge
+5211,Vendedores de quiosques e postos de mercados,,5,ibge,5211,ibge
+5212,Vendedores ambulantes de serviços de alimentação,,5,ibge,5212,ibge
+5221,Comerciantes de lojas,,5,ibge,5221,ibge
+5222,Supervisores de lojas,,5,ibge,5222,ibge
+5223,Balconistas e vendedores de lojas,,5,ibge,5223,ibge
+5230,Caixas e expedidores de bilhetes,,5,ibge,5230,ibge
+5241,"Modelos de moda, arte e publicidade",,5,ibge,5241,ibge
+5242,Demonstradores de lojas,,5,ibge,5242,ibge
+5243,Vendedores a domicilio,,5,ibge,5243,ibge
+5244,Vendedores por telefone,,5,ibge,5244,ibge
+5245,Frentistas de posto de gasolina,,5,ibge,5245,ibge
+5246,Balconistas dos serviços de alimentação,,5,ibge,5246,ibge
+5249,Vendedores não classificados anteriormente,,5,ibge,5249,ibge
+5311,Cuidadores de crianças,,5,ibge,5311,ibge
+5312,Ajudantes de professores,,5,ibge,5312,ibge
+5321,Trabalhadores de cuidados pessoais em instituições,,5,ibge,5321,ibge
+5322,Trabalhadores de cuidados pessoais a domicílios,,5,ibge,5322,ibge
+5329,Trabalhadores de cuidados pessoais nos serviços de saúde não classificados anteriormente,,5,ibge,5329,ibge
+5411,Bombeiros,,5,ibge,5411,ibge
+5412,Policiais,,5,ibge,5412,ibge
+5413,Guardiões de presídios,,5,ibge,5413,ibge
+5414,Guardas de segurança,,5,ibge,5414,ibge
+5419,Trabalhadores dos serviços de proteção e segurança não classificados anteriormente,,5,ibge,5419,ibge
+6111,"Agricultores e trabalhadores qualificados em atividades da agricultura (exclusive hortas, viveiros e jardins)",,6,ibge,6111,ibge
+6112,"Agricultores e trabalhadores qualificados no cultivo de hortas, viveiros e jardins",,6,ibge,6112,ibge
+6114,Agricultores e trabalhadores qualificados de cultivos mistos,,6,ibge,6114,ibge
+6121,Criadores de gado e trabalhadores qualificados da criação de gado,,6,ibge,6121,ibge
+6122,Avicultores e trabalhadores qualificados da avicultura,,6,ibge,6122,ibge
+6123,"Apicultores, sericicultores e trabalhadores qualificados da apicultura e sericicultura",,6,ibge,6123,ibge
+6129,Outros criadores e trabalhadores qualificados da pecuária não classificados anteriormente,,6,ibge,6129,ibge
+6130,Produtores e trabalhadores qualificados de exploração agropecuária mista,,6,ibge,6130,ibge
+6210,Trabalhadores florestais qualificados e afins,,6,ibge,6210,ibge
+6221,Trabalhadores da aquicultura,,6,ibge,6221,ibge
+6224,Caçadores,,6,ibge,6224,ibge
+6225,Pescadores,,6,ibge,6222,pnad
+7111,Construtores de casas,,7,ibge,7111,ibge
+7112,Pedreiros,,7,ibge,7112,ibge
+7113,"Canteiros, cortadores e gravadores de pedras",,7,ibge,7113,ibge
+7114,Trabalhadores em cimento e concreto armado,,7,ibge,7114,ibge
+7115,Carpinteiros,,7,ibge,7115,ibge
+7119,Outros trabalhadores qualificados e operários da construção não classificados anteriormente,,7,ibge,7119,ibge
+7121,Telhadores,,7,ibge,7121,ibge
+7122,"Aplicadores de revestimentos cerâmicos, pastilhas, pedras e madeiras",,7,ibge,7122,ibge
+7123,Gesseiros,,7,ibge,7123,ibge
+7124,Instaladores de material isolante térmico e acústico,,7,ibge,7124,ibge
+7125,Vidraceiros,,7,ibge,7125,ibge
+7126,Bombeiros e encanadores,,7,ibge,7126,ibge
+7127,Mecânicos-instaladores de sistemas de refrigeração e climatização,,7,ibge,7127,ibge
+7131,Pintores e empapeladores,,7,ibge,7131,ibge
+7132,Lustradores,,7,ibge,7132,ibge
+7133,Limpadores de fachadas,,7,ibge,7133,ibge
+7211,Moldadores de metal e macheiros,,7,ibge,7211,ibge
+7212,Soldadores e oxicortadores,,7,ibge,7212,ibge
+7213,Chapistas e caldeireiros,,7,ibge,7213,ibge
+7214,Montadores de estruturas metálicas,,7,ibge,7214,ibge
+7215,Aparelhadores e emendadores de cabos,,7,ibge,7215,ibge
+7221,Ferreiros e forjadores,,7,ibge,7221,ibge
+7222,Ferramenteiros e afins,,7,ibge,7222,ibge
+7223,Reguladores e operadores de máquinas-ferramentas,,7,ibge,7223,ibge
+7224,Polidores de metais e afiadores de ferramentas,,7,ibge,7224,ibge
+7231,Mecânicos e reparadores de veículos a motor,,7,ibge,7231,ibge
+7232,Mecânicos e reparadores de motores de avião,,7,ibge,7232,ibge
+7233,Mecânicos e reparadores de máquinas agrícolas e industriais,,7,ibge,7233,ibge
+7234,Reparadores de bicicletas e afins,,7,ibge,7234,ibge
+7311,Mecânicos e reparadores de instrumentos de precisão,,7,ibge,7311,ibge
+7312,Confeccionadores e afinadores de instrumentos musicais,,7,ibge,7312,ibge
+7313,"Joalheiros e lapidadores de gemas, artesãos de metais preciosos e semipreciosos",,7,ibge,7313,ibge
+7314,Ceramistas e afins (preparação e fabricação),,7,ibge,7314,ibge
+7315,"Cortadores, polidores, jateadores e gravadores de vidros e afins",,7,ibge,7315,ibge
+7316,"Redatores de cartazes, pintores decorativos e gravadores",,7,ibge,7316,ibge
+7317,"Artesãos de pedra, madeira, vime e materiais semelhantes",,7,ibge,7317,ibge
+7318,"Artesãos de tecidos, couros e materiais semelhantes",,7,ibge,7318,ibge
+7319,Artesãos não classificados anteriormente,,7,ibge,7319,ibge
+7321,Trabalhadores da pré-impressão gráfica,,7,ibge,7321,ibge
+7322,Impressores,,7,ibge,7322,ibge
+7323,Encadernadores e afins,,7,ibge,7323,ibge
+7411,Eletricistas de obras e afins,,7,ibge,7411,ibge
+7412,Mecânicos e ajustadores eletricistas,,7,ibge,7412,ibge
+7413,Instaladores e reparadores de linhas elétricas,,7,ibge,7413,ibge
+7421,Mecânicos e reparadores em eletrônica,,7,ibge,7421,ibge
+7422,Instaladores e reparadores em tecnologias da informação e comunicações,,7,ibge,7422,ibge
+7511,Magarefes e afins,,7,ibge,7511,ibge
+7512,"Padeiros, confeiteiros e afins",,7,ibge,7512,ibge
+7513,Trabalhadores da pasteurização do leite e fabricação de laticínios e afins,,7,ibge,7513,ibge
+7514,"Trabalhadores da conservação de frutas, legumes e similares",,7,ibge,7514,ibge
+7515,Trabalhadores da degustação e classificação de alimentos e bebidas,,7,ibge,7515,ibge
+7516,Trabalhadores qualificados da preparação do fumo e seus produtos,,7,ibge,7516,ibge
+7521,Trabalhadores de tratamento e preparação da madeira,,7,ibge,7521,ibge
+7522,Marceneiros e afins,,7,ibge,7522,ibge
+7523,Operadores de máquinas de lavrar madeira,,7,ibge,7523,ibge
+7531,"Alfaiates, modistas, chapeleiros e peleteiros",,7,ibge,7531,ibge
+7532,Trabalhadores qualificados da preparação da confecção de roupas,,7,ibge,7532,ibge
+7533,"Costureiros, bordadeiros e afins",,7,ibge,7533,ibge
+7534,"Tapeceiros, colchoeiros e afins",,7,ibge,7534,ibge
+7535,Trabalhadores qualificados do tratamento de couros e peles,,7,ibge,7535,ibge
+7536,Sapateiros e afins,,7,ibge,7536,ibge
+7541,Trabalhadores subaquáticos,,7,ibge,7541,ibge
+7542,Dinamitadores e detonadores,,7,ibge,7542,ibge
+7543,Classificadores e provadores de produtos (exceto de bebidas e alimentos),,7,ibge,7543,ibge
+7544,Fumigadores e outros controladores de pragas e ervas daninhas,,7,ibge,7544,ibge
+7549,Outros trabalhadores qualificados e operários da indústria e do artesanato não classificados anteriormente,,7,ibge,7549,ibge
+8111,Mineiros e operadores de máquinas e de instalações em minas e pedreiras,,8,ibge,8111,ibge
+8112,Operadores de instalações de processamento de minerais e rochas,,8,ibge,8112,ibge
+8113,Perfuradores e sondadores de poços e afins,,8,ibge,8113,ibge
+8114,"Operadores de máquinas para fabricar cimento, pedras e outros produtos minerais",,8,ibge,8114,ibge
+8121,Operadores de instalações de processamento de metais,,8,ibge,8121,ibge
+8122,"Operadores de máquinas polidoras, galvanizadoras e recobridoras de metais",,8,ibge,8122,ibge
+8131,Operadores de instalações e máquinas de produtos químicos,,8,ibge,8131,ibge
+8132,Operadores de máquinas para fabricar produtos fotográficos,,8,ibge,8132,ibge
+8141,Operadores de máquinas para fabricar produtos de borracha,,8,ibge,8141,ibge
+8142,Operadores de máquinas para fabricar produtos de material plástico,,8,ibge,8142,ibge
+8143,Operadores de máquinas para fabricar produtos de papel,,8,ibge,8143,ibge
+8151,"Operadores de máquinas de preparação de fibras, fiação e bobinamento de fios",,8,ibge,8151,ibge
+8152,Operadores de teares e outras máquinas de tecelagem,,8,ibge,8152,ibge
+8153,Operadores de máquinas de costura,,8,ibge,8153,ibge
+8154,"Operadores de máquinas de branqueamento, tingimento e limpeza de tecidos",,8,ibge,8154,ibge
+8155,Operadores de máquinas de processamento de couros e peles,,8,ibge,8155,ibge
+8156,Operadores de máquinas para fabricação de calçados e afins,,8,ibge,8156,ibge
+8157,"Operadores de máquinas de lavar, tingir e passar roupas",,8,ibge,8157,ibge
+8159,Operadores de máquinas para fabricar produtos têxteis e artigos de couro e pele não classificados anteriormente,,8,ibge,8159,ibge
+8160,Operadores de máquinas para elaborar alimentos e produtos afins,,8,ibge,8160,ibge
+8171,Operadores de instalações para a preparação de pasta de papel e papel,,8,ibge,8171,ibge
+8172,Operadores de instalações para processamento de madeira,,8,ibge,8172,ibge
+8181,Operadores de instalações de vidraria e cerâmica,,8,ibge,8181,ibge
+8182,Operadores de máquinas de vapor e caldeiras,,8,ibge,8182,ibge
+8183,"Operadores de máquinas de embalagem, engarrafamento e etiquetagem",,8,ibge,8183,ibge
+8189,Operadores de máquinas e de instalações fixas não classificados anteriormente,,8,ibge,8189,ibge
+8211,Mecânicos montadores de maquinaria mecânica,,8,ibge,8211,ibge
+8212,Montadores de equipamentos elétricos e eletrônicos,,8,ibge,8212,ibge
+8219,Montadores não classificados anteriormente,,8,ibge,8219,ibge
+8311,Maquinistas de locomotivas,,8,ibge,8311,ibge
+8312,Guarda-freios e agentes de manobras,,8,ibge,8312,ibge
+8321,Condutores de motocicletas,,8,ibge,8321,ibge
+8322,"Condutores de automóveis, taxis e caminhonetes",,8,ibge,8322,ibge
+8331,Condutores de ônibus e bondes,,8,ibge,8331,ibge
+8332,Condutores de caminhões pesados,,8,ibge,8332,ibge
+8341,Operadores de máquinas agrícolas e florestais móveis,,8,ibge,8341,ibge
+8342,Operadores de máquinas de movimentação de terras e afins,,8,ibge,8342,ibge
+8343,"Operadores de guindastes, gruas, aparatos de elevação e afins",,8,ibge,8343,ibge
+8344,Operadores de empilhadeiras,,8,ibge,8344,ibge
+8350,Marinheiros de coberta e afins,,8,ibge,8350,ibge
+9111,Trabalhadores dos serviços domésticos em geral,,9,ibge,9111,ibge
+9112,"Trabalhadores de limpeza de interior de edifícios, escritórios, hotéis e outros estabelecimentos",,9,ibge,9112,ibge
+9121,Lavadeiros de roupas e passadeiros manuais,,9,ibge,9121,ibge
+9122,Lavadores de veículos,,9,ibge,9122,ibge
+9123,Limpadores de janelas,,9,ibge,9123,ibge
+9129,Outros trabalhadores de limpeza,,9,ibge,9129,ibge
+9211,Trabalhadores elementares da agricultura,,9,ibge,9211,ibge
+9212,Trabalhadores elementares da pecuária,,9,ibge,9212,ibge
+9213,Trabalhadores elementares da agropecuária,,9,ibge,9213,ibge
+9214,Trabalhadores elementares da jardinagem e horticultura,,9,ibge,9214,ibge
+9215,Trabalhadores florestais elementares,,9,ibge,9215,ibge
+9216,Trabalhadores elementares da pesca e aquicultura,,9,ibge,9216,ibge
+9311,Trabalhadores elementares de minas e pedreiras,,9,ibge,9311,ibge
+9312,"Trabalhadores elementares de obras públicas e da manutenção de estradas, represas e similares",,9,ibge,9312,ibge
+9313,Trabalhadores elementares da construção de edifícios,,9,ibge,9313,ibge
+9321,empacotadores manuais,,9,ibge,9321,ibge
+9329,Trabalhadores elementares da indústria de transformação não classificados anteriormente,,9,ibge,9329,ibge
+9331,Condutores de veículos acionados a pedal ou a braços,,9,ibge,9331,ibge
+9332,Condutores de veículos e máquinas de tração animal,,9,ibge,9332,ibge
+9333,Carregadores,,9,ibge,9333,ibge
+9334,Repositores de prateleiras,,9,ibge,9334,ibge
+9411,Preparadores de comidas rápidas,,9,ibge,9411,ibge
+9412,Ajudantes de cozinha,,9,ibge,9412,ibge
+9510,Trabalhadores ambulantes dos serviços e afins,,9,ibge,9510,ibge
+9520,Vendedores ambulantes (exclusive de serviços de alimentação),,9,ibge,9520,ibge
+9611,Coletores de lixo e material reciclável,,9,ibge,9611,ibge
+9612,Classificadores de resíduos,,9,ibge,9612,ibge
+9613,Varredores e afins,,9,ibge,9613,ibge
+9621,"Mensageiros, carregadores de bagagens e entregadores de encomendas",,9,ibge,9621,ibge
+9622,Pessoas que realizam várias tarefas,,9,ibge,9622,ibge
+9623,Coletores de dinheiro em máquinas automáticas de venda e leitores de medidores,,9,ibge,9623,ibge
+9624,Carregadores de água e coletores de lenha,,9,ibge,9624,ibge
+9629,Outras ocupações elementares não classificadas anteriormente,,9,ibge,9629,ibge

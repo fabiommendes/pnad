@@ -1,0 +1,591 @@
+code,name,isei,siops,egp_employee,egp_own_account,egp_employer,egp_large_employer
+0000,Armed forces occupations,51.25,42.88,V,IVb,IVa,I
+0100,Commissioned armed forces officers,60.92,48.68,I,I,I,I
+0110,Commissioned armed forces officers,60.92,48.68,I,I,I,I
+0200,Non-commissioned armed forces officers,51.63,39,V,IVb,IVa,I
+0210,Non-commissioned armed forces officers,51.63,39,V,IVb,IVa,I
+0300,"Armed forces occupations, other ranks",29.18,43.23,VI,IVb,IVa,I
+0310,"Armed forces occupations, other ranks",29.18,43.23,VI,IVb,IVa,I
+1000,Managers,65.12,48.87,I,I,I,I
+1100,"Chief executives, senior officials and legislators",71.72,64.92,I,I,I,I
+1110,Legislators and senior officials,74.5,65.38,I,I,I,I
+1111,Legislators,68.77,64,I,I,I,I
+1112,Senior government officials,78.76,66.84,I,I,I,I
+1113,Traditional chiefs and heads of village,64.98,42,II,II,II,I
+1114,Senior officials of special-interest organizations,71.29,54.88,II,II,II,I
+1120,Managing directors and chief executives,70.34,64.51,I,I,IVa,I
+1200,Administrative and commercial managers,72.94,56.6,I,I,IVa,I
+1210,Business services and administration managers,72.24,53.28,I,I,I,I
+1211,Finance managers,73.38,49,I,I,I,I
+1212,Human resource managers,74.79,58,I,I,I,I
+1213,Policy and planning managers,70.57,53.28,I,I,I,I
+1219,Business services and administration managers nec,68.54,53.28,I,I,IVa,I
+1220,"Sales, marketing and development managers",73.71,54.61,I,I,I,I
+1221,Sales and marketing managers,71.39,52,I,I,I,I
+1222,Advertising and public relations managers,75.25,52.36,I,I,I,I
+1223,Research and development managers,81.92,52.36,I,I,I,I
+1300,Production and specialized services managers,65.25,61.15,I,I,IVa,I
+1310,"Production managers in agriculture, forestry and fisheries",49.48,61.15,IVc,IVc,IVc,IVc
+1311,Agricultural and forestry production managers,49.48,61.15,IVc,IVc,IVc,IVc
+1312,Aquaculture and fisheries production managers,49.48,61.15,IVc,IVc,IVc,IVc
+1320,"Manufacture, mining, construction, distribution managers",61.57,60.67,I,I,IVa,I
+1321,Manufacturing managers,65.42,64,I,I,IVa,I
+1322,Mining managers,61.57,60.67,I,I,IVa,I
+1323,Construction managers,59.89,53,I,I,IVa,I
+1324,"Supply, distribution and related managers",58.07,57.21,I,I,I,I
+1330,ICT service managers,78.86,61.15,I,I,I,I
+1340,Professional services managers,65.01,73.51,I,I,IVa,I
+1341,Child care services managers,65.01,73.51,I,I,IVa,I
+1342,Health services managers,65.01,73.51,I,I,IVa,I
+1343,Aged care services managers,65.01,73.51,I,I,IVa,I
+1344,Social welfare managers,65.01,73.51,I,I,IVa,I
+1345,Education managers,65.01,72,I,I,IVa,I
+1346,Financial and insurance services branch managers,65.01,73.51,I,I,IVa,I
+1349,Professional services managers nec,65.01,75,I,I,IVa,I
+1400,"Hospitality, retail and other services managers",51.01,44.83,II,IVb,IVa,I
+1410,Hotel and restaurant managers,43.85,39.28,II,IVb,IVa,I
+1411,Hotel managers,43.85,37.52,II,IVb,IVa,I
+1412,Restaurant managers,43.85,39.91,II,IVb,IVa,I
+1420,Retail and wholesale trade managers,51.56,45.13,II,IVb,IVa,I
+1430,Other services managers,51.01,47,II,IVb,IVa,I
+1431,"Sports, recreation and cultural centre managers",51.01,47,II,IVb,IVa,I
+1439,Services managers nec,51.01,47,II,IVb,IVa,I
+2000,Professionals,76.24,62.42,I,I,I,I
+2100,Science and engineering professionals,79.49,63.15,I,I,I,I
+2110,Physical and earth science professionals,84.16,69.75,I,I,I,I
+2111,Physicists and astronomers,84.61,75.68,I,I,I,I
+2112,Meteorologists,84.61,69.51,I,I,I,I
+2113,Chemists,83.5,69,I,I,I,I
+2114,Geologists and geophysicists,86.81,67,I,I,I,I
+2120,"Mathematicians, actuaries and statisticians",81.78,58.16,I,I,I,I
+2130,Life science professionals,80.46,62.66,I,I,I,I
+2131,"Biologists, botanists, zoologists and related professionals",80.46,62.66,I,I,I,I
+2132,"Farming, forestry and fisheries advisers",78.17,62.66,I,I,I,I
+2133,Environmental protection professionals,80.46,62.66,I,I,I,I
+2140,Engineering professionals [excluding electrotechnology],79.05,61.39,I,I,I,I
+2141,Industrial and production engineers,79.05,54,I,I,I,I
+2142,Civil engineers,81.4,70,I,I,I,I
+2143,Environmental engineers,79.05,61.69,I,I,I,I
+2144,Mechanical engineers,77.1,66,I,I,I,I
+2145,Chemical engineers,82.31,66,I,I,I,I
+2146,"Mining engineers, metallurgists and related professionals",79.31,61.16,I,I,I,I
+2149,Engineering professionals nec,78.69,55,I,I,I,I
+2150,Electrotechnology engineers,80.75,65,I,I,I,I
+2151,Electrical engineers,80.78,65,I,I,I,I
+2152,Electronics engineers,80.75,65,I,I,I,I
+2153,Telecommunications engineers,80.75,65,I,I,I,I
+2160,"Architects, planners, surveyors and designers",79.74,66.52,I,I,I,I
+2161,Building architects,79.74,63.19,I,I,I,I
+2162,Landscape architects,79.74,63.19,I,I,I,I
+2163,Product and garment designers,79.74,63.19,II,II,II,I
+2164,Town and traffic planners,79.74,63.19,I,I,I,I
+2165,Cartographers and surveyors,72.96,58,II,II,II,I
+2166,Graphic and multimedia designers,79.74,63.19,II,II,II,I
+2200,Health professionals,76.98,69.03,I,I,I,I
+2210,Medical doctors,88.7,78.01,I,I,I,I
+2211,Generalist medical practitioners,88.7,78.01,I,I,I,I
+2212,Specialist medical practitioners,81.92,78.01,I,I,I,I
+2220,Nursing and midwifery professionals,68.7,53.82,II,II,II,I
+2221,Nursing professionals,68.7,54.05,II,II,II,I
+2222,Midwifery professionals,68.7,46,II,II,II,I
+2230,Traditional and complementary medicine professionals,76.98,69.03,II,II,II,I
+2240,Paramedical practitioners,76.98,69.03,II,II,II,I
+2250,Veterinarians,84.14,61,I,I,I,I
+2260,Other health professionals,75.43,65.8,II,II,II,I
+2261,Dentists,88.31,70,I,I,I,I
+2262,Pharmacists,81.13,64,I,I,I,I
+2263,Environmental & occupational health-hygiene professionals,75.43,65.8,I,I,I,I
+2264,Physiotherapists,67.94,56.21,II,II,II,I
+2265,Dieticians and nutritionists,65.23,52,II,II,II,I
+2266,Audiologists and speech therapists,75.43,65.8,II,II,II,I
+2267,Optometrists and ophthalmic opticians,75.43,60.15,II,II,II,I
+2269,Health professionals nec,75.43,65.8,I,I,I,I
+2300,Teaching professionals,75.54,63.18,II,II,II,I
+2310,University and higher education teachers,85.41,78.16,I,I,I,I
+2320,Vocational education teachers,72.3,57,II,II,II,I
+2330,Secondary education teachers,82.41,62.63,II,II,II,I
+2340,Primary school and early childhood teachers,71.45,56.97,II,II,II,I
+2341,Primary school teachers,76.49,57,II,II,II,I
+2342,Early childhood educators,58.77,49,II,II,II,I
+2350,Other teaching professionals,68.88,62.15,I,I,I,I
+2351,Education methods specialists,77.88,62.28,I,I,I,I
+2352,Special needs teachers,70.89,62,II,II,II,I
+2353,Other language teachers,68.88,62.28,II,II,II,I
+2354,Other music teachers,68.88,62.28,II,II,II,I
+2355,Other arts teachers,68.88,62.28,II,II,II,I
+2356,Information technology trainers,68.88,62.28,II,II,II,I
+2359,Teaching professionals nec,66.42,68,II,II,II,I
+2400,Business and administration professionals,73.91,57.18,I,I,I,I
+2410,Finance professionals,75.5,58.45,II,II,II,I
+2411,Accountants,76.65,58.45,I,I,I,I
+2412,Financial and investment advisers,75.5,58.45,II,II,II,I
+2413,Financial analysts,75.5,58.45,II,II,II,I
+2420,Administration professionals,70.09,55.8,II,II,II,I
+2421,Management and organization analysts,70.09,55.8,II,II,II,I
+2422,Policy administration professionals,72.94,55.8,II,II,II,I
+2423,Personnel and careers professionals,68.55,55.8,II,II,II,I
+2424,Training and staff development professionals,70.09,55.8,II,II,II,I
+2430,"Sales, marketing and public relations professionals",73.91,50.09,II,II,II,I
+2431,Advertising and marketing professionals,73.91,50.09,II,II,II,I
+2432,Public relations professionals,73.91,57,II,II,II,I
+2433,Technical and medical sales professionals [excluding ICT],73.91,48.37,II,IVb,IVa,I
+2434,ICT sales professionals,73.91,50.09,II,IVb,IVa,I
+2500,ICT professionals,75.13,51,I,I,I,I
+2510,Software and applications developers and analysts,74.66,51,I,I,I,I
+2511,Systems analysts,74.66,51,I,I,I,I
+2512,Software developers,74.66,51,I,I,I,I
+2513,Web and multimedia developers,74.66,51,II,II,II,I
+2514,Applications programmers,74.66,51,II,II,II,I
+2519,Software and applications developers and analysts nec,74.7,51,I,I,I,I
+2520,Database and network professionals,75.13,51,I,I,I,I
+2521,Database designers and administrators,75.13,51,I,I,I,I
+2522,Systems administrators,75.13,51,I,I,I,I
+2523,Computer network professionals,75.13,51,I,I,I,I
+2529,Database and network professionals nec,75.13,51,II,II,II,I
+2600,"Legal, social and cultural professionals",75.67,59.97,I,I,I,I
+2610,Legal professionals,85.13,73.14,I,I,I,I
+2611,Lawyers,86.72,73.1,I,I,I,I
+2612,Judges,88.96,76.11,I,I,I,I
+2619,Legal professionals nec,81.05,69.4,I,I,I,I
+2620,"Librarians, archivists and curators",71.55,54,II,II,II,I
+2621,Archivists and curators,77.19,54,II,II,II,I
+2622,Librarians and related information professionals,70.4,54,II,II,II,I
+2630,Social and religious professionals,77.24,56.3,I,I,I,I
+2631,Economists,80.92,60,I,I,I,I
+2632,"Sociologists, anthropologists and related professionals",83.09,68.51,I,I,I,I
+2633,"Philosophers, historians and political scientists",83.81,56.3,I,I,I,I
+2634,Psychologists,85.85,66,I,I,I,I
+2635,Social work and counselling professionals,70.5,53.89,II,II,II,I
+2636,Religious professionals,71.55,54,II,II,II,I
+2640,"Authors, journalists and linguists",72.83,57.4,II,II,II,I
+2641,Authors and related writers,72.83,56.92,II,II,II,I
+2642,Journalists,72.83,62.99,II,II,II,I
+2643,"Translators, interpreters and other linguists",80.92,65.66,II,II,II,I
+2650,Creative and performing artists,63.31,52.4,II,II,II,I
+2651,Visual artists,61.82,57,II,II,II,I
+2652,"Musicians, singers and composers",64.44,46.09,II,II,II,I
+2653,Dancers and choreographers,61.82,40,II,II,II,I
+2654,"Film, stage and related directors and producers",63.31,66.78,II,II,II,I
+2655,Actors,70.1,56.79,II,II,II,I
+2656,"Announcers on radio, television and other media",54,50,II,II,II,I
+2659,Creative and performing artists nec,37.59,33,II,II,II,I
+3000,Technicians and associate professionals,56.03,48.11,II,II,II,I
+3100,Science and engineering associate professionals,52.4,46.74,II,II,II,I
+3110,Physical and engineering science technicians,53.6,49.72,II,II,II,I
+3111,Chemical and physical science technicians,55.03,46,II,II,II,I
+3112,Civil engineering technicians,59.35,52.72,II,II,II,I
+3113,Electrical engineering technicians,51.92,46,II,II,II,I
+3114,Electronics engineering technicians,56.38,49.65,II,II,II,I
+3115,Mechanical engineering technicians,53.77,46,II,II,II,I
+3116,Chemical engineering technicians,59.45,46,II,II,II,I
+3117,Mining and metallurgical technicians,62.79,54,II,II,II,I
+3118,Draughtspersons,50.73,55,II,II,II,I
+3119,Physical and engineering science technicians nec,51.35,46,II,II,II,I
+3120,"Mining, manufacturing and construction supervisors",38.18,45.94,V,IVb,IVa,I
+3121,Mining supervisors,37.83,45.94,V,IVb,IVa,I
+3122,Manufacturing supervisors,40.54,45.94,V,IVb,IVa,I
+3123,Construction supervisors,37.83,45.94,V,IVb,IVa,I
+3130,Process control technicians,33.66,34.91,VI,IVb,IVa,I
+3131,Power production plant operators,46.73,34.76,VI,IVb,IVa,I
+3132,Incinerator and water treatment plant operators,37.22,34.91,VI,IVb,IVa,I
+3133,Chemical processing plant controllers,33.66,34.91,VI,IVb,IVa,I
+3134,Petroleum and natural gas refining plant operators,33.66,43,VI,IVb,IVa,I
+3135,Metal production process controllers,33.66,34.91,VI,IVb,IVa,I
+3139,Process control technicians nec,31.46,34.91,VIIa,IVb,IVa,I
+3140,Life science technicians and related associate professionals,54.86,49,II,II,II,I
+3141,Life science technicians [excluding medical],54.86,52,II,II,II,I
+3142,Agricultural technicians,58.05,48.57,II,II,II,I
+3143,Forestry technicians,54.86,49,II,II,II,I
+3150,Ship and aircraft controllers and technicians,63.29,59,II,II,II,I
+3151,Ships engineers,56.41,60,II,II,II,I
+3152,Ships deck officers and pilots,52.7,55.44,II,II,II,I
+3153,Aircraft pilots and related associate professionals,73.71,66,I,I,I,I
+3154,Air traffic controllers,69.24,59,I,I,I,I
+3155,Air traffic safety electronics technicians,67.04,59,II,II,II,I
+3200,Health associate professionals,55.4,50.27,II,II,II,I
+3210,Medical and pharmaceutical technicians,54.92,55.9,II,II,II,I
+3211,Medical imaging and therapeutic equipment technicians,57.04,58,II,II,II,I
+3212,Medical and pathology laboratory technicians,57.37,54.58,II,II,II,I
+3213,Pharmaceutical technicians and assistants,48.66,44,II,II,II,I
+3214,Medical and dental prosthetic technicians,54.92,60,VI,IVb,IVa,I
+3220,Nursing and midwifery associate professionals,56.98,44,IIIa,IIIa,II,I
+3221,Nursing associate professionals,56,44,IIIa,IIIa,II,I
+3222,Midwifery associate professionals,51.93,44,IIIa,IIIa,II,I
+3230,Traditional-complementary medicine assoc professionals,51.57,50.27,II,II,II,I
+3240,Veterinary technicians and assistants,24.79,48,II,II,II,I
+3250,Other health associate professionals,53.15,49.87,II,II,II,I
+3251,Dental assistants and therapists,47.83,49.87,II,II,II,I
+3252,Medical records and health information technicians,53.15,49.87,II,II,II,I
+3253,Community health workers,53.15,49.87,II,II,II,I
+3254,Dispensing opticians,59.85,57,II,II,II,I
+3255,Physiotherapy technicians and assistants,53.15,49.87,II,II,II,I
+3256,Medical assistants,44.92,50,II,II,II,I
+3257,Environmental-occupational health inspectors etc,57.25,48,II,II,II,I
+3258,Ambulance workers,53.15,49.87,II,II,II,I
+3259,Health associate professionals nec,61.91,49.89,II,II,II,I
+3300,Business and administration associate professionals,57.64,48.81,IIIa,IIIa,II,I
+3310,Financial and mathematical associate professionals,57.13,45.93,II,IVb,IVa,I
+3311,Securities and finance dealers and brokers,72.27,56,II,IVb,IVa,I
+3312,Credit and loans officers,59.76,45.93,II,IVb,IVa,I
+3313,Accounting associate professionals,55.25,43.81,IIIa,IVb,IVa,I
+3314,"Statistical, mathematical ar associate professionals",69.76,51,II,IVb,IVa,I
+3315,Valuers and loss assessors,57.68,48.97,II,IVb,IVa,I
+3320,Sales and purchasing agents and brokers,57.97,47.2,II,IVb,IVa,I
+3321,Insurance representatives,60.29,46,II,IVb,IVa,I
+3322,Commercial sales representatives,57.03,47,II,IVb,IVa,I
+3323,Buyers,56.35,48.86,II,IVb,IVa,I
+3324,Trade brokers,61.18,55,II,IVb,IVa,I
+3330,Business services agents,56.64,47.61,II,IVb,IVa,I
+3331,Clearing and forwarding agents,54.62,47.61,II,IVb,IVa,I
+3332,Conference and event planners,56.64,47.61,IIIa,IVb,IVa,I
+3333,Employment agents and contractors,60.44,47.61,II,IVb,IVa,I
+3334,Real estate agents and property managers,62.39,49,II,IVb,IVa,I
+3339,Business services agents nec,59.89,42.15,II,IVb,IVa,I
+3340,Administrative and specialized secretaries,57.99,48.81,IIIa,IVb,IVa,I
+3341,Office supervisors,62.13,48.81,II,IVb,IVa,I
+3342,Legal secretaries,57.99,48.81,II,IVb,IVa,I
+3343,Administrative and executive secretaries,54.55,48.81,II,IVb,IVa,I
+3344,Medical secretaries,57.99,48.81,II,IVb,IVa,I
+3350,Regulatory government associate professionals,61.6,54.81,II,II,II,I
+3351,Customs and border inspectors,65.64,54.64,II,II,II,I
+3352,Government tax and excise officials,67.11,52,II,II,II,I
+3353,Government social benefits officials,54.27,54.64,II,II,II,I
+3354,Government licensing officials,59.18,54.64,II,II,II,I
+3355,Police inspectors and detectives,63.03,54.64,II,II,II,I
+3359,Regulatory government associate professionals nec,64.4,54.64,II,II,II,I
+3400,"Legal, social, cultural and related associate professionals",52.57,50.11,II,IVb,IVa,I
+3410,"Legal, social and religious associate professionals",54.35,49.84,IIIa,IVb,IVa,I
+3411,Legal and related associate professionals,57,54.17,II,IVb,IVa,I
+3412,Social work associate professionals,52.72,49,IIIa,IIIa,II,I
+3413,Religious associate professionals,54.54,39,IIIa,IIIa,II,I
+3420,Sports and fitness workers,50.9,49.63,II,II,II,I
+3421,Athletes and sports players,50.9,48.62,II,II,II,I
+3422,"Sports coaches, instructors and officials",50.9,50,II,II,II,I
+3423,Fitness and recreation instructors and program leaders,50.9,49.63,II,II,II,I
+3430,"Artistic, cultural and culinary associate professionals",50.15,50.38,II,II,II,I
+3431,Photographers,50.15,45.69,II,II,II,I
+3432,Interior designers and decorators,57.64,38,II,II,II,I
+3433,"Gallery, museum and library technicians",50.15,50.38,II,II,II,I
+3434,Chefs,50.15,38,VI,IVb,IVa,I
+3435,Other artistic and cultural associate professionals,50.15,54.59,II,II,II,I
+3500,Information and communications technicians,60.93,47.24,II,II,II,I
+3510,ICT operations and user support technicians,62.45,53,II,II,II,I
+3511,ICT operations technicians,61.07,53,II,II,II,I
+3512,ICT user support technicians,62.45,53,II,II,II,I
+3513,Computer network and systems technicians,62.45,53,II,II,II,I
+3514,Web technicians,62.45,53,II,II,II,I
+3520,Telecommunications and broadcasting technicians,56.5,44.87,II,II,II,I
+3521,Broadcasting and audio-visual technicians,56.57,44.87,II,II,II,I
+3522,Telecommunications engineering technicians,56.5,44.87,II,II,II,I
+4000,Clerical support workers,43.51,38.54,IIIa,IVb,IVa,I
+4100,General and keyboard clerks,43.33,41.81,IIIa,IVb,IVa,I
+4110,General office clerks,43.33,42.09,IIIa,IVb,IVa,I
+4120,Secretaries [general],44.94,50.87,IIIa,IVb,IVa,I
+4130,Keyboard operators,44.87,44.16,IIIa,IVb,IVa,I
+4131,Typists and word processing operators,48.27,42,IIIa,IVb,IVa,I
+4132,Data entry clerks,40.56,45,IIIa,IVb,IVa,I
+4200,Customer services clerks,41.22,38.19,IIIb,IVb,IVa,I
+4210,"Tellers, money collectors and related clerks",43.06,38.53,IIIb,IVb,IVa,I
+4211,Bank tellers and related clerks,48.1,40.28,IIIb,IVb,IVa,I
+4212,"Bookmakers, croupiers and related gaming workers",48.82,38.53,IIIb,IVb,IVa,I
+4213,Pawnbrokers and money-lenders,50.05,38.53,IIIb,IVb,IVa,I
+4214,Debt-collectors arw,50.05,27,IIIb,IVb,IVa,I
+4220,Client information workers,39.02,37.83,IIIa,IVb,IVa,I
+4221,Travel consultants and clerks,49.3,43,II,IVb,IVa,I
+4222,Contact centre information clerks,39.02,37.83,IIIa,IVb,IVa,I
+4223,Telephone switchboard operators,38.58,42.15,IIIa,IVb,IVa,I
+4224,Hotel receptionists,39.02,33,IIIa,IVb,IVa,I
+4225,Enquiry clerks,39.02,37.83,IIIa,IVb,IVa,I
+4226,Receptionists [general],39.02,34.24,IIIa,IVb,IVa,I
+4227,Survey and market research interviewers,39.02,37.83,IIIb,IVb,IVa,I
+4229,Client information workers nec,39.02,37.83,IIIa,IVb,IVa,I
+4300,Numerical and material recording clerks,44.08,32.37,IIIa,IVb,IVa,I
+4310,Numerical clerks,50.57,34,IIIa,IVb,IVa,I
+4311,Accounting and bookkeeping clerks,50.37,34,IIIa,IVb,IVa,I
+4312,"Statistical, finance and insurance clerks",57.38,34,IIIa,IVb,IVa,I
+4313,Payroll clerks,50.57,34,IIIa,IVb,IVa,I
+4320,Material-recording and transport clerks,36.1,31.89,IIIa,IVb,IVa,I
+4321,Stock clerks,32.5,30.28,IIIa,IVb,IVa,I
+4322,Production clerks,41.63,44,IIIa,IVb,IVa,I
+4323,Transport clerks,41.27,32.49,IIIa,IVb,IVa,I
+4400,Other clerical support workers,42.3,34.44,IIIa,IVb,IVa,I
+4410,Other clerical support workers,42.3,34.44,IIIa,IVb,IVa,I
+4411,Library clerks,42.3,36,IIIa,IVb,IVa,I
+4412,Mail carriers and sorting clerks,27.52,30.05,VIIa,IVb,IVa,I
+4413,"Coding, proof-reading and related clerks",51.77,41,IIIa,IVb,IVa,I
+4414,Scribes arw,54.67,34.44,IIIa,IVb,IVa,I
+4415,Filing and copying clerks,42.3,31,IIIa,IVb,IVa,I
+4416,Personnel clerks,42.3,34.44,IIIb,IVb,IVa,I
+4419,Clerical support workers nec,44.72,37,IIIb,IVb,IVa,I
+5000,Service and sales workers,29.32,35.11,IIIb,IVb,IVa,I
+5100,Personal service workers,27.57,25.92,IIIb,IVb,IVa,I
+5110,"Travel attendants, conductors and guides",45.46,31.07,IIIb,IVb,IVa,I
+5111,Travel attendants and travel stewards,46.76,50,IIIb,IVb,IVa,I
+5112,Transport conductors,38.44,30.93,IIIb,IVb,IVa,I
+5113,Travel guides,47.42,31.07,IIIb,IVb,IVa,I
+5120,Cooks,24.53,30.98,VI,IVb,IVa,I
+5130,Waiters and bartenders,25.04,22.11,IIIb,IVb,IVa,I
+5131,Waiters,25.04,21.67,IIIb,IVb,IVa,I
+5132,Bartenders,25.04,23,IIIb,IVb,IVa,I
+5140,"Hairdressers, beauticians arw",31.08,32,VI,IVb,IVa,I
+5141,Hairdressers,31.08,32,VI,IVb,IVa,I
+5142,Beauticians arw,31.08,32,VI,IVb,IVa,I
+5150,Building and housekeeping supervisors,25.46,24,IIIb,IVb,IVa,I
+5151,"Cleaning and housekeeping supervisors in offices, hotels etc",25.2,37.03,IIIb,IVb,IVa,I
+5152,Domestic housekeepers,32.2,24,IIIb,IVb,IVa,I
+5153,Building caretakers,21.82,23.27,VIIa,IVb,IVa,I
+5160,Other personal services workers,30.59,22.9,VI,IVb,IVa,I
+5161,"Astrologers, fortune-tellers arw",32.75,22.9,II,IVb,IVa,I
+5162,Companions and valets,24.07,17,IIIb,IVb,IVa,I
+5163,Undertakers and embalmers,34.25,34,VI,IVb,IVa,I
+5164,Pet groomers and animal care workers,30.59,22.9,IIIb,IVb,IVa,I
+5165,Driving instructors,30.59,41,IIIa,IIIa,II,I
+5169,Personal services workers nec,32.75,22.9,IIIb,IVb,IVa,I
+5200,Sales workers,29.73,36.95,IIIb,IVb,IVa,I
+5210,Street and market salespersons,26.64,36.69,IIIb,IVb,IVa,I
+5211,Stall and market salespersons,28.84,36.69,IIIb,IVb,IVa,I
+5212,Street food salespersons,23.53,36.69,IIIb,IVb,IVa,I
+5220,Shop salespersons,29.47,38.84,II,IVb,IVa,I
+5221,Shop keepers,35.34,48,II,IVb,IVa,I
+5222,Shop supervisors,44.14,42.78,II,IVb,IVa,I
+5223,Shop sales assistants,28.48,42.78,IIIb,IVb,IVa,I
+5230,Cashiers and ticket clerks,30.9,32.16,IIIb,IVb,IVa,I
+5240,Other sales workers,39.04,24.09,IIIb,IVb,IVa,I
+5241,Fashion and other models,39.73,24.09,IIIb,IVb,IVa,I
+5242,Sales demonstrators,39.04,24.09,IIIb,IVb,IVa,I
+5243,Door to door salespersons,39.04,24,IIIb,IVb,IVa,I
+5244,Contact centre salespersons,38.88,26,IIIb,IVb,IVa,I
+5245,Service station attendants,39.04,25,IIIb,IVb,IVa,I
+5246,Food service counter attendants,39.04,16,IIIb,IVb,IVa,I
+5249,Sales workers nec,39.04,24.09,IIIb,IVb,IVa,I
+5300,Personal care workers,25.09,30.21,IIIb,IVb,IVa,I
+5310,Child care workers and teachers aides,24.98,47.66,IIIb,IVb,IVa,I
+5311,Child care workers,24.98,23,IIIb,IVb,IVa,I
+5312,Teachers aides,24.98,50,IIIb,IVb,IVa,I
+5320,Personal care workers in health services,26.64,29,IIIb,IVb,IVa,I
+5321,Health care assistants,26.64,29,IIIb,IVb,IVa,I
+5322,Home-based personal care workers,21.64,29,IIIb,IVb,IVa,I
+5329,Personal care workers in health services nec,26.64,29,IIIb,IVb,IVa,I
+5400,Protective services workers,36.86,33.71,IIIb,IVb,IVa,I
+5410,Protective services workers,36.86,33.8,VIIa,IVb,IVa,I
+5411,Fire-fighters,46.38,35,VI,IVb,IVa,I
+5412,Police officers,51.5,40.89,VI,IVb,IVa,I
+5413,Prison guards,48.13,39,VIIa,IVb,IVa,I
+5414,Security guards,23.8,27.89,VIIa,IVb,IVa,I
+5419,Protective services workers nec,33.83,33.71,VIIa,IVb,IVa,I
+6000,"Skilled agricultural, forestry and fishery workers",19.2,42.02,VIIb,IVc,IVc,IVc
+6100,Market-oriented skilled agricultural workers,19.41,43.53,VIIb,IVc,IVc,IVc
+6110,Market gardeners and crop growers,16.34,43.53,VIIb,IVc,IVc,IVc
+6111,Field crop and vegetable growers,11.56,43.53,VIIb,IVc,IVc,IVc
+6112,Tree and shrub crop growers,18.95,43.53,VIIb,IVc,IVc,IVc
+6113,"Gardeners, horticultural and nursery growers",20.91,43.53,VIIb,IVc,IVc,IVc
+6114,Mixed crop growers,12.87,43.53,VIIb,IVc,IVc,IVc
+6120,Animal producers,22.21,43.53,VIIb,IVc,IVc,IVc
+6121,Livestock and dairy producers,21.13,43.53,VIIb,IVc,IVc,IVc
+6122,Poultry producers,19.83,43.53,VIIb,IVc,IVc,IVc
+6123,Apiarists and sericulturists,28.04,43.53,VIIb,IVc,IVc,IVc
+6129,Animal producers nec,28.04,43.53,VIIb,IVc,IVc,IVc
+6130,Mixed crop and animal producers,17.79,43.53,VIIb,IVc,IVc,IVc
+6200,"Market-oriented skilled forestry, fishery, hunting wrkrs",18.29,26.11,VIIb,IVc,IVc,IVc
+6210,Forestry arw,19.78,22.69,VIIb,IVc,IVc,IVc
+6220,"Fishery workers, hunters and trappers",16.33,27.24,VIIb,IVc,IVc,IVc
+6221,Aquaculture workers,17,27.24,VIIb,IVc,IVc,IVc
+6222,Inland and coastal waters fishery workers,13.35,27.24,VIIb,IVc,IVc,IVc
+6223,Deep-sea fishery workers,20.69,27.24,VIIb,IVc,IVc,IVc
+6224,Hunters and trappers,11.01,27.24,VIIb,IVc,IVc,IVc
+6300,"Subsistence farmers, fishers, hunters and gatherers",11.01,5,IVc,IVc,IVc,IVc
+6310,Subsistence crop farmers,11.01,5,IVc,IVc,IVc,IVc
+6320,Subsistence livestock farmers,11.01,5,IVc,IVc,IVc,IVc
+6330,Subsistence mixed crop and livestock farmers,11.01,5,IVc,IVc,IVc,IVc
+6340,"Subsistence fishers, hunters, trappers and gatherers",11.01,5,IVc,IVc,IVc,IVc
+7000,Craft ar trades wrkrs,28.53,37,VI,IVb,IVa,I
+7100,"Building ar trades wrkrs, excluding electricians",25.39,33.06,VI,IVb,IVa,I
+7110,Building frame ar trades wrkrs,25.94,34.1,VI,IVb,IVa,I
+7111,House builders,33.76,34.1,VI,IVb,IVa,I
+7112,Bricklayers arw,22.57,34,VIIa,IVb,IVa,I
+7113,"Stonemasons, stone cutters, splitters and carvers",23.96,38,VI,IVb,IVa,I
+7114,"Concrete placers, concrete finishers arw",21.96,34,VIIa,IVb,IVa,I
+7115,Carpenters and joiners,26.62,36.76,VI,IVb,IVa,I
+7119,Building frame ar trades wrkrs nec,26.92,29.83,VI,IVb,IVa,I
+7120,Building finishers ar trades wrkrs,25.26,32.27,VI,IVb,IVa,I
+7121,Roofers,22.16,31,VIIa,IVb,IVa,I
+7122,Floor layers and tile setters,22.75,32.27,VI,IVb,IVa,I
+7123,Plasterers,18.02,31,VI,IVb,IVa,I
+7124,Insulation workers,27.81,28,VI,IVb,IVa,I
+7125,Glaziers,24.09,26,VIIa,IVb,IVa,I
+7126,Plumbers and pipe fitters,29.16,34.01,VI,IVb,IVa,I
+7127,Air conditioning and refrigeration mechanics,25.26,32.27,VI,IVb,IVa,I
+7130,"Painters, building structure cleaners ar trades wrkrs",23.63,30.48,VI,IVb,IVa,I
+7131,Painters arw,22.77,30.92,VI,IVb,IVa,I
+7132,Spray painters and varnishers,24.49,29,VIIa,IVb,IVa,I
+7133,Building structure cleaners,30.47,25,VIIa,IVb,IVa,I
+7200,"Metal, machinery ar trades wrkrs",29.81,40.26,VI,IVb,IVa,I
+7210,"Sheet-structural metal wekrs, moulders and welders, arw",27.61,37.72,VI,IVb,IVa,I
+7211,Metal moulders and coremakers,28.03,37.45,VI,IVb,IVa,I
+7212,Welders and flamecutters,28.52,39,VI,IVb,IVa,I
+7213,Sheet-metal workers,25.51,33.02,VI,IVb,IVa,I
+7214,Structural-metal preparers and erectors,26.6,44,VI,IVb,IVa,I
+7215,Riggers and cable splicers,28.6,32,VI,IVb,IVa,I
+7220,"Blacksmiths, toolmakers ar trades wrkrs",29.84,37.84,VI,IVb,IVa,I
+7221,"Blacksmiths, hammersmiths and forging press workers",25.63,35.42,VI,IVb,IVa,I
+7222,Toolmakers arw,33.16,39.96,VI,IVb,IVa,I
+7223,Metal working machine tool setters and operators,28.7,37.87,VI,IVb,IVa,I
+7224,"Metal polishers, wheel grinders and tool sharpeners",33.9,27.62,VI,IVb,IVa,I
+7230,Machinery mechanics and repairers,31.15,41.37,VI,IVb,IVa,I
+7231,Motor vehicle mechanics and repairers,30.78,44,VI,IVb,IVa,I
+7232,Aircraft engine mechanics and repairers,47.74,49.89,VI,IVb,IVa,I
+7233,Agricultural-industrial machinery mechanics & repairers,31.72,42.17,VI,IVb,IVa,I
+7234,Bicycle and related repairers,31.15,28,VI,IVb,IVa,I
+7300,Handicraft and printing workers,31,38.51,VI,IVb,IVa,I
+7310,Handicraft workers,30.35,35.06,VI,IVb,IVa,I
+7311,Precision-instrument makers and repairers,35.7,43.52,VI,IVb,IVa,I
+7312,Musical instrument makers and tuners,35.66,33,VI,IVb,IVa,I
+7313,Jewellery and precious-metal workers,28.12,43,VI,IVb,IVa,I
+7314,Potters arw,24.43,25,VIIa,IVb,IVa,I
+7315,"Glass makers, cutters, grinders and finishers",25.78,32.48,VIIa,IVb,IVa,I
+7316,"Sign writers, decorative painters, engravers and etchers",30.14,31,II,II,II,I
+7317,"Handicraft workers in wood, basketry and related materials",28.95,21,VIIa,IVb,IVa,I
+7318,"Handicraft workers in textile, leather and related materials",28.97,35.06,VIIa,IVb,IVa,I
+7319,Handicraft workers nec,30.35,35.06,VIIa,IVb,IVa,I
+7320,Printing trades workers,31.5,41.46,VI,IVb,IVa,I
+7321,Pre-press technicians,35.33,42.31,VI,IVb,IVa,I
+7322,Printers,30.49,41.08,VI,IVb,IVa,I
+7323,Print finishing and binding workers,28.24,32,VI,IVb,IVa,I
+7400,Electrical and electronic trades workers,37.34,41.08,VI,IVb,IVa,I
+7410,Electrical equipment installers and repairers,36.97,41.17,VI,IVb,IVa,I
+7411,Building and related electricians,36.35,44.01,VI,IVb,IVa,I
+7412,Electrical mechanics and fitters,36.92,38,VI,IVb,IVa,I
+7413,Electrical line installers and repairers,39.45,36,VI,IVb,IVa,I
+7420,Electronics and telecommunications installers and repairers,41.68,40.69,VI,IVb,IVa,I
+7421,Electronics mechanics and servicers,43.76,44.15,VI,IVb,IVa,I
+7422,ICT installers and servicers,36.92,35,VI,IVb,IVa,I
+7500,"Food processing, wood working, garment ar craft-trades wrks",23.97,34.69,VI,IVb,IVa,I
+7510,Food processing ar trades wrkrs,23.46,30.11,VI,IVb,IVa,I
+7511,"Butchers, fishmongers and related food preparers",20.95,23.79,VI,IVb,IVa,I
+7512,"Bakers, pastry-cooks and confectionery makers",23.57,33,VI,IVb,IVa,I
+7513,Dairy-products makers,27.3,34,VI,IVb,IVa,I
+7514,"Fruit, vegetable and related preservers",22.79,30.11,VI,IVb,IVa,I
+7515,Food and beverage tasters and graders,34.12,34,VI,IVb,IVa,I
+7516,Tobacco preparers and tobacco products makers,26.96,34.18,VI,IVb,IVa,I
+7520,"Wood treaters, cabinet-makers ar trades wrkrs",23.65,38.08,VI,IVb,IVa,I
+7521,Wood treaters,21.81,39.41,VIIa,IVb,IVa,I
+7522,Cabinet-makers arw,25.23,39.99,VI,IVb,IVa,I
+7523,Woodworking-machine tool setters and operators,20.78,36,VI,IVb,IVa,I
+7530,Garment ar trades wrkrs,22.03,32.23,VI,IVb,IVa,I
+7531,"Tailors, dressmakers, furriers and hatters",23.47,38.57,VI,IVb,IVa,I
+7532,Garment and related pattern-makers and cutters,24.88,41,VI,IVb,IVa,I
+7533,"Sewing, embroidery arw",21.24,26,VI,IVb,IVa,I
+7534,Upholsterers arw,22.25,31,VI,IVb,IVa,I
+7535,"Pelt dressers, tanners and fellmongers",28.08,22,VI,IVb,IVa,I
+7536,Shoemakers arw,18.07,27.37,VI,IVb,IVa,I
+7540,Other craft arw,43.19,39.22,VI,IVb,IVa,I
+7541,Underwater divers,27.3,39.22,VI,IVb,IVa,I
+7542,Shotfirers and blasters,27.3,39.22,VI,IVb,IVa,I
+7543,Product graders and testers [excluding foods and beverages],43.19,38.81,II,II,II,I
+7544,Fumigators and other pest and weed controllers,55.96,39.22,VIIa,IVb,IVa,I
+7549,Craft arw nec,43.19,41,VI,IVb,IVa,I
+8000,"Plant and machine operators, and assemblers",25.45,32.45,VIIa,IVb,IVa,I
+8100,Stationary plant and machine operators,23.41,32.77,VIIa,IVb,IVa,I
+8110,Mining and mineral processing plant operators,31.44,32.11,VI,IVb,IVa,I
+8111,Miners and quarriers,35.07,32.25,VI,IVb,IVa,I
+8112,Mineral and stone processing plant operators,25.11,32,VI,IVb,IVa,I
+8113,Well drillers and borers arw,35.82,31,VI,IVb,IVa,I
+8114,"Cement, stone and other mineral products machine operators",26.13,30,VIIa,IVb,IVa,I
+8120,Metal processing and finishing plant operators,25.91,38.86,VI,IVb,IVa,I
+8121,Metal processing plant operators,30.32,41.13,VI,IVb,IVa,I
+8122,"Metal finishing, plating and coating machine operators",22.36,28,VIIa,IVb,IVa,I
+8130,Chemical-photograph products plant and machine operators,29.3,36.54,VIIa,IVb,IVa,I
+8131,Chemical products plant and machine operators,29.14,31.55,VIIa,IVb,IVa,I
+8132,Photographic products machine operators,31.34,36,VIIa,IVb,IVa,I
+8140,"Rubber, plastic and paper products machine operators",25.49,29.61,VIIa,IVb,IVa,I
+8141,Rubber products machine operators,23.09,30,VIIa,IVb,IVa,I
+8142,Plastic products machine operators,24.85,29.3,VIIa,IVb,IVa,I
+8143,Paper products machine operators,32.67,28,VIIa,IVb,IVa,I
+8150,"Textile, fur and leather products machine operators",16.8,27.78,VIIa,IVb,IVa,I
+8151,"Fibre preparing, spinning and winding machine operators",17.85,32.64,VIIa,IVb,IVa,I
+8152,Weaving and knitting machine operators,18.03,30.2,VIIa,IVb,IVa,I
+8153,Sewing machine operators,13.24,27.86,VIIa,IVb,IVa,I
+8154,"Bleaching, dyeing and fabric cleaning machine operators",16.08,23.32,VIIa,IVb,IVa,I
+8155,Fur and leather preparing machine operators,20.35,27.86,VIIa,IVb,IVa,I
+8156,Shoemaking and related machine operators,20.35,27.86,VIIa,IVb,IVa,I
+8157,Laundry machine operators,16.8,27.86,VIIa,IVb,IVa,I
+8159,"Textile, fur and leather products machine operators nec",21.2,27.86,VIIa,IVb,IVa,I
+8160,Food and related products machine operators,18.13,36.28,VIIa,IVb,IVa,I
+8170,Wood processing and papermaking plant operators,22.4,29.55,VIIa,IVb,IVa,I
+8171,Pulp and papermaking plant operators,27.25,28,VIIa,IVb,IVa,I
+8172,Wood processing plant operators,19.08,29.95,VIIa,IVb,IVa,I
+8180,Other stationary plant and machine operators,24.15,25,VIIa,IVb,IVa,I
+8181,Glass and ceramics plant operators,21.13,25,VIIa,IVb,IVa,I
+8182,Steam engine and boiler operators,23.19,25,VI,IVb,IVa,I
+8183,"Packing, bottling and labelling machine operators",24.15,25,VIIa,IVb,IVa,I
+8189,Stationary plant and machine operators nec,24.16,25,VIIa,IVb,IVa,I
+8200,Assemblers,24.93,39.34,VIIa,IVb,IVa,I
+8210,Assemblers,24.93,35.52,VIIa,IVb,IVa,I
+8211,Mechanical machinery assemblers,27.91,39.34,VIIa,IVb,IVa,I
+8212,Electrical and electronic equipment assemblers,23.88,48,VIIa,IVb,IVa,I
+8219,Assemblers nec,24.68,39.34,VIIa,IVb,IVa,I
+8300,Drivers and mobile plant operators,26.8,31.89,VIIa,IVb,IVa,I
+8310,Locomotive engine drivers arw,38.8,34.28,VIIa,IVb,IVa,I
+8311,Locomotive engine drivers,45.76,39.41,VI,IVb,IVa,I
+8312,"Railway brake, signal and switch operators",29.8,29.09,VIIa,IVb,IVa,I
+8320,"Car, van and motorcycle drivers",30.11,30.76,VIIa,IVb,IVa,I
+8321,Motorcycle drivers,28.48,30.76,VIIa,IVb,IVa,I
+8322,"Car, taxi and van drivers",30.34,30.76,VIIa,IVb,IVa,I
+8330,Heavy truck and bus drivers,25.71,32.91,VIIa,IVb,IVa,I
+8331,Bus and tram drivers,26.85,32,VIIa,IVb,IVa,I
+8332,Heavy truck and lorry drivers,25.95,33,VIIa,IVb,IVa,I
+8340,Mobile plant operators,21.08,31.6,VIIa,IVb,IVa,I
+8341,Mobile farm and forestry plant operators,13.34,31,VIIb,IVc,IVc,IVc
+8342,Earthmoving and related plant operators,24.45,32,VI,IVb,IVa,I
+8343,"Crane, hoist and related plant operators",24.8,32.39,VI,IVb,IVa,I
+8344,Lifting truck operators,18.08,28,VIIa,IVb,IVa,I
+8350,Ships deck crews arw,37.92,28.69,VIIa,IVb,IVa,I
+9000,Elementary occupations,16.5,20.76,VIIa,IVb,IVa,I
+9100,Cleaners and helpers,14.64,20.26,VIIa,IVb,IVa,I
+9110,"Domestic, hotel and office cleaners and helpers",14.64,20,VIIa,IVb,IVa,I
+9111,Domestic cleaners and helpers,16.38,20,VIIa,IVb,IVa,I
+9112,"Cleaners and helpers in offices, hotels etc",14.21,20,VIIa,IVb,IVa,I
+9120,"Vehicle, window, laundry and other hand cleaning workers",14.57,20.03,VIIa,IVb,IVa,I
+9121,Hand launderers and pressers,14.82,20.03,VIIa,IVb,IVa,I
+9122,Vehicle cleaners,14.57,20.03,VIIa,IVb,IVa,I
+9123,Window cleaners,14.57,20.03,VIIa,IVb,IVa,I
+9129,Other cleaning workers,14.57,20.03,VIIa,IVb,IVa,I
+9200,"Agricultural, forestry and fishery labourers",11.87,22.28,VIIb,IVc,IVc,IVc
+9210,"Agricultural, forestry and fishery labourers",11.74,22.16,VIIb,IVc,IVc,IVc
+9211,Crop farm labourers,11.74,21,VIIb,IVc,IVc,IVc
+9212,Livestock farm labourers,11.74,26,VIIb,IVc,IVc,IVc
+9213,Mixed crop and livestock farm labourers,11.74,22.28,VIIb,IVc,IVc,IVc
+9214,Garden and horticultural labourers,11.74,21,VIIb,IVc,IVc,IVc
+9215,Forestry labourers,12.01,42,VIIb,IVc,IVc,IVc
+9216,Fishery and aquaculture labourers,12.34,22.28,VIIb,IVc,IVc,IVc
+9300,"Labourers mining, construction, manufactur & transport",17.53,18.96,VIIa,VIIa,VIIa,VIIa
+9310,Mining and construction labourers,16.39,18.02,VIIa,VIIa,VIIa,VIIa
+9311,Mining and quarrying labourers,15.35,18.02,VIIa,VIIa,VIIa,VIIa
+9312,Civil engineering labourers,17.56,27.6,VIIa,VIIa,VIIa,VIIa
+9313,Building construction labourers,15.35,15,VIIa,VIIa,VIIa,VIIa
+9320,Manufacturing labourers,17.55,20.09,VIIa,VIIa,VIIa,VIIa
+9321,Hand packers,17.55,22,VIIa,VIIa,VIIa,VIIa
+9329,Manufacturing labourers nec,16.36,21.08,VIIa,VIIa,VIIa,VIIa
+9330,Transport and storage labourers,19.66,20.39,VIIa,VIIa,VIIa,VIIa
+9331,Hand and pedal vehicle drivers,20.27,17,VIIa,VIIa,VIIa,VIIa
+9332,Drivers of animal-drawn vehicles and machinery,16.89,23.97,VIIa,VIIa,VIIa,VIIa
+9333,Freight handlers,17.69,20.3,VIIa,VIIa,VIIa,VIIa
+9334,Shelf fillers,19.66,20.39,VIIa,VIIa,VIIa,VIIa
+9400,Food preparation assistants,16.5,22,VIIa,IVb,IVa,I
+9410,Food preparation assistants,16.5,22,VIIa,IVb,IVa,I
+9411,Fast food preparers,16.5,22,VI,IVb,IVa,I
+9412,Kitchen helpers,16.5,22,VIIa,IVb,IVa,I
+9500,Street and related sales and service workers,23.43,21.72,VIIa,IVb,IVa,I
+9510,Street and related service workers,13.72,12,VIIa,IVb,IVa,I
+9520,Street vendors [excluding food],25.2,21.8,IIIb,IVb,IVa,I
+9600,Refuse workers and other elementary workers,24.07,20.08,VIIa,IVb,IVa,I
+9610,Refuse workers,14.39,13,VIIa,IVb,IVa,I
+9611,Garbage and recycling collectors,14.39,13,VIIa,IVb,IVa,I
+9612,Refuse sorters,14.39,13,VIIa,IVb,IVa,I
+9613,Sweepers and related labourers,13.87,13,VIIa,IVb,IVa,I
+9620,Other elementary workers,27.91,21.89,VIIa,IVb,IVa,I
+9621,"Messengers, package deliverers and luggage porters",25.06,23.13,VIIa,IVb,IVa,I
+9622,Odd job persons,27.91,22.88,VIIa,IVb,IVa,I
+9623,Meter readers and vending-machine collectors,30.99,21,VIIa,IVb,IVa,I
+9624,Water and firewood collectors,27.91,22.88,VIIa,IVb,IVa,I
+9629,Elementary workers nec,27.91,24,VIIa,IVb,IVa,I

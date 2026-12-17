@@ -3,18 +3,20 @@
 from __future__ import annotations
 
 from .classification import occupations
-from .enums import Gender, HouseholdRole, Race, State
+from .enums import EmploymentPosition, Gender, HouseholdRole, Race, SocialClass, State
 from .loader import DataNotFound, fields, load, load_household, load_person, load_raw
 from .prices import deflator
 from .surveys import YEARS, years
 
-__version__ = "1.0.0a4"
+__version__ = "1.0.0a5"
 __all__ = [
     "YEARS",
     "DataNotFound",
+    "EmploymentPosition",
     "Gender",
     "HouseholdRole",
     "Race",
+    "SocialClass",
     "State",
     "deflator",
     "fields",

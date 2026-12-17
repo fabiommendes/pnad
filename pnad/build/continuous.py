@@ -9,9 +9,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from ..enums import Gender, HouseholdRole, Race
+from ..enums import EmploymentPosition, Gender, HouseholdRole, Race
 from ..surveys import YearRange
 from .columns import Columns, Income, Total, Values, Variable, column, recode, yes_no
+from .employment import social_class
 from .state import CURRENT, decode_states
 
 
@@ -100,6 +101,37 @@ class ContinuousPerson(_Common):
     occupation_secondary = Variable(
         {(..., ...): "V4041"}, "Code of the occupation in the second job", dtype=pd.Int32Dtype()
     )
+
+    @column
+    def employment_position(self) -> Values:
+        """Position in the main job of the reference week: employee with or without a work card,
+        statutory servant, employer, own account and others. Missing for people who were not
+        working
+        """
+        P = EmploymentPosition
+        codes = {
+            **dict.fromkeys((1, 5), P.EMPLOYEE_FORMAL),  # private and public
+            **dict.fromkeys((2, 6), P.EMPLOYEE_INFORMAL),
+            3: P.DOMESTIC_FORMAL,
+            4: P.DOMESTIC_INFORMAL,
+            7: P.STATUTORY,
+            8: P.EMPLOYER,
+            9: P.OWN_ACCOUNT,
+            10: P.UNPAID,
+        }
+        values = self.raw("VD4009")
+        return P.categorical(np.where(np.isnan(values), np.nan, recode(values, codes, P.UNKNOWN)))
+
+    @column
+    def social_class(self) -> Values:
+        """EGP class, from the main occupation in the reference week and the position in it.
+        Missing for people who were not working. Employers with more than ten employees are in
+        class I
+        """
+        large = self.raw("V4016") >= 3
+        return social_class(
+            self.year, "continuous", self.occupation_week, self.employment_position, large
+        )
 
     @column
     def is_active(self) -> Values:
